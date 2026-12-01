@@ -49,8 +49,10 @@ describe('coaching example pricing', () => {
               '50 min',
             ]);
           else expect(example.steps[0]?.at).toBe('Before');
-          const price = `${quote.customer.currency} ${quote.customer.amountMinor / 100} per ${quote.unit}`;
-          expect(sessionLead('Game', offer, example.goal)).toContain(price);
+          // The price lives in the price grid once; the example lead names
+          // the format and a goal and does not restate it (1 December 2026).
+          const price = `${quote.customer.currency} ${quote.customer.amountMinor / 100}`;
+          expect(sessionLead('Game', offer, example.goal)).not.toContain(price);
           for (const other of offers.filter((item) => item.id !== offer.id))
             expect(compareOthers(offers, offer.id)).toContain(other.title);
         }
@@ -116,7 +118,6 @@ describe('coaching page copy prices', () => {
           /(?:EUR|USD|[€$])\s?(\d+(?:\.\d+)?)/g,
         ))
           expect(helperPrices).toContain(amount);
-        expect(lesson.prices).toMatch(/\{amount:|\{price:/);
         expect(lesson.booking).not.toMatch(/0%|Step 1 is to/);
       });
     }

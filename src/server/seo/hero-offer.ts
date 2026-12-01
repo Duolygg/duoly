@@ -185,7 +185,7 @@ export function heroOffer(
         : `One price at every rank`,
       options.coach
         ? 'Your own account, voice and screen share on Discord'
-        : `${who}, on your own account using Discord`,
+        : `${who}, on your own account`,
     ],
   };
 }

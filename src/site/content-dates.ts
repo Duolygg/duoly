@@ -419,3 +419,24 @@ for (const path of [
   '/developers/mcp',
 ])
   CONTENT_UPDATED[path] = '2026-11-25';
+
+/**
+ * 1 December 2026: the repetition pass. Every game hub, teammate page and
+ * coaching page stopped printing the same Discord line, the "for example"
+ * lead-ins, the dated price stamps and the price restated in prose; prices now
+ * sit in the price grid once. citable-answers.ts carries the shared closing and
+ * price note, so /games/social moves with them. /about, /how-it-works and
+ * /trust-and-safety lost the same Discord filler.
+ */
+for (const path of [
+  '/about',
+  '/how-it-works',
+  '/trust-and-safety',
+  '/games/social',
+  ...FINISHED_HUB_SLUGS.filter((slug) => slug !== 'social').map(
+    (slug) => `/games/${slug}`,
+  ),
+  ...intentPages.map((page) => intentPath(page)),
+  ...Object.keys(coachFormats).map((slug) => `/games/${slug}/coaching`),
+])
+  CONTENT_UPDATED[path] = '2026-12-01';

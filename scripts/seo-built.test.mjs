@@ -148,11 +148,14 @@ for (const [path, page] of indexed) {
 /**
  * Repetition guard (1 December 2026). The scorer-era copy printed the same
  * filler on every page: "using Discord" up to 16 times, and whole sentences
- * twice on one page. An indexable page may say "using Discord" once, and no
- * sentence of eight or more words may appear twice in its visible main text.
+ * twice on one page. An indexable page may say "using Discord" once in its
+ * visible main text, and no prose sentence (a plain <p>, eight or more words)
+ * may appear twice. Booking cards, the sticky bar and table cells repeat a
+ * price and a reassurance line by design, so they are not prose here. The
+ * homepage is the owner's protected design and is exempt.
  */
-const visibleMainText = (html) =>
-  (html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? html)
+const stripTags = (html) =>
+  html
     .replace(/<script[\s\S]*?<\/script>/g, ' ')
     .replace(/<style[\s\S]*?<\/style>/g, ' ')
     .replace(/<[^>]+>/g, ' ')
@@ -161,24 +164,26 @@ const visibleMainText = (html) =>
     .replace(/&nbsp;|&#\d+;|&[a-z]+;/gi, ' ')
     .replace(/\s+/g, ' ');
 for (const [path] of indexed) {
+  if (path === '/') continue;
   test(`no repeated filler or duplicate sentences: ${path}`, () => {
     const html = readFileSync(
-      `.vercel/seo-audit/${path === '/' ? 'home' : path.slice(1).replaceAll('/', '__')}.html`,
+      `.vercel/seo-audit/${path.slice(1).replaceAll('/', '__')}.html`,
       'utf8',
     );
-    const text = visibleMainText(html);
+    const main = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? html;
     assert(
-      (text.match(/using Discord/gi) ?? []).length <= 1,
+      (stripTags(main).match(/using Discord/gi) ?? []).length <= 1,
       `${path}: "using Discord" more than once`,
     );
     const seen = new Set();
     const dupes = new Set();
-    for (const sentence of text.split(/(?<=[.!?])\s+/)) {
-      const clean = sentence.trim();
-      if (clean.split(' ').length < 8) continue;
-      if (seen.has(clean)) dupes.add(clean);
-      seen.add(clean);
-    }
+    for (const [, inner] of main.matchAll(/<p>([\s\S]*?)<\/p>/g))
+      for (const sentence of stripTags(inner).split(/(?<=[.!?])\s+/)) {
+        const clean = sentence.trim();
+        if (clean.split(' ').length < 8) continue;
+        if (seen.has(clean)) dupes.add(clean);
+        seen.add(clean);
+      }
     assert.deepEqual([...dupes], [], `${path}: sentences printed twice`);
   });
 }

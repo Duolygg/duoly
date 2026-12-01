@@ -33,6 +33,7 @@ import {
 import { SITE_GAMES, gameBySlug } from '../../src/site/games';
 import { HUB_PATHS, INDEXABLE_PATHS, hubChips } from '../../src/site/seo';
 import { renderLlms } from '../../src/server/seo/llms';
+import { priceNote } from '../../src/server/seo/citable-answers';
 
 const EUR: QuoteContext = { customerCurrency: 'EUR', eurToUsd: 1 };
 const USD: QuoteContext = { customerCurrency: 'USD', eurToUsd: 1.12 };
@@ -164,7 +165,6 @@ describe.each(HUB_PAGES.map((page) => page.gameSlug))('%s hub', (slug) => {
     const text = strings(copy).join(' ');
     expect(text).not.toMatch(/\{\{\w+\}\}/);
     const quoted = text.match(/€\d+\.\d\d/g) ?? [];
-    expect(quoted.length).toBeGreaterThan(10);
     for (const price of new Set(quoted))
       expect([...quotable], `${slug}: ${price}`).toContain(price);
   });
@@ -181,8 +181,10 @@ describe.each(HUB_PAGES.map((page) => page.gameSlug))('%s hub', (slug) => {
    * through `{{bundles}}` and `{{picker}}` now, so the engine fills it.
    */
   it('names every bundle size the engine offers', () => {
-    const { game, copy } = rendered(slug);
-    const text = strings(copy).join(' ');
+    // Since 1 December 2026 the discount ladder is stated once, in the note
+    // under the price grid, instead of in the prose of every section.
+    const { game, offers } = rendered(slug);
+    const text = priceNote(offers.teammate);
     const main = (servicesFor(game.id) as { main: string }).main;
     for (const units of BUNDLE_UNITS) {
       const percent = quantityDiscountPercent(units, { bundle: true });
@@ -197,15 +199,14 @@ describe.each(HUB_PAGES.map((page) => page.gameSlug))('%s hub', (slug) => {
       )!.title,
     );
     expect(text, `${slug}: bundles without ${mainTitle}`).toContain(
-      `sold in bundles, ${quantityDiscountPercent(3, { bundle: true })}%`,
+      `${mainTitle} offers bundles: ${quantityDiscountPercent(3, { bundle: true })}% off 3`,
     );
-    expect(text).toContain(mainTitle);
     // The quantity picker is the other half of the story: every service can
     // book up to 5 units, and 5 units discount. Neither half may claim to be
     // the whole, and no page may promise a bundle step the engine never gives.
     expect(text, slug).not.toMatch(/only other discount/i);
-    expect(text, slug).toContain(
-      `where 5 take ${quantityDiscountPercent(5)}% off`,
+    expect(text, slug).toMatch(
+      new RegExp(`5 \\w+ take ${quantityDiscountPercent(5)}% off`),
     );
   });
 
