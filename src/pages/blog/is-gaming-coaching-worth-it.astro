@@ -281,7 +281,7 @@ const check = 'M6.5 11.2 3.3 8l1.1-1.1 2.1 2.1 5.1-5.1 1.1 1.1z';
         every other week cannot replace it.
       </p>
       <p>
-        Raw talent explains less than many players assume. A{' '}
+        The talent gap is smaller than many players assume. A{' '}
         <a href={studies.miao} rel="noopener">
           2024 meta-analysis of 15 studies
         </a>{' '}
@@ -487,10 +487,10 @@ const check = 'M6.5 11.2 3.3 8l1.1-1.1 2.1 2.1 5.1-5.1 1.1 1.1z';
       <p>
         A Duoly lesson costs {lolVod.display} per {lolVod.unit} for replay
         reviews and focused lessons, the same in every game Duoly coaches. Play
-        and Learn, where the coach joins a live match with you, is{' '}
-        {lolLearn.display} per {lolLearn.unit} in League of Legends. Every
-        lesson names the coach’s rank tier, and nothing is added at checkout.
-        Browse every format on the <a href="/coaching">coaching page</a>.
+        and Learn, where the coach joins a live match with you, is priced per{' '}
+        {lolLearn.unit} in League of Legends, at the same price. Every lesson
+        names the coach’s rank tier, and nothing is added at checkout. Browse
+        every format on the <a href="/coaching">coaching page</a>.
       </p>
     </section>
 
@@ -514,7 +514,7 @@ const check = 'M6.5 11.2 3.3 8l1.1-1.1 2.1 2.1 5.1-5.1 1.1 1.1z';
       <p class="guide-note">
         Last checked {CHECKED}. Each study was read on the page linked below.
       </p>
-      <ol class="cmp-sources">
+      <ol class="guide-sources">
         {sources.map((source) => (
           <li>
             <a href={source.url} rel="noopener">
@@ -573,9 +573,18 @@ const check = 'M6.5 11.2 3.3 8l1.1-1.1 2.1 2.1 5.1-5.1 1.1 1.1z';
   }
   .guide-standfirst {
     max-width: 70ch;
-    margin: 0 0 20px;
+    margin: 20px 0 24px;
     font-size: 17px;
     line-height: 1.6;
+  }
+  .guide-sources {
+    display: grid;
+    gap: 8px;
+    max-width: 70ch;
+    margin: 12px 0 0;
+    padding-left: 22px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
   }
   .coach-checks strong {
     color: #f3eeff;
