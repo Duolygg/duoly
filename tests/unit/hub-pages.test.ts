@@ -306,15 +306,19 @@ it('gives every hub at least three inbound links from sibling hubs', () => {
 });
 
 // The Social hub is already indexed, so any edit to its copy has to be a
-// deliberate, reviewed one. Valorant moved to the shared template instead,
-// keeping its URL; its new title, H1 and description are owner-approved.
-it('leaves the Social hub copy untouched and keeps the Valorant URL', () => {
+// deliberate, reviewed one: the 1 December 2026 rebuild follows the
+// owner-approved paid gaming companion draft. Valorant moved to the shared
+// template instead, keeping its URL; its new title, H1 and description are
+// owner-approved.
+it('keeps the reviewed Social hub copy and the Valorant URL', () => {
   expect(socialContent.title).toBe(
-    'Play With an E-Girl: Social Sessions and Prices | Duoly',
+    'Paid Gaming Companion: Social Voice Sessions | Duoly',
   );
   expect(socialContent.h1).toBe(
-    'Play with an e-girl or book friendly Social time',
+    'Paid gaming companion: friendly company on voice, by the hour',
   );
+  // Valorant has no registered player, so Social links no Valorant page.
+  expect(JSON.stringify(socialContent)).not.toContain('/games/valorant');
   const valorant = hubPageFor('valorant')!;
   expect(valorant.h1).toBe('Book a Valorant teammate, a duo or a coach');
   // The LFG query belongs to /games/valorant/lfg, so the hub stays off it.

@@ -12,6 +12,7 @@ import {
   quantityDiscountPercent,
 } from '../../contracts/pricing';
 import { SITE_GAMES } from '../../site/games';
+import { rich } from './rich';
 import { bookingHref } from '../../site/seo';
 import {
   CATALOG_PRICES_UPDATED,
@@ -38,6 +39,17 @@ interface Props {
    * comparing services anyway. Named once per page, in this intro.
    */
   floor?: { title: string; price: string; unit: string };
+  /**
+   * What each discounted step costs in full, by service id
+   * (multiUnitTotals in src/server/seo/offers.ts). When given, each discount
+   * chip names its checkout total beside the percentage.
+   */
+  totals?: Record<
+    string,
+    { units: number; percent: number; display: string }[]
+  >;
+  /** A page's own line under the grid, with **bold** and [links](/path). */
+  note?: string;
 }
 const {
   gameId,
@@ -48,6 +60,8 @@ const {
   id = 'prices',
   dated = true,
   floor,
+  totals,
+  note,
 } = Astro.props;
 const gameName = SITE_GAMES.find((game) => game.id === gameId)?.name;
 const headingText =
@@ -81,8 +95,11 @@ const cols = services.length % 3 === 0 ? 3 : Math.min(services.length, 4);
  * so the cards show it instead of looking interchangeable.
  */
 const main = coach ? undefined : mainServiceId(gameId);
-const discountsFor = (serviceId: string) => {
+const discountsFor = (
+  serviceId: string,
+): { units: number; percent: number; display?: string }[] => {
   if (coach) return [];
+  if (totals?.[serviceId]) return totals[serviceId];
   const bundle = serviceId === main;
   const units = bundle
     ? [...BUNDLE_UNITS]
@@ -207,7 +224,16 @@ const unitWord = (unit: string, count: number) =>
             >
               {discounts.map((step) => (
                 <li>
-                  {unitWord(cheapest.unit, step.units)} {step.percent}% off
+                  {unitWord(cheapest.unit, step.units)}
+                  {step.display ? (
+                    <>
+                      {' '}
+                      for <span class="money">{step.display}</span>,{' '}
+                      {step.percent}% off
+                    </>
+                  ) : (
+                    ` ${step.percent}% off`
+                  )}
                 </li>
               ))}
             </ul>
@@ -223,7 +249,11 @@ const unitWord = (unit: string, count: number) =>
       ),
     )}
   </div>
-  <p class="price-note">{priceNote(offers, coach)}</p>
+  {note ? (
+    <p class="price-note" set:html={rich(note)} />
+  ) : (
+    <p class="price-note">{priceNote(offers, coach)}</p>
+  )}
   {dated && (
     <p class="price-updated">
       Prices as of{' '}

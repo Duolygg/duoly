@@ -4,31 +4,28 @@ import Breadcrumbs from './Breadcrumbs.astro';
 import SeoHero from './SeoHero.astro';
 import Prices from './Prices.astro';
 import Steps from './Steps.astro';
-import Topics from './Topics.astro';
 import Faq from './Faq.astro';
 import ClosingCta from './ClosingCta.astro';
 import { rich } from './rich';
 import './seo.css';
 import type { SiteGame } from '../../site/games';
-import { lessons } from '../../content/coaching';
-import { intentForGame, intentPath } from '../../content/intent-pages';
-import { priceSummary, type seoOffers } from '../../server/seo/offers';
+import { type multiUnitTotals, type seoOffers } from '../../server/seo/offers';
 import { socialContent } from '../../content/hubs';
 import { GUIDE_PATH, bookingHref } from '../../site/seo';
 interface Props {
   game: SiteGame;
   offers: ReturnType<typeof seoOffers>;
+  /** Checkout totals for the longer orders each card offers. */
+  totals: ReturnType<typeof multiUnitTotals>;
 }
-const { game, offers } = Astro.props;
-// The one page left on this template: /games/social, which is not a game.
+const { game, offers, totals } = Astro.props;
+// The one page on this template: /games/social, which is not a game. Prices
+// live in the price grid only; the copy names none.
 const copy = socialContent;
-const summary = priceSummary(offers);
-const lesson = lessons[game.slug];
 const book = bookingHref(game.id);
-const intent = intentForGame(game.slug);
 ---
 
-<article class="seo-page">
+<article class="seo-page social-page">
   <Breadcrumbs
     items={[
       { name: 'Home', path: '/' },
@@ -43,24 +40,56 @@ const intent = intentForGame(game.slug);
     cta={{ href: book, label: copy.cta }}
     secondary={{ href: '#prices', label: 'See prices' }}
     art={[{ src: game.img, alt: `${game.name} category art` }]}
-    chip={summary}
     facts={copy.facts}
     note="18+ only. Social is friendly company, never dating, romantic or sexual services."
     analyticsGame={game.id}
   />
-  <section aria-labelledby="get-h">
-    <h2 id="get-h">What you get</h2>
-    <p set:html={rich(copy.format)} />
+  <section class="callout social-answer" aria-label="Short answer">
+    <p set:html={rich(copy.answer)} />
   </section>
-  <Prices gameId={game.id} offers={offers} />
-  <Steps heading="How it works" steps={copy.steps}>
-    <p>
-      See the <a href="/terms">payment and refund terms</a> or{' '}
-      <a href="/contact">contact support</a> any time.
-    </p>
+  <section aria-labelledby="hour-h">
+    <h2 id="hour-h">{copy.activities.heading}</h2>
+    <p>{copy.activities.intro}</p>
+    <ul class="social-cards">
+      {copy.activities.items.map(([name, text]) => (
+        <li class="card">
+          <strong class="service-name">{name}</strong>
+          <span>{text}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="social-lobby" set:html={rich(copy.activities.lobby)} />
+  </section>
+  <section aria-labelledby="who-h">
+    <h2 id="who-h">{copy.audience.heading}</h2>
+    <ul class="checklist social-list">
+      {copy.audience.items.map(([who, text]) => (
+        <li set:html={`<strong>${rich(who)}</strong> ${rich(text)}`} />
+      ))}
+    </ul>
+    <p>{copy.audience.outro}</p>
+  </section>
+  <Steps heading={copy.steps.heading} steps={copy.steps.items}>
+    <p set:html={rich(copy.steps.note)} />
   </Steps>
-  <Topics sections={copy.sections} label="Social" />
-  <Faq items={copy.faq} />
+  <Prices
+    gameId={game.id}
+    offers={offers}
+    heading={copy.prices.heading}
+    intro={copy.prices.intro}
+    totals={totals}
+    note={copy.prices.note}
+  />
+  <section aria-labelledby="rules-h">
+    <h2 id="rules-h">{copy.rules.heading}</h2>
+    <ul class="checklist social-list">
+      {copy.rules.items.map(([rule, text]) => (
+        <li set:html={`<strong>${rich(rule)}</strong> ${rich(text)}`} />
+      ))}
+    </ul>
+    <p set:html={rich(copy.rules.outro)} />
+  </section>
+  <Faq items={copy.faq} linked />
   <ClosingCta
     heading={copy.closing.heading}
     text={copy.closing.text}
@@ -74,20 +103,46 @@ const intent = intentForGame(game.slug);
       {publicProfilesEnabled() && (
         <a href={`/games/${game.slug}/teammates`}>{game.name} teammates</a>
       )}
-      {lesson && (
-        <a href={`/games/${game.slug}/coaching`}>
-          {game.name} coaching and VOD review
-        </a>
-      )}
-      {intent && (
-        <a href={intentPath(intent)}>
-          {game.name} duo partners and teammate prices
-        </a>
-      )}
       <a href={GUIDE_PATH}>What is an e-girl?</a>
-      <a href="/compare/e-pal">Duoly vs E-Pal compared</a>
-      <a href="/games/valorant">Find Valorant teammates</a>
+      <a href="/compare/e-pal">E-Pal alternatives compared</a>
+      <a href="/games/league-of-legends">League of Legends teammates</a>
+      <a href="/trust-and-safety">Trust and safety</a>
       <a href="/games">Browse games</a>
     </div>
   </nav>
 </article>
+
+<style>
+  .social-answer p {
+    margin: 0;
+    max-width: 75ch;
+  }
+  .social-cards {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+    display: grid;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .social-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .social-cards li {
+    display: grid;
+    gap: 6px;
+    max-width: none;
+  }
+  .social-cards .service-name {
+    font-size: 1.12rem;
+    line-height: 1.3;
+  }
+  .social-lobby {
+    max-width: 75ch;
+  }
+  .social-page .social-list {
+    gap: 10px;
+    max-width: 75ch;
+  }
+</style>
