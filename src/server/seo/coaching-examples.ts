@@ -66,5 +66,5 @@ export function compareOthers(offers: Offers, id: string) {
   // The price grid above already names every price, so the card names only
   // the alternatives.
   const list = new Intl.ListFormat('en', { type: 'conjunction' }).format(names);
-  return `Want a different focus? Compare ${list} above, then name the goal in the order chat before the session starts.`;
+  return `${list} ${names.length > 1 ? 'cover' : 'covers'} a different focus. Name your goal in the order chat before the session starts.`;
 }

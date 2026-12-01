@@ -53,7 +53,7 @@ export const lessons: Record<string, Lesson> = {
       },
     ],
     prepare:
-      'Preparation for Valorant coaching is a short checklist, and ten minutes before the call is enough. For VOD Review, bring a full match recording with the HUD and audio intact. Add two timestamps where the round felt unclear, like a peek you could not explain and a rotation that arrived late. A close game teaches more than a highlight reel, so pick the match that ended 13-11. Note the patch as well, because Riot Games keeps adjusting agent utility every season. For Aim and Crosshair, keep your usual sensitivity and crosshair so the coach sees real habits. For Play and Learn, send your current rank and the mode you want, because an Immortal+ coach plays the game beside you and explains every decision out loud. Test voice and screen share, then hide private notifications. Never send login details to anyone, including a coach from Duoly. Write one line naming the habit you want changed by the end of the hour.',
+      'For VOD Review, bring a full match recording with the HUD and audio intact. Add two timestamps where the round felt unclear, like a peek you could not explain and a rotation that arrived late. A close game teaches more than a highlight reel, so pick the match that ended 13-11. Note the patch as well, because Riot Games keeps adjusting agent utility every season. For Aim and Crosshair, keep your usual sensitivity and crosshair so the coach sees real habits. For Play and Learn, send your current rank and the mode you want, because an Immortal+ coach plays the game beside you and explains every decision out loud. Test voice and screen share, then hide private notifications. Never send login details to anyone, including a coach from Duoly. Write one line naming the habit you want changed by the end of the hour.',
     faq: [
       [
         'Which lesson should I pick?',
@@ -574,7 +574,7 @@ export const lessons: Record<string, Lesson> = {
       },
     ],
     prepare:
-      'Preparation for Call of Duty coaching is a short checklist, and ten minutes before the call is enough. Name your platform and your input first, because a controller player and a keyboard player move differently. Send your region too, since ping decides how a peek feels. Decide the mode before the hour starts, like Warzone battle royale, Resurgence or multiplayer Ranked Play. Bring the weapon list you actually use, attachments included, so the loadout hour starts from a real build. Have your Activision ID ready, because a live hour is a real party invite. Test voice and screen share, then hide private notifications. Never send login details to anyone, including a coach from Duoly.',
+      'Name your platform and your input first, because a controller player and a keyboard player move differently. Send your region too, since ping decides how a peek feels. Decide the mode before the hour starts, like Warzone battle royale, Resurgence or multiplayer Ranked Play. Bring the weapon list you actually use, attachments included, so the loadout hour starts from a real build. Have your Activision ID ready, because a live hour is a real party invite. Test voice and screen share, then hide private notifications. Never send login details to anyone, including a coach from Duoly.',
     faq: [
       [
         'Which Call of Duty lesson should I pick?',

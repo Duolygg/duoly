@@ -53,7 +53,7 @@ export const coachFormats: Record<string, CoachFormatsCopy> = {
     answer:
       'Three Valorant formats are open from Duoly, and all three come with an Immortal+ coach. Play and Learn is one live Competitive game, VOD Review is an hour on a match you already played, and Aim and Crosshair is an hour on crosshair placement, peeking and counter-strafing.',
     detail:
-      'The unit is the real difference. VOD Review and Aim and Crosshair are clock hours, which buys the pauses and rewinds a live round cannot. A player who already knows which rounds go wrong gets more from an hour of VOD Review.',
+      'VOD Review and Aim and Crosshair are clock hours, which buys the pauses and rewinds a live round cannot. A player who already knows which rounds go wrong gets more from an hour of VOD Review.',
     choice:
       'Let the problem decide: live decisions go to Play and Learn, a pattern across rounds goes to VOD Review, and a lost first duel goes to Aim and Crosshair. Screen share runs on Discord.',
     rows: [
@@ -83,7 +83,7 @@ export const coachFormats: Record<string, CoachFormatsCopy> = {
     answer:
       'Three League formats are open from Duoly. Play and Learn is one live ranked game with a Master+ coach, VOD Review is an hour with a Grandmaster+ coach on a game you already played, and Champion Mastery is an hour on a single champion with the same tier.',
     detail:
-      'The unit is the real difference. The two hourly lessons buy the pauses and rewinds a live game cannot. A player who already knows the losing matchup gets more from an hour of Champion Mastery than from another ranked queue.',
+      'The two hourly lessons buy the pauses and rewinds a live game cannot. A player who already knows the losing matchup gets more from an hour of Champion Mastery than from another ranked queue.',
     choice:
       'Let the problem decide: live decisions go to Play and Learn, a pattern across games goes to VOD Review, and one champion goes to Champion Mastery. Screen share runs on Discord.',
     rows: [
@@ -233,7 +233,7 @@ export const coachFormats: Record<string, CoachFormatsCopy> = {
     answer:
       'Both Marvel Rivals formats from Duoly include a Grandmaster+ coach. Play and Learn covers one live match: engages, cooldowns and resets, followed by a quick review. Hero Coaching is an hour on one hero, covering abilities, ultimate timing, positioning and matchups.',
     detail:
-      'The unit is the real difference. Hero Coaching is a clock hour, which buys the pauses a live match cannot. A Strategist who spends a cooldown just before a dive and a Vanguard who engages too early have very different problems.',
+      'Hero Coaching is a clock hour, which buys the pauses a live match cannot. A Strategist who spends a cooldown just before a dive and a Vanguard who engages too early have very different problems.',
     choice:
       'Let the problem decide: team-fight decisions go to Play and Learn, and one hero goes to Hero Coaching. Bring the current patch and your hero pool, so Team-Ups stay relevant to the lesson.',
     rows: [
@@ -263,7 +263,7 @@ export const coachFormats: Record<string, CoachFormatsCopy> = {
     answer:
       'All three CS2 formats are open from Duoly, and each includes a FACEIT Level 10 coach. Play and Learn covers one live match. Demo Review is an hour on your recording. Utility and Lineups is an hour of smokes, flashes and molotovs for your map pool.',
     detail:
-      'The unit is the real difference. The two hourly lessons buy the rewinds and the practice server a live round cannot. A player who keeps losing the same retake gets more from an hour of lineups than from another Premier queue.',
+      'The two hourly lessons buy the rewinds and the practice server a live round cannot. A player who keeps losing the same retake gets more from an hour of lineups than from another Premier queue.',
     choice:
       'Let the problem decide: live reads go to Play and Learn, a pattern across rounds goes to Demo Review, and a missing smoke goes to Utility and Lineups. Send your map pool and the demo you want opened.',
     rows: [
@@ -293,7 +293,7 @@ export const coachFormats: Record<string, CoachFormatsCopy> = {
     answer:
       'Two Overwatch 2 formats are open from Duoly, and both come with a Grandmaster+ coach. Book Play and Learn for one live Competitive match read out as it happens, and Role Coaching for an hour inside one role: tank, damage or support.',
     detail:
-      'The unit is the real difference. Role Coaching is an hour, which buys the pauses a live match cannot. A support who dies first in every fight and a tank who engages too early have very different problems, and Role Coaching takes one per hour.',
+      'Role Coaching is an hour, which buys the pauses a live match cannot. A support who dies first in every fight and a tank who engages too early have very different problems, and Role Coaching takes one per hour.',
     choice:
       'So pick by the problem: team-fight decisions go to Play and Learn, and one role goes to Role Coaching. Send your role and your BattleTag.',
     rows: [
@@ -323,7 +323,7 @@ export const coachFormats: Record<string, CoachFormatsCopy> = {
     answer:
       'Three Siege formats are open from Duoly, and all three come with a Champion coach. Play and Learn is one live Ranked match, the Operator Lab is an hour on one attacker and one defender, and Map and Callouts is an hour on your weakest map, room by room.',
     detail:
-      'The unit is the real difference. The hourly lessons buy a custom game. A player who keeps losing the same site gets more from an hour on that map than from another Ranked queue.',
+      'The hourly lessons buy a custom game. A player who keeps losing the same site gets more from an hour on that map than from another Ranked queue.',
     choice:
       'So pick by the problem: live round reads go to Play and Learn, gadgets and timings go to the Operator Lab, and one map goes to Map and Callouts. Send your operator pool and the map you keep losing.',
     rows: [
@@ -384,7 +384,7 @@ export const coachFormats: Record<string, CoachFormatsCopy> = {
     answer:
       'Three Dota 2 formats are open from Duoly. Play and Learn is one live ranked game with a Divine+ coach. Replay Review is an hour with an Immortal coach on a match you already played, and Hero and Position Coaching is an hour on one hero in one position: matchups, items and power timings.',
     detail:
-      'The unit is the real difference. Replay Review and Hero and Position Coaching are clock hours, which buys the pauses and rewinds a live game cannot. A player who already knows the lane goes wrong gets more from an hour of Replay Review than from another queue.',
+      'Replay Review and Hero and Position Coaching are clock hours, which buys the pauses and rewinds a live game cannot. A player who already knows the lane goes wrong gets more from an hour of Replay Review than from another queue.',
     choice:
       'Let the problem decide: live decisions go to Play and Learn, a pattern across a whole match goes to Replay Review, and one hero or one position goes to Hero and Position Coaching. Name your position and your hero pool.',
     rows: [
@@ -474,7 +474,7 @@ export const coachFormats: Record<string, CoachFormatsCopy> = {
     answer:
       'Two Deadlock formats are open from Duoly. Play and Learn is one live ranked match with a Phantom+ coach who calls lane assignments, farm patterns and the Urn and Mid Boss timings. Macro and Souls is an hour with an Ascendant coach on soul leads, item timings and when a lane should rotate.',
     detail:
-      'The unit is the real difference. The Macro and Souls hour is the one where a rewind is possible at all. A player with a healthy soul count who still loses teamfights has an item timing question, which is the Macro and Souls hour.',
+      'The Macro and Souls hour is the one where a rewind is possible at all. A player with a healthy soul count who still loses teamfights has an item timing question, which is the Macro and Souls hour.',
     choice:
       'So pick by the problem: live calls go to Play and Learn, and a pattern across a whole match goes to Macro and Souls. Name the heroes you play.',
     rows: [

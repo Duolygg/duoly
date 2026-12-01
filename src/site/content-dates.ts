@@ -436,6 +436,7 @@ for (const path of [
  * and the pages that linked the old address link the new one.
  */
 for (const path of [
+  '/press',
   '/blog/valorant-duo-rank-restrictions',
   '/blog',
   '/blog/how-to-choose-a-gaming-coach',
