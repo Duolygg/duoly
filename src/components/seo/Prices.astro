@@ -128,12 +128,16 @@ const cards = services.map((service) => {
     // The button names the tier and what that tier starts at, so a reader
     // knows what the click costs before making it, inside the width the card
     // has for it (src/server/seo/hero-offer.ts).
-    action: bookLabel(
-      service.title,
-      varies,
-      cheapest.display,
-      cols >= 4 ? LABEL_BUDGET.cardNarrow : LABEL_BUDGET.card,
-    ),
+    // When every card costs the same, the price beside each button already
+    // says it, so every button names its service alone and the row reads alike.
+    action: samePrice
+      ? { text: `Book ${service.title}`, full: `Book ${service.title}` }
+      : bookLabel(
+          service.title,
+          varies,
+          cheapest.display,
+          cols >= 4 ? LABEL_BUDGET.cardNarrow : LABEL_BUDGET.card,
+        ),
   };
 });
 const unitWord = (unit: string, count: number) =>
