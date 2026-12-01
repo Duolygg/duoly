@@ -410,13 +410,13 @@ export const coachFormats: Record<string, CoachFormatsCopy> = {
     ],
   },
   minecraft: {
-    heading: 'Which Minecraft coaching format should you book?',
+    heading: 'Pick the hour by the mode you play',
     answer:
-      'Two Minecraft formats are open from Duoly. PvP Coaching is an hour with a top PvP coach on combos, blocking, aim and crystal fights. Bedwars Coaching is an hour with a 1000 star Bedwars coach on rushing, bridging, defense layouts and when a generator upgrade pays for itself.',
+      'Two Minecraft formats are open. PvP Coaching is an hour with a top PvPer on aim, combos, strafing, and rod and bow play, drilled in duels. Bedwars Coaching is an hour with a 1000 star Bedwars coach on rush timing, bridging, bed defense and endgame clutches.',
     detail:
-      'Both are clock hours, because a Bedwars game can end in 4 minutes or run past 20. Losing a fight you started with full gear is usually a blocking and positioning question, which is what PvP Coaching drills.',
+      'Both are clock hours. A Bedwars game can be over in minutes or drag on, and an hour holds as many duels or games as the drill needs.',
     choice:
-      'Let the mode decide: duels, crystal fights and survival PvP go to PvP Coaching, and Hypixel Bedwars goes to Bedwars Coaching. Name your server, your edition and whether you play on keyboard or controller.',
+      'Sword, UHC, Pot and crystal fights belong in PvP Coaching. Hypixel Bedwars and other bed modes belong in Bedwars Coaching. Tell your coach the server, the edition and whether you play on keyboard or controller.',
     rows: [
       {
         label: 'PvP Coaching',
@@ -434,7 +434,7 @@ export const coachFormats: Record<string, CoachFormatsCopy> = {
       {
         label: 'PvP Duo Pro',
         value: 'Per hour',
-        note: 'A teammate rather than a coach',
+        note: 'A teammate who plays beside you',
         weight: 1,
       },
     ],

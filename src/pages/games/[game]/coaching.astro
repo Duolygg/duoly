@@ -161,7 +161,9 @@ const description = descriptions[game.slug]!;
       facts={coachingFacts(offers)}
     />
     <section aria-labelledby="get-h">
-      <h2 id="get-h">What does {game.name} coaching cover?</h2>
+      <h2 id="get-h">
+        {lesson.headings?.cover ?? `What does ${game.name} coaching cover?`}
+      </h2>
       <p>{withPrices(lesson.format, offers).replaceAll('**', '')}</p>
     </section>
     <CoachFormats
@@ -182,7 +184,9 @@ const description = descriptions[game.slug]!;
       examples={exampleOffers(game.id, offers)}
     />
     <Steps
-      heading={`How do you book ${game.name} coaching?`}
+      heading={
+        lesson.headings?.book ?? `How do you book ${game.name} coaching?`
+      }
       steps={lesson.steps.map((step) => withPrices(step, offers))}
     >
       <p>
@@ -199,7 +203,10 @@ const description = descriptions[game.slug]!;
       label={`${game.name} focus`}
     />
     <section class="card" aria-labelledby="prep-h">
-      <h2 id="prep-h">How should you prepare for {game.name} coaching?</h2>
+      <h2 id="prep-h">
+        {lesson.headings?.prepare ??
+          `How should you prepare for ${game.name} coaching?`}
+      </h2>
       <ul class="checklist">
         {withPrices(lesson.prepare, offers)
           .split(/(?<=\.)\s+/)
@@ -209,12 +216,30 @@ const description = descriptions[game.slug]!;
       </ul>
     </section>
     <Faq
-      heading={`What do players ask about ${game.name} coaching?`}
+      heading={
+        lesson.headings?.faq ??
+        `What do players ask about ${game.name} coaching?`
+      }
       items={lesson.faq.map(([question, answer]) => [
         question,
         withPrices(answer, offers),
       ])}
     />
+    {lesson.sources && (
+      <section class="card sources" aria-labelledby="sources-h">
+        <h2 id="sources-h">Sources</h2>
+        <p>Checked {lesson.sourcesChecked}.</p>
+        <ul>
+          {lesson.sources.map((source) => (
+            <li>
+              <a href={source.href} rel="noopener">
+                {source.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     <ClosingCta
       heading={`Ready for your ${game.name} lesson?`}
       text={closingAnswer(game.name)}

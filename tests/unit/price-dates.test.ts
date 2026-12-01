@@ -234,11 +234,11 @@ describe('coaching pages', () => {
         sessionExamples[game.id],
       ];
       expectNoTypedMoney(copy, path);
-      expectFiguresFromEngine(
-        withPrices(JSON.stringify(copy), offers),
-        offerMoney(offers),
-        path,
-      );
+      // Prices live in the price grid; prose may name none at all, and any
+      // figure it does name has to come from the engine.
+      const rendered = withPrices(JSON.stringify(copy), offers);
+      if (money(rendered).length)
+        expectFiguresFromEngine(rendered, offerMoney(offers), path);
     },
   );
 });

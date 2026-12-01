@@ -13,6 +13,12 @@ export interface Lesson {
   sections: { heading: string; paragraphs: string[] }[];
   prepare: string;
   faq: [string, string][];
+  /** Page-specific section headings; the template's questions apply when unset. */
+  headings?: { cover?: string; book?: string; prepare?: string; faq?: string };
+  /** Outside sources the copy relies on, listed under the FAQ. */
+  sources?: { label: string; href: string }[];
+  /** The day the sources were read, shown with the list. */
+  sourcesChecked?: string;
 }
 export const lessons: Record<string, Lesson> = {
   valorant: {
@@ -649,59 +655,125 @@ export const lessons: Record<string, Lesson> = {
     ],
   },
   minecraft: {
-    title: 'Minecraft Coaching: PvP and Bedwars Lessons | Duoly',
-    h1: 'Minecraft coaching for PvP and Bedwars',
-    lead: 'Book a Minecraft coach for an hour of PvP drills or an hour on Bedwars. Work on aim, combos, bridging, bed defence and the clutches that end games.',
+    title: 'Minecraft PvP Coaching: Sword, Bedwars and UHC Lessons | Duoly',
+    h1: 'Minecraft PvP coaching that starts with your mode',
+    lead: 'Sword duels, Bedwars, UHC and crystal fights each reward different hands, and 1.8 combat plays differently from 1.9+. Book an hour with a top PvPer or a 1000 star Bedwars coach and spend all of it on the game you queue.',
     format:
-      'Pick the format by the moment your games end: losing the opening duel is an aim and combo problem, while losing the bed after winning fights is a defence problem. Name the edition, because Java and Bedrock are separate clients with different combat feel. A Hypixel player names the server first, because a public network and a practice server drill different habits. Every lesson runs on your own account over voice and screen share.',
+      "Minecraft PvP coaching works once two facts are on the table: the mode you play and the combat version it runs on. MCTiers, the community tier list that serves as the game's unofficial PvP ranking, tests eight modes one by one: Vanilla, UHC, Pot, NethOP, SMP, Sword, Axe and Mace. Tiers are awarded per mode, so one player can hold a different tier in each. The version splits things again. Java 1.9 added an attack meter that refills after every swing, while 1.8 servers fight without it. Tell your coach both facts in the first minute, and the hour goes to your game.",
     prices:
-      'An hour of PvP Coaching is mostly repetitions: the same duel, replayed with one change each round. An hour of Bedwars Coaching usually covers 3 or 4 real games. A bed that falls while you are away is a Bedwars hour.',
+      'A PvP Coaching hour runs on repetition: the same duel, replayed with one change each round. A Bedwars Coaching hour runs on real games, with a short review between them.',
     steps: [
-      'Pick the format for the problem: an hour of PvP drills, or an hour on Bedwars.',
-      'Pay once at checkout. Both hours cost the same, so choose by the problem.',
-      'Meet your coach in the order chat and start the hour.',
+      'Pick the hour that matches your mode: PvP Coaching for duels, Bedwars Coaching for bed modes.',
+      'Pay once at checkout. You play on your own account the whole time.',
+      'Send your mode, version and server in the order chat, then meet your coach on Discord.',
     ],
     booking:
-      'The order chat is where a lesson gets set up properly: send the edition, the server and your Minecraft name. A line saying you play Java on Hypixel and keep losing rod fights saves ten minutes of guessing. Say which combat habits you already have, since a player coming from Bedrock and a player coming from Java start in different places. Keep your login private, because a coach from Duoly never needs a password and only needs a call on Discord.',
+      'The order chat sets the hour up, and one line does most of the work: "Java 1.8, Bedwars solos on Hypixel, I lose my bed to the first rush." Add your Minecraft name so your coach can party you or join a whitelisted world. Your login stays with you, because a coach only needs your name and a call.',
     sections: [
       {
-        heading: 'Why does a lost duel usually start before the first hit?',
+        heading: 'What a PvP Coaching hour drills',
         paragraphs: [
-          'A lost duel is usually a positioning problem wearing an aim problem as a disguise. Check where you were standing. A player backing up in a straight line gives away a free line of hits, while a player strafing and keeping the block edge behind them forces a miss. Check the rod and the bow, because knockback landing at the right moment resets a fight aim alone was losing.',
-          'Your coach can run the same duel 10 times in an hour and change one thing each round: the strafe direction, the moment the rod comes out and where the retreat block goes. A top PvPer coach from Duoly explains the change before each round and checks the result after over screen share. Keep your own sensitivity and keybinds, so the habits built in the hour are the ones you will actually use.',
+          'Most lost duels go wrong a step before the first hit. Backing up in a straight line hands your opponent free hits, while a strafe that keeps a block edge behind you makes them whiff. Your coach replays the same fight and changes one thing per round: the strafe direction, the moment the rod comes out, the spot for the retreat block.',
+          'PvP has precise words for these habits, so the drills can be precise too. An S-tap is a quick press of S right after your hit lands, which stops your forward movement. A W-tap restarts your sprint, so the next hit carries sprint knockback again. On 1.9+ kits, a swing thrown before the meter refills can deal as little as a fifth of its full damage, and timing wins more fights than clicking. Keep your own sensitivity and keybinds for the hour, so the habit you build is the one you use.',
         ],
       },
       {
-        heading: 'Example hour: what makes a Bedwars rush fail?',
+        heading: 'Bedwars rushes that land',
         paragraphs: [
-          'A failed Bedwars rush is usually a timing problem. A player bridges to the nearest team with 8 wool and arrives alone while the defender already has blocks over the bed. Count what went with you: wool, blocks, a pick and whether the sword upgrade was worth the delay. Check whether your own bed was covered before you left.',
-          'A take-home exercise is to run 3 rushes in the hour and change one thing each time: the departure moment, the bridge angle or the block you defend with. Compare each run with what happened to your own bed. A Bedwars 1000 star coach adapts the drill to your server and mode, reviewed over screen share.',
+          'A Bedwars rush usually fails on timing. You bridge to the nearest island with a stack of wool, arrive alone and find the bed already buried in blocks. Count what you carried, decide whether the sword upgrade was worth the wait, and look at your own bed before you leave it.',
+          'A Bedwars Coaching hour runs several rushes and changes one thing each time: when you leave, the bridge angle, the block you defend with. Each run is checked against what happened to your own bed.',
+        ],
+      },
+      {
+        heading: 'MCTiers is the closest thing to a rank',
+        paragraphs: [
+          'Minecraft has no official PvP rank. MCTiers fills the gap: players queue on its server, fight a tester with the official kit for one mode and get placed from Tier 1 at the top to Tier 5, each split into High and Low. A tier in your mode makes a clear target for a run of lessons. It also makes a fair question for a coach, so ask which tier they hold in the mode you want to learn.',
+        ],
+      },
+      {
+        heading: 'Practice between lessons',
+        paragraphs: [
+          'A lesson shows you what to change, and practice makes it stick. A 2014 meta-analysis found that deliberate practice explained about a quarter of the performance differences in games such as chess, and PvP is a fair candidate for the same rule. An eight week trial at the University of Innsbruck found that physical training left gaming scores unchanged, while hours played predicted aim-trainer results.',
+          "MCTiers runs a practice and tier-test server for Java and Bedrock with free events. Hypixel's rules ban boosting and account sharing, so every drill belongs on your own account. Duoly is independent of Mojang and Microsoft.",
         ],
       },
     ],
     prepare:
-      'Preparation for Minecraft coaching is a short checklist, and ten minutes before the call is enough. Name the edition first, because Java and Bedrock are separate clients and combat feels different in each. Say which server the hour runs on, like Hypixel, a practice server or your own world. Have your Minecraft name ready, since a lesson is a real party or a whitelist entry. Keep your usual sensitivity, keybinds and resource pack, so your coach sees real habits. Test voice and screen share, then hide private notifications. Never send login details to anyone, including a coach from Duoly. Write one line naming the habit you want changed by the end of the hour.',
+      'Name your mode and combat version, like Sword on 1.9+ or Bedwars on 1.8. Name the server too: Hypixel, a practice server or your own world. Have your Minecraft name ready so your coach can party you or join your whitelist. Keep your usual sensitivity, keybinds and resource pack. Save a clip of one fight you lost. Test voice and screen share, then mute private notifications. Keep your login to yourself, coach included.',
     faq: [
       [
-        'Which Minecraft lesson should I pick?',
-        'Two lessons are open. PvP Coaching is the hour for aim, combos, strafing and rod play. Bedwars Coaching is the hour for rush timing, bridging and bed defence.',
+        'How do I get a Minecraft PvP coach?',
+        'Pick PvP Coaching or Bedwars Coaching on this page, pay once and send your mode, version and server in the order chat. A top PvPer or a 1000 star Bedwars coach accepts the booking and meets you on Discord.',
       ],
       [
-        'How much does Minecraft coaching cost?',
-        'A Minecraft lesson from Duoly is {amount:pvp}, sold by the hour. Bundles and quantity discounts do not apply, so a second hour costs the same as the first.',
+        'Is Minecraft PvP hard?',
+        'It takes real practice, because each mode asks for its own skills and 1.8 and 1.9+ reward different timing. Pick one mode and one version, and your progress gets much easier to see.',
+      ],
+      [
+        'Which is the best PvP method in Minecraft?',
+        'The one that fits your mode and version. On 1.9+ kits, timing each swing to the attack meter matters most. On 1.8, combos, sprint resets and rod timing decide fights. Your coach picks what to drill after watching one of your fights.',
+      ],
+      [
+        'Is there a Minecraft server to practice PvP?',
+        'Yes. MCTiers runs one at playmctiers.com for Java and Bedrock, with tier tests and free events. Large networks such as Hypixel have PvP modes too, under their own rules.',
+      ],
+      [
+        'How do you S-tap in Minecraft PvP?',
+        'Tap S the moment your hit lands. The press stops your forward movement for an instant, which helps you hold spacing between hits. It is one of the first habits a PvP Coaching hour drills.',
       ],
       [
         'Does coaching work on Bedrock?',
-        'Yes. Name Java or Bedrock when you book, because the 2 editions are separate clients and the combat timing has to match the one you play.',
-      ],
-      [
-        'Which server does the lesson run on?',
-        'The one you name in the order chat. A public network such as Hypixel, a practice server or your own world with the coach whitelisted.',
+        'Yes. Name Java or Bedrock when you book, because the two editions run separate combat systems.',
       ],
       [
         'Is coaching the same as booking a PvP duo?',
-        'No. A PvP duo is shared playing time by the hour. Coaching is an hour of drills with a stated goal.',
+        'No. PvP Duo Pro is an hour of play with a top PvPer beside you. Coaching is an hour of drills aimed at one habit.',
       ],
+    ],
+    headings: {
+      cover: 'Minecraft PvP is several games, so start with yours',
+      book: 'Book a Minecraft PvP lesson in three steps',
+      prepare: 'Bring these to your first hour',
+      faq: 'Minecraft PvP coaching questions',
+    },
+    sourcesChecked: '1 December 2026',
+    sources: [
+      {
+        label: 'MCTiers: the Minecraft PvP tier list, modes, tiers and server',
+        href: 'https://mctiers.gg/',
+      },
+      {
+        label:
+          'Mojang: Experimental Combat Snapshot v5 (Java and Bedrock combat)',
+        href: 'https://www.minecraft.net/en-us/article/experimental-java-edition-combat-snapshot-v5',
+      },
+      {
+        label: 'Minecraft Wiki: Java Edition 1.9 (attack strength meter)',
+        href: 'https://minecraft.wiki/w/Java_Edition_1.9',
+      },
+      {
+        label:
+          'Minecraft Wiki: PvP tutorial for Java Edition (S-tap and W-tap)',
+        href: 'https://minecraft.wiki/w/Tutorial:PvP_(Java_Edition)',
+      },
+      {
+        label: 'Hypixel Server Rules',
+        href: 'https://support.hypixel.net/hc/en-us/articles/4427624493330-Hypixel-Server-Rules',
+      },
+      {
+        label: 'Minecraft Usage Guidelines',
+        href: 'https://www.minecraft.net/en-us/usage-guidelines',
+      },
+      {
+        label:
+          'Macnamara, Hambrick and Oswald (2014), deliberate practice meta-analysis',
+        href: 'https://pubmed.ncbi.nlm.nih.gov/24986855/',
+      },
+      {
+        label:
+          'Wachholz, Gamper and Schnitzer (2025), physical training and esports performance',
+        href: 'https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2024.1504205/full',
+      },
     ],
   },
   'world-of-warcraft': {
