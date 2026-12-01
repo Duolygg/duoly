@@ -1,93 +1,179 @@
-// Hub page copy for /games/social. Every game hub lives in src/content/game-hubs.
-// **Bold** and [links](/path) are rendered by src/components/seo/rich.ts.
-export interface HubCopy {
+// Page copy for /games/social, rendered by src/components/seo/Hub.astro. Every
+// game hub lives in src/content/game-hubs; Social is not a game, so it keeps
+// this registry of its own.
+// **Bold** and [links](/path or https://...) are rendered by
+// src/components/seo/rich.ts. Prices never appear here: the price grid quotes
+// them from checkout, and `{price}` in the description is filled the same way.
+import { FREE_REROLLS, REROLL_MINUTES } from '../server/seo/booking';
+
+export interface SocialCopy {
   title: string;
+  /** Meta description; `{price}` becomes the hourly price summary. */
+  description: string;
+  eyebrow: string;
   h1: string;
   lead: string;
-  eyebrow: string;
   cta: string;
   facts: string[];
-  format: string;
-  steps: string[];
-  sections: { heading: string; paragraphs: string[] }[];
+  /** The 50 to 60 word direct answer under the hero. */
+  answer: string;
+  activities: {
+    heading: string;
+    intro: string;
+    items: [string, string][];
+    /** Hands the in-game search to the game pages. */
+    lobby: string;
+  };
+  audience: {
+    heading: string;
+    items: [string, string][];
+    outro: string;
+  };
+  steps: { heading: string; items: string[]; note: string };
+  prices: { heading: string; intro: string; note: string };
+  rules: { heading: string; items: [string, string][]; outro: string };
   faq: [string, string][];
   closing: { heading: string; text: string };
 }
-export const socialContent: HubCopy = {
-  title: 'Play With an E-Girl: Social Sessions and Prices | Duoly',
-  h1: 'Play with an e-girl or book friendly Social time',
-  lead: 'Book a verified Gamer Girl for a friendly voice session on Discord. Pick Just Chat, Watch Together, Sleep Call or Karaoke, with no game needed.',
+
+const rerolls = `${FREE_REROLLS} free re-rolls in the first ${REROLL_MINUTES} minutes`;
+
+export const socialContent: SocialCopy = {
+  title: 'Paid Gaming Companion: Social Voice Sessions | Duoly',
+  description:
+    'Book a verified Gamer Girl, 18+, for an hour of chat, a shared stream, karaoke or a sleep call on Discord. {price}, friendly company only.',
   eyebrow: 'Duoly Social',
+  h1: 'Paid gaming companion: friendly company on voice, by the hour',
+  lead: 'Some nights the game is fine and the problem is the empty Discord. A Social session puts a verified Gamer Girl on voice with you for an hour of talk, a shared stream, karaoke or a calm call before sleep.',
   cta: 'Book a Social session',
   facts: [
-    'Verified Gamer Girls',
-    '1 hour voice sessions',
-    'Just you, voice and Discord',
+    'Verified Gamer Girls, 18+',
+    'Hourly voice calls on Discord',
+    'Just Chat, Watch Together, Sleep Call, Karaoke',
   ],
-  format:
-    'Social sessions are hourly voice calls. Choose an activity and the number of hours, then coordinate in your order chat. You give your Discord name, pick your region for the time zone, and no rank is required.',
-  steps: [
-    'Pick an activity and the number of hours.',
-    'Check out and give your Discord name.',
-    'Say hi in the order chat and join the voice call.',
-  ],
-  sections: [
-    {
-      heading: 'Which Social activity should you pick?',
-      paragraphs: [
-        'Pick the one that matches the evening you actually want. **Just Chat** is an hour of conversation about games, music or your day, and it works whether you bring a topic or none. **Watch Together** puts a film, a show or a stream on while you talk, so pick something you can both start at the same time. Both are the usual first booking.',
-        '**Sleep Call** is quieter company while you wind down, so agree the volume and how the call should end before it starts. **Karaoke** is for picking songs and singing them badly together, and a rough playlist helps more than a perfect one. Nobody has to be good at it. Every activity is the same hourly voice call underneath, so the choice is about mood rather than money.',
+  answer:
+    '**The short answer.** Yes, you can pay someone to keep you company while you game or unwind. On Duoly, a Social session books a verified Gamer Girl, 18 or older, for one hour or more on Discord, priced per hour. You pick the activity, pay once and say hi in the order chat. It is friendly company only, with no dating.',
+  activities: {
+    heading: 'What an hour on the call looks like',
+    intro:
+      'Every session is the same hourly Discord call. The activity sets the mood.',
+    items: [
+      [
+        'Just Chat',
+        'Talk about the patch that gutted your main, the boss you finally beat at 2 a.m., music or your day. Bring a topic or none.',
       ],
-    },
-    {
-      heading: 'Want to play a game instead?',
-      paragraphs: [
-        'Searching for a Valorant e-girl to queue with? Pick Valorant on the homepage and open the Gamer Girls tab for real games, priced per game, or start with the [Valorant hub](/games/valorant).',
+      [
+        'Watch Together',
+        'Put on a film, a show or an esports stream and react to it together on voice. Sync playback first, because fixing a stream eats into your hour.',
       ],
-    },
-    {
-      heading: 'What happens in the first hour?',
-      paragraphs: [
-        'It starts the way any voice call starts. You say hi in the order chat, agree a start time, then join Discord. A Just Chat hour usually opens with introductions and whatever you both feel like talking about, and it helps to settle how the call ends before you need to end it. For Watch Together, get the playback lined up first, because ten minutes of fixing a stream is ten minutes of the hour.',
-        'Headphones and a room where you can talk make the difference. Use a screen name, keep your address and payment details to yourself, and mute the notifications you would not want read out. Ask before recording anything. Either of you can say no to a topic at any point, and the good hours are the ones where both people say what they are up for early.',
+      [
+        'Sleep Call',
+        'Soft talk while you wind down, then quiet company. Agree how the call ends before it starts.',
       ],
-    },
-    {
-      heading: 'How is a Gamer Girl verified?',
-      paragraphs: [
-        'Duoly reviews every Gamer Girl application before she can accept a single Social order, and only verified accounts ever see them. That is the whole gate, and it is worth knowing what it is: no rank is checked here, because rank is not what you are booking. If you are comparing e-girl websites, the three things to look for are clear session rules, real prices on the page and a way to report a problem.',
-        'Social is friendly company and nothing else. Nobody under 18 is on either side of a booking, and dating, romantic or sexual services are outside the service. If a request or a behaviour crosses a line, use the order tools and write to support. Keep payment and messages on Duoly so the booking stays on record, and never send a private payment or your account details to anyone. The [terms](/terms) carry the cancellation, refund and dispute rules.',
+      ['Karaoke', 'Bring a playlist or pick from hers.'],
+    ],
+    lobby:
+      'Looking for a gamer girl to play with in your actual lobby? Those sessions live on each game page. Open [League of Legends](/games/league-of-legends), [Pokémon Unite](/games/pokemon-unite) or [any other game](/games) and pick the Gamer Girls tab. She plays on her account, you play on yours.',
+  },
+  audience: {
+    heading: 'Who books a Social session',
+    items: [
+      [
+        'The late player.',
+        'Your squad logged off at midnight, or lives six time zones away, and you still want to talk about the match.',
       ],
-    },
-  ],
+      [
+        'The new arrival.',
+        'You moved, the old group chat went quiet, and solo queue is where you spend your evenings. You are in large company: a Meta-Gallup survey across more than 140 countries found [24% of people worldwide feel very or fairly lonely](https://news.gallup.com/opinion/gallup/512618/almost-quarter-world-feels-lonely.aspx). An hour on voice is a small fix for a quiet Tuesday, and that is how Duoly sells it.',
+      ],
+      [
+        'The player worn down by lobbies.',
+        "In ADL's 2023 survey, [76% of adult players experienced harassment in online multiplayer games](https://www.adl.org/resources/report/hate-no-game-hate-and-harassment-online-games-2023). A booked call comes with rules both people agreed to and a report button.",
+      ],
+      [
+        'The fan without a watch party.',
+        'The final is on and none of your friends care.',
+      ],
+    ],
+    outro:
+      'Social is built for adults who want conversation, and it is the wrong place to look for dating.',
+  },
+  steps: {
+    heading: 'How booking works',
+    items: [
+      'Choose Social, then the activity and how many hours.',
+      'Pick your area so she knows your time zone, and add your Discord name. Duoly never asks for a game login or a password.',
+      'Pay once. Your order goes to every verified Gamer Girl, and the first to accept takes it.',
+      'Say hi in the order chat, agree a start time and join the call.',
+    ],
+    note: 'Use a screen name and ask before recording. The full flow is on [how Duoly works](/how-it-works).',
+  },
+  prices: {
+    heading: 'What a Social hour costs',
+    intro:
+      'All four activities cost the same per hour. Book several hours in one order and the discount comes off before you pay.',
+    note: 'The checkout total is the full charge, with no booking fee. Details on [fees and refunds](/fees-and-refunds).',
+  },
+  rules: {
+    heading: 'House rules',
+    items: [
+      [
+        '18+ on both sides.',
+        'Customers and Gamer Girls must both be 18 or older.',
+      ],
+      [
+        'Friendly company only.',
+        'A request for dating, romantic or sexual services ends the session and can end the account.',
+      ],
+      [
+        'Your accounts stay yours.',
+        "Nobody at Duoly asks for a login, and nobody may ask for, give or use another person's account.",
+      ],
+      [
+        'Everything stays on Duoly.',
+        'Payment, chat and reports run through your order room. Never send a private payment.',
+      ],
+      ['Wrong match?', `The order room gives you ${rerolls} after matching.`],
+      [
+        'Changed your mind?',
+        'Cancel free until a Gamer Girl accepts, and the full amount returns to your Duoly balance. An order nobody accepts within 5 minutes cancels itself and refunds in full.',
+      ],
+      [
+        'Something went wrong?',
+        'For a no-show, an early exit or toxic behavior, report it from the order room. A person at Duoly reviews it and can refund the order to your balance.',
+      ],
+    ],
+    outro:
+      'The full rules sit in the [terms](/terms) and on [trust and safety](/trust-and-safety).',
+  },
   faq: [
     [
-      'Is Social a dating service?',
-      'No. Social is friendly company only, never dating, romantic or sexual services. Everyone must be at least 18.',
+      'Is it normal to pay someone to play games with you?',
+      "It is common. A 2025 peer-reviewed paper, citing industry reports, says China's play companion market alone [grew from 200 million RMB in 2017 to over 2.5 billion RMB by 2021](https://journals.sagepub.com/doi/pdf/10.1177/20594364251369653). On Duoly you book a time slot and an activity, with prices, rules and a report route shown before you pay.",
     ],
     [
-      'Can I play Valorant during a Social booking?',
-      'Social is voice company without a game. For games, book a Valorant Gamer Girl service, priced per game.',
+      'Is a Social session a date?',
+      'No. It is friendly company on voice. Dating, romantic and sexual requests are against the rules and end the session.',
     ],
     [
-      'What does verified Gamer Girl mean?',
-      'Duoly reviewed the application and granted Gamer Girl access. Only verified Gamer Girls can accept Social orders.',
+      'Can I choose who I talk to?',
+      `Not before the order goes live. The first verified Gamer Girl to accept takes it, and you can re-roll twice in the first ${REROLL_MINUTES} minutes.`,
     ],
     [
-      'How long is a session?',
-      'One hour per unit, and you can book several hours in one order.',
+      'Can we play a game during a Social session?',
+      "Social is voice company without a game. To play together, book a Gamer Girl session on your game's page.",
     ],
     [
       'What do I need?',
-      'Discord with working voice and your Discord name. You do not need a game account.',
+      'Discord with a working microphone and your Discord name. No game account.',
     ],
     [
-      'Are several hours discounted?',
-      'Yes. 3 hours get 10 percent off, 5 get 20 percent and 10 get 25 percent.',
+      'How does this compare with E-Pal and other e-girl websites?',
+      'Duoly calls its e-girl service Gamer Girls, lists one price per hour, adds no top-up fee and keeps every booking on record. See the side by side on [compare Duoly with E-Pal](/compare/e-pal).',
     ],
   ],
   closing: {
-    heading: 'Ready for a friendly hour?',
-    text: 'Pick an activity, give your Discord name and meet your host on voice.',
+    heading: 'Book your first hour',
+    text: 'Pick an activity, add your Discord name and say hi once she accepts.',
   },
 };

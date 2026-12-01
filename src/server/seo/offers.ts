@@ -4,7 +4,11 @@ import { serversFor } from '../../design-reference/lib/servers.js';
 import { calculateQuote } from '../pricing';
 import { organizationSchema } from '../../site/seo';
 import { seatRule } from '../../contracts/seats';
-import type { QuoteContext } from '../../contracts/pricing';
+import {
+  BUNDLE_UNITS,
+  QUANTITY_DISCOUNT_PERCENT,
+  type QuoteContext,
+} from '../../contracts/pricing';
 
 /**
  * The selection a price example uses, without the customer's own choices. Teams
@@ -151,6 +155,51 @@ export function seoOffers(
         };
       });
     });
+}
+/**
+ * What a longer order of each service costs, quoted by the same calculator
+ * checkout charges with. The game's main service sells the Bundles tab packs
+ * (3, 5 and 10 units); every other service has the quantity picker, where 5
+ * units is the one discounted step (src/contracts/pricing.ts). Only unranked
+ * services are covered: a ranked service has no single total to show.
+ */
+export function multiUnitTotals(
+  offers: ReturnType<typeof seoOffers>,
+  context: QuoteContext,
+) {
+  const totals: Record<
+    string,
+    { units: number; percent: number; display: string }[]
+  > = {};
+  for (const offer of offers) {
+    if (offer.rank || totals[offer.id]) continue;
+    const { main } = servicesFor(offer.selection.gameId) as { main?: string };
+    const bundle = offer.id === main;
+    const units = bundle
+      ? [...BUNDLE_UNITS]
+      : Object.keys(QUANTITY_DISCOUNT_PERCENT).map(Number);
+    totals[offer.id] = units
+      .map((count) => {
+        const quote = calculateQuote(
+          {
+            ...offer.selection,
+            units: count,
+            ...(bundle ? { bundle: true } : {}),
+          },
+          { ...context, firstCoachingSessionEligible: false },
+        );
+        return {
+          units: count,
+          percent: quote.quantityDiscountPercent,
+          display: formatPrice(
+            quote.customer.amountMinor,
+            quote.customer.currency,
+          ),
+        };
+      })
+      .filter((step) => step.percent > 0);
+  }
+  return totals;
 }
 export function serviceSchema(
   name: string,

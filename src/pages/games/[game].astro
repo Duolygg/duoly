@@ -18,10 +18,12 @@ import { eurToUsd } from '../../server/fx';
 import { hubOffers, hubPrices } from '../../server/seo/hub';
 import {
   faqSchema,
+  multiUnitTotals,
   priceSummary,
   seoOffers,
   serviceSchema,
 } from '../../server/seo/offers';
+import { plain } from '../../components/seo/rich';
 import { serializeJsonLd } from '../../site/seo';
 const game = gameBySlug(Astro.params.game);
 if (!game) {
@@ -40,6 +42,7 @@ const context = {
   eurToUsd: currency.cur === 'USD' ? (await eurToUsd()).rate : 1,
 };
 const offers = legacy ? seoOffers(game.id, 'gg', context) : [];
+const totals = legacy ? multiUnitTotals(offers, context) : {};
 const groups = hub ? hubOffers(game.id, context) : undefined;
 // Hub copy quotes prices through tokens filled from the checkout pricing engine.
 const hubCopy =
@@ -53,7 +56,7 @@ const hubCopy =
 const description = hubCopy
   ? hubCopy.description
   : offers.length
-    ? `Play with an e-girl on Duoly: friendly Social voice sessions with Just Chat, Watch Together, Sleep Call or Karaoke. ${priceSummary(offers)}. 18+ only.`
+    ? copy.description.replace('{price}', priceSummary(offers))
     : `Explore ${game.name} booking options on Duoly. Our complete game guide is being prepared.`;
 const title = hubCopy
   ? hubCopy.title
@@ -74,7 +77,7 @@ const title = hubCopy
   {hubCopy && groups ? (
     <GameHub game={game} copy={hubCopy} offers={groups} />
   ) : finished ? (
-    <Hub game={game} offers={offers} />
+    <Hub game={game} offers={offers} totals={totals} />
   ) : (
     <PageIntro
       eyebrow="Games"
@@ -156,6 +159,19 @@ const title = hubCopy
       type="application/ld+json"
       set:html={serializeJsonLd(
         serviceSchema(copy.h1, `/games/${game.slug}`, offers, Astro.site!),
+      )}
+    />
+  )}
+  {finished && !hubCopy && (
+    <script
+      slot="head"
+      type="application/ld+json"
+      set:html={serializeJsonLd(
+        faqSchema(
+          copy.faq.map(([question, answer]) => [question, plain(answer)]),
+          `/games/${game.slug}`,
+          Astro.site!,
+        ),
       )}
     />
   )}

@@ -366,7 +366,7 @@ test('every sitemap URL that sells something links to an offer', () => {
   }
 });
 
-test('E-Pal comparison page is factual, dated and internally linked', () => {
+test('E-Pal alternatives page is factual, dated and internally linked', () => {
   const path = '/compare/e-pal';
   const page = pages[path];
   assert(page, 'crawl discovered the comparison page');
@@ -375,17 +375,31 @@ test('E-Pal comparison page is factual, dated and internally linked', () => {
   const article = page.schemas.find((s) => s['@type'] === 'Article');
   // The visible check date and the Article's dateModified come from the same
   // constant, so the test reads one and expects the other.
-  assert(html.includes(`Last checked ${article.dateModified}`), 'dated check');
-  assert.match(html, /€16\.17/);
-  assert.match(html, /€5\.99/);
+  assert(
+    html.includes(`Last checked <time datetime="${article.dateModified}"`),
+    'dated check',
+  );
+  // Duoly's sample price, once, in the comparison table.
+  assert.equal(html.match(/€5\.99/g)?.length, 1, 'one Duoly sample price');
   assert(html.includes('/games/league-of-legends'));
-  assert(html.includes('/games/valorant'));
+  assert(!html.includes('href="/games/valorant"'), 'no noindex Valorant link');
   assert(html.includes('/developers/mcp'));
+  // FAQPage JSON-LD repeats the visible questions and answers.
+  const faq = page.schemas.find((s) => s['@type'] === 'FAQPage');
+  assert(faq && faq.mainEntity.length >= 9, 'FAQPage');
+  for (const question of faq.mainEntity) {
+    assert(html.includes(question.name), `visible ${question.name}`);
+    assert(
+      html.includes(question.acceptedAnswer.text.replaceAll("'", '&#39;')) ||
+        html.includes(question.acceptedAnswer.text),
+      `visible answer for ${question.name}`,
+    );
+  }
   assert(!/epal\.gg[^"'\s]*\.(png|svg|jpg)/i.test(html), 'no E-Pal imagery');
   const webPage = page.schemas.find((s) => s['@type'] === 'Article');
   assert.equal(webPage.url, 'https://duoly.gg/compare/e-pal');
   assert.match(webPage.dateModified, /^\d{4}-\d{2}-\d{2}$/);
-  assert.equal(webPage.headline, 'Duoly vs E-Pal');
+  assert.equal(webPage.headline, 'E-Pal Alternatives and E-Pal vs Duoly');
   assert.equal(webPage.author.name, 'Duoly');
   assert(webPage.datePublished && webPage.image);
   assert(

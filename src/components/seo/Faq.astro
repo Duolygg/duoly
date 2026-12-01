@@ -1,9 +1,19 @@
 ---
+import { rich } from './rich';
 interface Props {
   items: [string, string][];
   heading?: string;
+  /**
+   * Render **bold** and [links](/path) in the answers. The page's FAQPage
+   * JSON-LD then carries `plain(answer)`, which is the same visible text.
+   */
+  linked?: boolean;
 }
-const { items, heading = 'Frequently asked questions' } = Astro.props;
+const {
+  items,
+  heading = 'Frequently asked questions',
+  linked = false,
+} = Astro.props;
 ---
 
 <section aria-labelledby="faq-h">
@@ -12,7 +22,7 @@ const { items, heading = 'Frequently asked questions' } = Astro.props;
     {items.map(([question, answer]) => (
       <details>
         <summary>{question}</summary>
-        <p>{answer}</p>
+        {linked ? <p set:html={rich(answer)} /> : <p>{answer}</p>}
       </details>
     ))}
   </div>
