@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { SITE_GAMES } from '../../src/site/games';
+import { lessons } from '../../src/content/coaching';
 
 for (const [path, priceCount] of [
   ['/about', 2],
@@ -61,6 +63,11 @@ const VOICE_PAGES = [
   '/fees-and-refunds',
   '/developers/mcp',
   '/coaching',
+  // Every game hub and coaching page, extended 1 December 2026: these
+  // templates carried most of the scorer habits ("using Discord" up to 16
+  // times on one page, "for example" in every block, a price per paragraph).
+  ...SITE_GAMES.map((game) => `/games/${game.slug}`),
+  ...Object.keys(lessons).map((slug) => `/games/${slug}/coaching`),
 ];
 for (const path of VOICE_PAGES) {
   test(`${path} never explains Duoly's own machinery to a reader`, async ({
@@ -118,6 +125,10 @@ for (const path of VOICE_PAGES) {
       (text.match(/for example/gi) ?? []).length,
       `${path}: for example`,
     ).toBeLessThanOrEqual(3);
+    expect(
+      (text.match(/using Discord/gi) ?? []).length,
+      `${path}: using Discord`,
+    ).toBeLessThanOrEqual(1);
 
     // The running prose only: an FAQ answer and a price table row are lifted on
     // their own, so each one has to carry its own figure.

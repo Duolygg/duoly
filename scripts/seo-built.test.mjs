@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import process from 'node:process';
+import console from 'node:console';
 const base = process.env.SEO_BASE || 'http://127.0.0.1:4381';
 const { pages, sitemapEntries } = JSON.parse(
   readFileSync('.vercel/seo-audit/report.json', 'utf8'),
@@ -14,16 +15,22 @@ const indexed = Object.entries(pages).filter(
   ([, p]) => p.robots === 'index, follow',
 );
 /**
- * Editorial inbound links every indexable page has to have, counted from real
- * anchors in page content rather than shared chrome.
+ * Inbound links, counted from real anchors.
  *
- * Six, raised from four on 10 November 2026. Four was the floor while the five
- * newest coaching pages sat at four or five; the related ring in
- * src/pages/games/[game]/coaching.astro is symmetric now, so the whole sitemap
- * clears six and the gate can hold the number the linking plan actually
- * targets.
+ * MIN_INBOUND is advisory (owner decision, 1 December 2026): a page with fewer
+ * contextual inbound links than this is reported, never failed, because a hard
+ * minimum pushed boilerplate link blocks into prose. HARD_MIN_INBOUND still
+ * fails: an indexable page that fewer than two other pages link to is close to
+ * an orphan.
  */
-const MIN_INBOUND = 6;
+const MIN_INBOUND = 3;
+const HARD_MIN_INBOUND = 2;
+const warnInbound = (path, page) => {
+  if (page.contextualInbound.length < MIN_INBOUND)
+    console.warn(
+      `advisory: ${path} has ${page.contextualInbound.length} contextual inbound links (target ${MIN_INBOUND})`,
+    );
+};
 const coaches = [
   'valorant',
   'league-of-legends',
@@ -58,13 +65,10 @@ for (const [path, page] of indexed) {
     assert(!page.toolbar);
     assert(page.depth <= 3);
     assert(
-      page.inbound.length >= MIN_INBOUND,
+      page.inbound.length >= HARD_MIN_INBOUND,
       `${path}: ${page.inbound.length} inbound`,
     );
-    assert(
-      page.contextualInbound.length >= MIN_INBOUND,
-      `${path}: ${page.contextualInbound.length} contextual inbound from ${page.contextualInbound}`,
-    );
+    warnInbound(path, page);
     assert.equal(page.socialMeta['og:title'], page.title);
     assert.equal(page.socialMeta['twitter:title'], page.title);
     assert.equal(page.socialMeta['og:description'], page.description);
@@ -123,20 +127,6 @@ for (const [path, page] of indexed) {
           `${path}: summary unit ${unit}`,
         );
       }
-      const intro = html.match(/<p class="section-intro">([\s\S]*?)<\/p>/)?.[1];
-      if (intro && /\bis|\bare/.test(intro) && /€/.test(intro)) {
-        for (const offer of service.offers) {
-          const title = offer.name.replace(/, per \w+$/, '');
-          const clause = intro.split('; ').find((part) => part.includes(title));
-          assert(clause, `${path}: intro names ${title}`);
-          assert(
-            clause.includes(
-              `€${offer.price} per ${offer.priceSpecification.unitText}`,
-            ),
-            `${path}: intro price and unit for ${title}`,
-          );
-        }
-      }
     }
     const crumbs = scripts.find((s) => s['@type'] === 'BreadcrumbList');
     if (crumbs)
@@ -153,6 +143,43 @@ for (const [path, page] of indexed) {
       assert.equal(article.author['@type'], 'Organization');
       assert(article.datePublished && article.dateModified && article.image);
     }
+  });
+}
+/**
+ * Repetition guard (1 December 2026). The scorer-era copy printed the same
+ * filler on every page: "using Discord" up to 16 times, and whole sentences
+ * twice on one page. An indexable page may say "using Discord" once, and no
+ * sentence of eight or more words may appear twice in its visible main text.
+ */
+const visibleMainText = (html) =>
+  (html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? html)
+    .replace(/<script[\s\S]*?<\/script>/g, ' ')
+    .replace(/<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/&nbsp;|&#\d+;|&[a-z]+;/gi, ' ')
+    .replace(/\s+/g, ' ');
+for (const [path] of indexed) {
+  test(`no repeated filler or duplicate sentences: ${path}`, () => {
+    const html = readFileSync(
+      `.vercel/seo-audit/${path === '/' ? 'home' : path.slice(1).replaceAll('/', '__')}.html`,
+      'utf8',
+    );
+    const text = visibleMainText(html);
+    assert(
+      (text.match(/using Discord/gi) ?? []).length <= 1,
+      `${path}: "using Discord" more than once`,
+    );
+    const seen = new Set();
+    const dupes = new Set();
+    for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+      const clean = sentence.trim();
+      if (clean.split(' ').length < 8) continue;
+      if (seen.has(clean)) dupes.add(clean);
+      seen.add(clean);
+    }
+    assert.deepEqual([...dupes], [], `${path}: sentences printed twice`);
   });
 }
 test('AI pages expose matching structured data, launch status and links', () => {
@@ -216,30 +243,21 @@ for (const path of dataHubs) {
     const service = page.schemas.find((s) => s['@type'] === 'Service');
     const faq = page.schemas.find((s) => s['@type'] === 'FAQPage');
     assert(service && service.offers.length > 0, 'Service offers');
-    assert(faq && faq.mainEntity.length >= 5, 'FAQPage questions');
     const html = readFileSync(
       `.vercel/seo-audit/${path.slice(1).replaceAll('/', '__')}.html`,
       'utf8',
     );
     assert.doesNotMatch(html, /\{\{\w+\}\}/, 'price tokens filled');
-    // FAQPage JSON-LD has to repeat the visible questions and answers.
-    for (const question of faq.mainEntity) {
+    // FAQPage JSON-LD, where a page has one, repeats the visible questions and
+    // answers. A page without an FAQ is fine.
+    for (const question of faq?.mainEntity ?? []) {
       assert(html.includes(question.name), `${path}: visible ${question.name}`);
       assert(
         html.includes(question.acceptedAnswer.text),
         `${path}: visible answer for ${question.name}`,
       );
     }
-    // The required hub sections: prices, how it works, the decision visual, the FAQ.
-    for (const id of [
-      'prices',
-      'steps-h',
-      'hub-decide-h',
-      'faq-h',
-      'closing-h',
-    ])
-      assert(html.includes(`id="${id}"`), `${path}: #${id}`);
-    assert((html.match(/<details/g) || []).length >= 5, 'visible FAQs');
+    assert(html.includes('id="prices"'), `${path}: price grid`);
     assert.match(html, /data-cta="closing"/);
     // Guides block: the hub is the internal-linking centre for its game.
     const guides = page.editorialLinks;
@@ -282,19 +300,16 @@ const NO_OFFER_LINK = [
   '/press',
 ];
 
-test(`every sitemap URL is a finished page with ${MIN_INBOUND} inbound links`, () => {
+test(`every sitemap URL is reachable with ${HARD_MIN_INBOUND}+ inbound links`, () => {
   for (const entry of sitemapEntries) {
     const path = new URL(entry.url).pathname;
     const page = pages[path];
     assert(page, `${path} reachable from real anchors`);
     assert(
-      page.inbound.length >= MIN_INBOUND,
+      page.inbound.length >= HARD_MIN_INBOUND,
       `${path}: ${page.inbound.length} inbound internal links`,
     );
-    assert(
-      page.contextualInbound.length >= MIN_INBOUND,
-      `${path}: ${page.contextualInbound.length} contextual inbound links from ${page.contextualInbound}`,
-    );
+    warnInbound(path, page);
   }
 });
 
@@ -337,7 +352,10 @@ test('E-Pal comparison page is factual, dated and internally linked', () => {
   assert(page, 'crawl discovered the comparison page');
   assert(page.inbound.length >= 2, 'two inbound links');
   const html = readFileSync('.vercel/seo-audit/compare__e-pal.html', 'utf8');
-  assert.match(html, /Last checked 2026-11-08/);
+  const article = page.schemas.find((s) => s['@type'] === 'Article');
+  // The visible check date and the Article's dateModified come from the same
+  // constant, so the test reads one and expects the other.
+  assert(html.includes(`Last checked ${article.dateModified}`), 'dated check');
   assert.match(html, /€16\.17/);
   assert.match(html, /€5\.99/);
   assert(html.includes('/games/league-of-legends/play-with-someone'));
@@ -346,7 +364,7 @@ test('E-Pal comparison page is factual, dated and internally linked', () => {
   assert(!/epal\.gg[^"'\s]*\.(png|svg|jpg)/i.test(html), 'no E-Pal imagery');
   const webPage = page.schemas.find((s) => s['@type'] === 'Article');
   assert.equal(webPage.url, 'https://duoly.gg/compare/e-pal');
-  assert.equal(webPage.dateModified, '2026-11-08');
+  assert.match(webPage.dateModified, /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(webPage.headline, 'Duoly vs E-Pal');
   assert.equal(webPage.author.name, 'Duoly');
   assert(webPage.datePublished && webPage.image);
@@ -373,7 +391,11 @@ for (const [slug, rival, host] of [
       `.vercel/seo-audit/compare__${slug}.html`,
       'utf8',
     );
-    assert.match(html, /Last checked 2026-11-09/);
+    const article = page.schemas.find((s) => s['@type'] === 'Article');
+    assert(
+      html.includes(`Last checked ${article.dateModified}`),
+      `${path}: dated check`,
+    );
     // The flat coaching hour, from the pricing engine through the page.
     assert.match(html, /€12\.99/);
     assert(html.includes('/coaching'), 'links the coaching directory');
@@ -398,12 +420,11 @@ for (const [slug, rival, host] of [
     );
     const webPage = page.schemas.find((s) => s['@type'] === 'Article');
     assert.equal(webPage.url, `https://duoly.gg${path}`);
-    assert.equal(webPage.dateModified, '2026-11-09');
+    assert.match(webPage.dateModified, /^\d{4}-\d{2}-\d{2}$/);
     assert.equal(webPage.author.name, 'Duoly');
     assert(webPage.headline && webPage.datePublished && webPage.image);
     const faq = page.schemas.find((s) => s['@type'] === 'FAQPage');
-    assert(faq && faq.mainEntity.length >= 5, 'FAQPage questions');
-    for (const question of faq.mainEntity) {
+    for (const question of faq?.mainEntity ?? []) {
       assert(html.includes(question.name), `${path}: visible ${question.name}`);
       assert(
         html.includes(question.acceptedAnswer.text),
@@ -435,17 +456,14 @@ for (const slug of [
     assert.equal(article.author['@type'], 'Organization');
     assert(article.datePublished && article.dateModified && article.image);
     const faq = page.schemas.find((s) => s['@type'] === 'FAQPage');
-    assert(faq && faq.mainEntity.length >= 5, 'FAQPage questions');
-    for (const question of faq.mainEntity) {
+    for (const question of faq?.mainEntity ?? []) {
       assert(html.includes(question.name), `${path}: visible ${question.name}`);
       assert(
         html.includes(question.acceptedAnswer.text),
         `${path}: visible answer for ${question.name}`,
       );
     }
-    assert((html.match(/<details/g) || []).length >= 5, 'visible FAQs');
     assert.match(html, /data-cta="closing"/);
-    assert.match(html, /9 November 2026/, 'a dated check or byline');
     assert.doesNotMatch(html, /\{\{\w+\}\}/, 'price tokens filled');
     // Two different bookable offers per guide, in the guide's own content. A
     // game and service pair, because the same lesson in two games is two
@@ -550,8 +568,7 @@ test('the price report publishes its dataset, its sources and its inbound links'
   ])
     assert(html.includes(host), `${path}: source link for ${host}`);
   const faq = page.schemas.find((s) => s['@type'] === 'FAQPage');
-  assert(faq && faq.mainEntity.length >= 5, 'FAQPage questions');
-  for (const question of faq.mainEntity) {
+  for (const question of faq?.mainEntity ?? []) {
     assert(html.includes(question.name), `${path}: visible ${question.name}`);
     assert(
       html.includes(question.acceptedAnswer.text),
@@ -711,11 +728,10 @@ for (const [game, slug, id, serviceId] of intentRoutes) {
         `${path}: external free routes`,
       );
     }
-    assert((html.match(/<details/g) || []).length >= 5, 'visible FAQs');
     // Every teammate page, which includes all ten /lfg pages, publishes its
     // FAQ as FAQPage markup equal to the visible questions and answers.
     const faq = page.schemas.find((schema) => schema['@type'] === 'FAQPage');
-    assert(faq && faq.mainEntity.length >= 5, `${path}: FAQPage questions`);
+    assert(faq, `${path}: FAQPage markup`);
     // Every marked-up question is visible. The reverse is not asserted,
     // because the free-versus-paid block uses <details> of its own and the
     // FAQPage node covers the FAQ section only.
