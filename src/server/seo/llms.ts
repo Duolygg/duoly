@@ -48,9 +48,9 @@ const GUIDE_ENTRIES: [string, string, string][] = [
     "Riot's party rank table for duos and trios, the four-stack ban, five-stack RR penalties, Premier entry rules and Riot's rules on shared accounts.",
   ],
   [
-    'How to choose a gaming coach',
-    '/blog/how-to-choose-a-gaming-coach',
-    'Five checks before paying a coach: rank proof, the session plan, the price per hour with fees, feedback tied to finished sessions and the refund terms.',
+    'Is gaming coaching worth it?',
+    '/blog/is-gaming-coaching-worth-it',
+    'What the research on practice, feedback and esports training shows, when a coach is worth paying for, eight checks before you book and what a coaching hour costs.',
   ],
   [
     'Free LFG or a paid teammate?',

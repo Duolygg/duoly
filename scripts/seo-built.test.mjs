@@ -420,7 +420,7 @@ for (const [slug, rival, host] of [
     assert.match(html, /€12\.99/);
     assert(html.includes('/coaching'), 'links the coaching directory');
     assert(
-      html.includes('/blog/how-to-choose-a-gaming-coach'),
+      html.includes('/blog/is-gaming-coaching-worth-it'),
       'links the coach guide',
     );
     assert(html.includes('/developers/mcp'));
@@ -463,7 +463,7 @@ for (const [slug, rival, host] of [
 // external claims and keeps its FAQPage markup equal to the visible questions.
 for (const slug of [
   'valorant-duo-rank-restrictions',
-  'how-to-choose-a-gaming-coach',
+  'is-gaming-coaching-worth-it',
   'free-lfg-or-paid-teammate',
 ]) {
   const path = `/blog/${slug}`;
@@ -933,6 +933,7 @@ test('required editorial links and two related coaching pages exist', () => {
 // page that covers them now, so old links and bookmarks keep working.
 const REDIRECTS = [
   ['/blog/how-to-find-a-valorant-duo', '/blog/valorant-duo-rank-restrictions'],
+  ['/blog/how-to-choose-a-gaming-coach', '/blog/is-gaming-coaching-worth-it'],
   ['/games/league-of-legends/play-with-someone', '/games/league-of-legends'],
   ['/games/league-of-legends/lfg', '/games/league-of-legends'],
   ['/games/valorant/lfg', '/games/valorant'],
