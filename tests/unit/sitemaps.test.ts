@@ -59,7 +59,7 @@ describe('per-type sitemaps', () => {
         'https://duoly.gg/games/minecraft/coaching 2026-12-01',
       );
       expect(
-        parts.guides.every((line) => /\/(blog|compare|reports)\//.test(line)),
+        parts.guides!.every((line) => /\/(blog|compare|reports)\//.test(line)),
       ).toBe(true);
       expect(parts.site).toContain(
         'https://duoly.gg/ ' +
