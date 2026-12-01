@@ -14,11 +14,13 @@ import {
   REPORT_PATH,
 } from '../../site/seo';
 import {
-  COMPETITOR_COUNT,
   HOURLY_COACHING,
   OBSERVATION_COUNT,
 } from '../../server/seo/price-report';
-import { SURVEY_CHECKED_LABEL } from '../../content/price-report-2026';
+import {
+  SNAPSHOT_PAGES,
+  SURVEY_CHECKED_LABEL,
+} from '../../content/price-report-2026';
 import {
   BUNDLE_PERCENTS as bundle,
   SHORT_GAME_PRICE,
@@ -246,9 +248,9 @@ const guides = [
       <p>
         One price survey, run by Duoly and published with its data. The{' '}
         <a href={REPORT_PATH}>2026 gaming coaching and teammate price report</a>{' '}
-        records every price {COMPETITOR_COUNT} platforms published on their own
-        pages on {SURVEY_CHECKED_LABEL}, which came to {OBSERVATION_COUNT}{' '}
-        observations. The median hourly coaching price was{' '}
+        records {OBSERVATION_COUNT} prices read from {SNAPSHOT_PAGES.length}{' '}
+        public listing pages on {SURVEY_CHECKED_LABEL}, each tied to a named
+        seller or product. The median hourly coaching price was{' '}
         {HOURLY_COACHING.median}, with {HOURLY_COACHING.low} at the bottom and{' '}
         {HOURLY_COACHING.high} at the top.
       </p>
