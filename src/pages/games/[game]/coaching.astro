@@ -130,6 +130,16 @@ const descriptions: Record<string, string> = {
   deadlock: `Deadlock coaching ${summary.toLowerCase()}. Book a live ranked match or an hour on macro and souls, and work on farming, items and Mid Boss timings.`,
 };
 const description = descriptions[game.slug]!;
+// The cover section answers its own heading first: which lessons exist, named
+// from the live offers, so the page never opens on advice alone.
+const lessonNames = [...new Set(offers.map((offer) => offer.title))];
+const listed =
+  lessonNames.length > 1
+    ? `${lessonNames.slice(0, -1).join(', ')} and ${lessonNames.at(-1)}`
+    : (lessonNames[0] ?? 'one lesson');
+const coverLead = lesson.headings?.cover
+  ? ''
+  : `${game.name} coaching on Duoly comes in ${lessonNames.length === 1 ? 'one format' : `${lessonNames.length} formats`}: ${listed}. Each one works on a problem from your own games. `;
 ---
 
 <SiteLayout
@@ -164,7 +174,10 @@ const description = descriptions[game.slug]!;
       <h2 id="get-h">
         {lesson.headings?.cover ?? `What does ${game.name} coaching cover?`}
       </h2>
-      <p>{withPrices(lesson.format, offers).replaceAll('**', '')}</p>
+      <p>
+        {coverLead}
+        {withPrices(lesson.format, offers).replaceAll('**', '')}
+      </p>
     </section>
     <CoachFormats
       copy={formats}
