@@ -14,7 +14,7 @@ const pages = [
   // They render no price grid of their own, so they reach the shared copy and
   // structured-data checks below only.
   '/blog/valorant-duo-rank-restrictions',
-  '/blog/how-to-choose-a-gaming-coach',
+  '/blog/is-gaming-coaching-worth-it',
   '/blog/free-lfg-or-paid-teammate',
   '/compare/metafy',
   '/compare/queueup',

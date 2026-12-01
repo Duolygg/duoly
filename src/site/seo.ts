@@ -37,9 +37,11 @@ export const LFG_GUIDE_PATH = '/blog/what-does-lfg-mean';
  */
 /** Moved from /blog/how-to-find-a-valorant-duo on 1 December 2026 (301). */
 export const VALORANT_GUIDE_PATH = '/blog/valorant-duo-rank-restrictions';
+/** Moved from /blog/how-to-choose-a-gaming-coach on 1 December 2026 (301). */
+export const COACH_GUIDE_PATH = '/blog/is-gaming-coaching-worth-it';
 export const GUIDE_PATHS = [
   VALORANT_GUIDE_PATH,
-  '/blog/how-to-choose-a-gaming-coach',
+  COACH_GUIDE_PATH,
   '/blog/free-lfg-or-paid-teammate',
 ] as const;
 /**

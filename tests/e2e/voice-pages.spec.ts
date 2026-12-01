@@ -48,7 +48,7 @@ const VOICE_PAGES = [
   '/blog/what-is-an-egirl',
   '/blog/what-does-lfg-mean',
   '/blog/valorant-duo-rank-restrictions',
-  '/blog/how-to-choose-a-gaming-coach',
+  '/blog/is-gaming-coaching-worth-it',
   '/blog/free-lfg-or-paid-teammate',
   '/compare/e-pal',
   '/compare/metafy',

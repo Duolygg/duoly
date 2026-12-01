@@ -70,8 +70,8 @@ export const CONTENT_SOURCES: Record<string, string[]> = {
   '/blog/valorant-duo-rank-restrictions': [
     'src/pages/blog/valorant-duo-rank-restrictions.astro',
   ],
-  '/blog/how-to-choose-a-gaming-coach': [
-    'src/pages/blog/how-to-choose-a-gaming-coach.astro',
+  '/blog/is-gaming-coaching-worth-it': [
+    'src/pages/blog/is-gaming-coaching-worth-it.astro',
   ],
   '/blog/free-lfg-or-paid-teammate': [
     'src/pages/blog/free-lfg-or-paid-teammate.astro',
@@ -254,7 +254,6 @@ for (const path of [
   '/blog',
   '/blog/what-is-an-egirl',
   '/blog/what-does-lfg-mean',
-  '/blog/how-to-choose-a-gaming-coach',
   '/blog/free-lfg-or-paid-teammate',
   '/compare/e-pal',
   '/compare/metafy',
@@ -439,7 +438,6 @@ for (const path of [
   '/press',
   '/blog/valorant-duo-rank-restrictions',
   '/blog',
-  '/blog/how-to-choose-a-gaming-coach',
   '/find-gaming-buddies',
   '/blog/what-does-lfg-mean',
   '/blog/free-lfg-or-paid-teammate',
@@ -454,5 +452,18 @@ for (const path of [
   ),
   ...liveIntentPages.map((page) => intentPath(page)),
   ...Object.keys(coachFormats).map((slug) => `/games/${slug}/coaching`),
+])
+  CONTENT_UPDATED[path] = '2026-12-01';
+
+/**
+ * 1 December 2026: the coach guide moved to /blog/is-gaming-coaching-worth-it
+ * with new copy, and the pages that linked the old address link the new one.
+ */
+for (const path of [
+  '/blog/is-gaming-coaching-worth-it',
+  '/coaching',
+  '/compare/metafy',
+  '/compare/queueup',
+  '/reports/gaming-coaching-and-teammate-prices-2026',
 ])
   CONTENT_UPDATED[path] = '2026-12-01';

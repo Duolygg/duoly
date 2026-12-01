@@ -1,0 +1,592 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import SeoHero from '../../components/seo/SeoHero.astro';
+import Faq from '../../components/seo/Faq.astro';
+import ClosingCta from '../../components/seo/ClosingCta.astro';
+import OfferCard from '../../components/seo/OfferCard.astro';
+import '../../components/seo/seo.css';
+import '../../components/seo/article.css';
+import '../../components/seo/free-vs-paid.css';
+import '../../components/seo/guide-article.css';
+import { pageViewer } from '../../site/viewer';
+import { heroOffer } from '../../server/seo/hero-offer';
+import { seoOffers, faqSchema } from '../../server/seo/offers';
+import { viewerCurrency } from '../../server/currency';
+import { eurToUsd } from '../../server/fx';
+import {
+  serializeJsonLd,
+  bookingHref,
+  CONTENT_DATES,
+  organizationSchema,
+  COACH_GUIDE_PATH,
+  REPORT_PATH,
+} from '../../site/seo';
+// The survey's own figures, imported so this guide always quotes the report
+// as it is published.
+import {
+  COMPETITOR_COUNT,
+  HOURLY_BANDS,
+  HOURLY_COACHING,
+} from '../../server/seo/price-report';
+import { SURVEY_CHECKED_LABEL } from '../../content/price-report-2026';
+
+const { viewer, csrf, currency: accountCurrency } = await pageViewer(Astro);
+const currency = await viewerCurrency(Astro.cookies, accountCurrency);
+const context = {
+  customerCurrency: currency.cur,
+  eurToUsd: currency.cur === 'USD' ? (await eurToUsd()).rate : 1,
+};
+// Lesson prices and units come from the same quotes the booking flow uses.
+const league = seoOffers('lol', 'training', context);
+const minecraft = seoOffers('mc', 'training', context);
+const pick = (offers: typeof league, id: string) =>
+  offers.find((offer) => offer.id === id)!;
+const lolVod = pick(league, 'vod');
+const lolLearn = pick(league, 'learn');
+const lolOffer = heroOffer('lol', 'vod', league, { coach: true })!;
+// The booking link spelled out, so the page names both lessons it sells.
+const mcOffer = {
+  ...heroOffer('mc', 'pvp', minecraft, { coach: true })!,
+  href: bookingHref('mc', { service: 'pvp' }),
+};
+/** The coach rank without the catalog's format suffix ("Grandmaster+ coach"). */
+const coachOf = (tier: string) => tier.split(' · ')[0]!;
+const underTwenty = HOURLY_BANDS[0]!.percent;
+const fiftyUp = HOURLY_BANDS[HOURLY_BANDS.length - 1]!.percent;
+
+const path = COACH_GUIDE_PATH;
+const title = 'Is Gaming Coaching Worth It? What the Research Shows';
+const description =
+  'No study proves paid coaching raises your rank. Here is what the research does show, when a coach is worth the money, and how to check one first.';
+const h1 = 'Is gaming coaching worth it?';
+const published = '2026-12-01';
+// Every source below was read on this day. Re-read them and move the date when
+// a study is updated or a published version replaces a preprint.
+const CHECKED = '1 December 2026';
+const lead =
+  'Gaming coaching is worth it when your problem is decisions you cannot see yourself making, the coach can show a checkable rank and a plan for the hour, and you do the homework afterwards. We found no controlled study showing paid coaching raises rank, and poor feedback can make you worse, so free replay review comes first for many players.';
+const studies = {
+  macnamara: 'https://pubmed.ncbi.nlm.nih.gov/24986855/',
+  kluger: 'https://psycnet.apa.org/record/1996-02773-003',
+  charness: 'https://onlinelibrary.wiley.com/doi/abs/10.1002/acp.1106',
+  nagorsky: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7447068/',
+  abbott:
+    'https://journals.humankinetics.com/view/journals/jege/1/1/article-jege.2022-0011.xml',
+  bennett: 'https://sportrxiv.org/index.php/server/preprint/view/479',
+  miao: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11316462/',
+  leis: 'https://journals.sagepub.com/doi/10.1177/17479541261455245',
+  wachholz:
+    'https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2024.1504205/full',
+};
+const sources = [
+  {
+    title:
+      'Macnamara, Hambrick and Oswald (2014), Deliberate practice and performance in music, games, sports, education, and professions: a meta-analysis. Psychological Science.',
+    url: studies.macnamara,
+  },
+  {
+    title:
+      'Kluger and DeNisi (1996), The effects of feedback interventions on performance. Psychological Bulletin.',
+    url: studies.kluger,
+  },
+  {
+    title:
+      'Charness, Tuffiash, Krampe, Reingold and Vasyukova (2005), The role of deliberate practice in chess expertise. Applied Cognitive Psychology.',
+    url: studies.charness,
+  },
+  {
+    title:
+      'Nagorsky and Wiemeyer (2020), The structure of performance and training in esports. PLoS One.',
+    url: studies.nagorsky,
+  },
+  {
+    title:
+      'Abbott et al. (2022), interviews with League of Legends players. Journal of Electronic Gaming and Esports.',
+    url: studies.abbott,
+  },
+  {
+    title:
+      'Bennett, Poulus, Novak et al. (2025), League of Legends practice behavior. SportRxiv preprint.',
+    url: studies.bennett,
+  },
+  {
+    title:
+      'Miao et al. (2024), meta-analysis of cognition in video game experts. PeerJ.',
+    url: studies.miao,
+  },
+  {
+    title:
+      'Scoping review of psychological interventions in esports (2026). International Journal of Sports Science and Coaching.',
+    url: studies.leis,
+  },
+  {
+    title:
+      'Wachholz, Gamper and Schnitzer (2025), an 8-week randomized trial of physical training for esports players. Frontiers in Sports and Active Living.',
+    url: studies.wachholz,
+  },
+];
+const worthIt = [
+  'You know the controls and the basic plan of the game, and your rank has stalled for weeks.',
+  'You can name one recurring mistake, or you suspect one and cannot find it in your own replays.',
+  'You will spend time between sessions on the homework the coach sets.',
+  'The coach passes every check in the next section.',
+  'The price fits a budget you can repeat, since one hour rarely changes a habit.',
+];
+const faqItems: [string, string][] = [
+  [
+    'Is gaming coaching worth it?',
+    'It is worth it when your problem is decisions you cannot see yourself making, the coach shows a checkable rank and a plan for the hour, and you practice between sessions. No controlled study shows paid coaching raises rank, so free replay review is the better first step for a new player.',
+  ],
+  [
+    'Does League of Legends coaching work?',
+    'No controlled study has tested League coaching against rank. Interviews with League players and data from 913 players both point to plenty of games played with a plan, and a coach who reviews your replays helps build that plan. It works best for a player who can name a recurring mistake and does the homework.',
+  ],
+  [
+    'Is Valorant coaching worth it?',
+    'Valorant coaching is worth it for decisions you cannot see in your own replays: utility timing, positioning after first contact and mid-round calls. For raw aim, the one trial we found linked aim trainer scores to hours played, so practice time is the cheaper fix there.',
+  ],
+  [
+    'Is CS2 coaching worth it?',
+    'The same test applies. Counter-Strike 2 lets you download the demo of a match you played, so a coach can stop on the round where it turned and show you the other option. Check the coach’s current level on a public profile before you pay.',
+  ],
+  [
+    'How do you choose a gaming coach?',
+    'Check a current rank on a public tracker, ask for a written plan for the hour and the homework that follows, and walk away from any promised rank. Compare the full price with fees, read the refund terms and keep payment inside the platform.',
+  ],
+  [
+    'How much does a gaming coach cost?',
+    `The median published coaching hour was ${HOURLY_COACHING.median} (${HOURLY_COACHING.medianEur}) across ${HOURLY_COACHING.count} hourly rates in the Duoly price survey of ${SURVEY_CHECKED_LABEL}. A Duoly lesson is ${lolVod.display} per ${lolVod.unit}.`,
+  ],
+  [
+    'Can a coach play on your account?',
+    'No. A coach never needs your password. Duoly lessons run on your own account, with voice and screen share on Discord.',
+  ],
+];
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: h1,
+  description: lead,
+  mainEntityOfPage: new URL(path, Astro.site!).href,
+  datePublished: published,
+  dateModified: CONTENT_DATES[path],
+  author: organizationSchema(Astro.site!),
+  publisher: organizationSchema(Astro.site!),
+  image: new URL('/og/duoly.jpg', Astro.site!).href,
+};
+const check = 'M6.5 11.2 3.3 8l1.1-1.1 2.1 2.1 5.1-5.1 1.1 1.1z';
+---
+
+<SiteLayout
+  title={title}
+  description={description}
+  indexing="index, follow"
+  viewer={viewer}
+  csrf={csrf}
+>
+  <article class="seo-page seo-article">
+    <Breadcrumbs
+      items={[
+        { name: 'Home', path: '/' },
+        { name: 'Blog', path: '/blog' },
+        { name: h1, path },
+      ]}
+    />
+    <SeoHero
+      eyebrow="Guide"
+      h1={h1}
+      lead={lead}
+      cta={{ href: '#checks-h', label: 'Check a coach first' }}
+      secondary={{ href: '#research-h', label: 'What the research says' }}
+      art={[
+        {
+          src: '/assets/games/league-of-legends.png',
+          alt: 'League of Legends game art',
+        },
+        { src: '/assets/games/minecraft.png', alt: 'Minecraft game art' },
+      ]}
+      chip={`9 studies read, ${CHECKED}`}
+      facts={[
+        'No controlled study of paid coaching on rank',
+        'Over a third of feedback studies lowered performance',
+        '8 checks before you pay a coach',
+      ]}
+    />
+    <p class="byline">
+      By <a href="/contact">Duoly team</a>. Published{' '}
+      <time datetime={published}>{CHECKED}</time>.
+    </p>
+    <p class="guide-standfirst">
+      That answer frustrates people who want a yes or a no. It is still the
+      honest one. The rest of this guide shows where it comes from, which
+      players should pay, which should wait, and how to check a coach before any
+      money moves.
+    </p>
+    <nav class="guide-toc" aria-label="In this guide">
+      <strong>In this guide</strong>
+      <ul>
+        <li>
+          <a href="#research-h">What the research says</a>
+        </li>
+        <li>
+          <a href="#feedback-h">Why a bad coach can make you worse</a>
+        </li>
+        <li>
+          <a href="#proof-h">Is there proof coaching raises rank?</a>
+        </li>
+        <li>
+          <a href="#games-h">League of Legends and Valorant</a>
+        </li>
+        <li>
+          <a href="#when-h">When coaching is worth paying for</a>
+        </li>
+        <li>
+          <a href="#checks-h">How to judge a coach before you pay</a>
+        </li>
+        <li>
+          <a href="#cost-h">What coaching costs</a>
+        </li>
+        <li>
+          <a href="#faq-h">Questions players ask</a>
+        </li>
+      </ul>
+    </nav>
+
+    <section class="seo-guide" aria-labelledby="research-h">
+      <h2 id="research-h">
+        What does the research say about practice and coaching?
+      </h2>
+      <p>
+        Practice matters, and it explains less than gaming forums assume. A{' '}
+        <a href={studies.macnamara} rel="noopener">
+          2014 meta-analysis in Psychological Science
+        </a>{' '}
+        pulled together studies of deliberate practice across music, sport,
+        education, professions and games, and concluded that it “is important,
+        but not as important as has been argued”. In games it explained 26% of
+        the differences in performance. Those games were mostly chess and
+        similar board games, so applying the figure to League or Valorant is an
+        analogy, and we treat it as one.
+      </p>
+      <p>
+        How you practice matters as much as how long. In a{' '}
+        <a href={studies.charness} rel="noopener">
+          study of chess players
+        </a>
+        , serious study alone was the strongest predictor of skill in both
+        samples, ahead of tournament play and formal lessons, although all three
+        counted. For a gamer, solo study means reviewing your own replays with a
+        question in mind. A good coach makes that time better. A coach you see
+        every other week cannot replace it.
+      </p>
+      <p>
+        The talent gap is smaller than many players assume. A{' '}
+        <a href={studies.miao} rel="noopener">
+          2024 meta-analysis of 15 studies
+        </a>{' '}
+        found that esports experts beat amateurs on cognitive tests by a small
+        margin (Hedges’ g = 0.373), mostly in spatial cognition and attention.
+        That study cannot say whether play builds those skills or whether the
+        skills attract players. It does leave plenty of the gap open to things a
+        person can learn.
+      </p>
+    </section>
+
+    <section class="seo-guide" aria-labelledby="feedback-h">
+      <h2 id="feedback-h">Why a bad coach can make you worse</h2>
+      <p>
+        Coaching is a form of feedback, and feedback has a known failure rate.
+        The classic{' '}
+        <a href={studies.kluger} rel="noopener">
+          Kluger and DeNisi meta-analysis
+        </a>{' '}
+        pooled 607 effect sizes. Feedback improved performance on average, yet
+        over a third of the feedback interventions made performance worse. The
+        authors link this to where feedback pulls your attention: their results
+        suggest feedback loses its effect as attention moves away from the task
+        and toward the self.
+      </p>
+      <p>
+        In gaming terms, a coach who pauses a replay at 1:42 and asks why you
+        peeked without utility is giving task feedback. A coach who spends the
+        hour telling you your game sense is bad pulls attention onto yourself,
+        and the research says that kind of hour can cost you. So ask whether
+        this particular coach gives feedback you can act on in your next match.
+      </p>
+    </section>
+
+    <section class="seo-guide" aria-labelledby="proof-h">
+      <h2 id="proof-h">Is there proof that coaching raises your rank?</h2>
+      <p class="guide-answer">
+        We found none. A{' '}
+        <a href={studies.leis} rel="noopener">
+          2026 scoping review
+        </a>{' '}
+        located only seven psychological intervention studies in esports,
+        published between 2022 and 2025, and described the field as one that
+        “remains exploratory”. None of the sources we read tests paid one-to-one
+        coaching against a control group with rank as the outcome, and a new
+        search on {CHECKED} found no such trial.
+      </p>
+      <p>
+        Coaching is also rare among the people you queue against. In a{' '}
+        <a href={studies.nagorsky} rel="noopener">
+          survey of 1,835 esports players
+        </a>
+        , 2% had a professional coach and 5% a mentor. 84% learned their
+        training methods from other players. The sample was voluntary and mostly
+        engaged players, which makes the 2% figure more striking.
+      </p>
+      <p>
+        Physical training did not move gaming scores either. An{' '}
+        <a href={studies.wachholz} rel="noopener">
+          8-week randomized trial at the University of Innsbruck
+        </a>{' '}
+        improved coordination and grip strength in 28 players and found “no
+        significant time or group effects for the gaming variables”. Hours
+        played did predict Aimlabs Grid Shot and Track Point scores.
+      </p>
+    </section>
+
+    <section class="seo-guide" aria-labelledby="games-h">
+      <h2 id="games-h">Is League of Legends or Valorant coaching worth it?</h2>
+      <p>
+        The same rules apply, with one difference in where a coach earns their
+        fee.
+      </p>
+      <p>
+        In League, top players are skeptical of volume alone. In{' '}
+        <a href={studies.abbott} rel="noopener">
+          interviews with ten professional and semi-professional players
+        </a>
+        , the players said the dominant grind, meaning a high quantity of games,
+        was not the most effective way to develop. Volume still shows up in the
+        data: across 913 players drawn from Riot’s API,{' '}
+        <a href={studies.bennett} rel="noopener">
+          Challenger players played more matches per day
+        </a>{' '}
+        and went fewer days without a match. That is a correlation. Read
+        together, the two studies point to plenty of games with a plan behind
+        them, which is the part a coach can help build.
+      </p>
+      <p>
+        In Valorant, the Innsbruck trial above is the closest evidence, and it
+        links aim scores to hours played. Spend coaching money on what hours
+        alone do not show you, such as utility timing, positioning after first
+        contact and mid-round calls. Our{' '}
+        <a href="/games/league-of-legends/coaching">
+          League of Legends coaching
+        </a>{' '}
+        and <a href="/games/minecraft/coaching">Minecraft PvP coaching</a> pages
+        list the lesson formats in each game.
+      </p>
+    </section>
+
+    <section class="seo-guide" aria-labelledby="when-h">
+      <h2 id="when-h">When is coaching worth paying for?</h2>
+      <p>Coaching is likely worth it if you can tick most of these:</p>
+      <div class="guide-one">
+        <article
+          class="card guide-card"
+          aria-label="Signs coaching will pay off"
+        >
+          <p class="guide-tag guide-tag-paid">Worth paying for</p>
+          <p class="guide-card-title">Signs a coach will pay off</p>
+          <ul class="icon-list">
+            {worthIt.map((item) => (
+              <li class="is-yes">
+                <svg class="mark" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d={check} />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+      <p>
+        Free options are the better choice when you are new to a game, when you
+        have never watched your own replays, or when your problem is how much
+        you play. Start by replaying three losses and writing down the moment
+        each one turned. Bring those notes to a free community server, a friend
+        who plays a rank above you, or a free intro session: in the{' '}
+        <a href={REPORT_PATH}>2026 Duoly price survey</a>, WeCoach and QueueUp
+        both advertised free intros on {SURVEY_CHECKED_LABEL}. If you mostly
+        want someone reliable to play with, read{' '}
+        <a href="/blog/free-lfg-or-paid-teammate">
+          free LFG or a paid teammate
+        </a>{' '}
+        first.
+      </p>
+    </section>
+
+    <section class="seo-guide" aria-labelledby="checks-h">
+      <h2 id="checks-h">How to judge a coach before you pay</h2>
+      <p>Every item below can be checked in a message before you book.</p>
+      <ol class="coach-checks">
+        <li>
+          <strong>A rank you can check.</strong> Ask for the in-game name and
+          region, open a public tracker, and read the current season. A peak
+          from several seasons ago tells you less.
+        </li>
+        <li>
+          <strong>A written plan for the hour.</strong> One goal, the material
+          (a replay, a live game or a drill), and what you will practice
+          afterwards. An hour with no plan turns into a chat.
+        </li>
+        <li>
+          <strong>Homework.</strong> Ask what you will practice between sessions
+          and how the coach will check it next time.
+        </li>
+        <li>
+          <strong>Feedback on decisions.</strong> Ask how they would review one
+          of your rounds or fights. You want timestamps and alternatives.
+        </li>
+        <li>
+          <strong>No rank promise.</strong> Nobody can sell a result in a game
+          that other players also decide. Walk away from a deadline guarantee.
+        </li>
+        <li>
+          <strong>The full price.</strong> Compare the checkout total, fees
+          included, and keep payment inside the platform.
+        </li>
+        <li>
+          <strong>Refund terms you have read.</strong> Know what happens if the
+          coach does not show. Duoly’s are on the{' '}
+          <a href="/fees-and-refunds">fees and refunds</a> page.
+        </li>
+        <li>
+          <strong>Your login stays yours.</strong> A coach never needs your
+          password.
+        </li>
+      </ol>
+    </section>
+
+    <section class="seo-guide" aria-labelledby="cost-h">
+      <h2 id="cost-h">What does gaming coaching cost in 2026?</h2>
+      <p>
+        The <a href={REPORT_PATH}>2026 Duoly price survey</a> read the public
+        pages of {COMPETITOR_COUNT} coaching and teammate platforms on{' '}
+        {SURVEY_CHECKED_LABEL}. The median published coaching hour was{' '}
+        {HOURLY_COACHING.median} ({HOURLY_COACHING.medianEur}), across{' '}
+        {HOURLY_COACHING.count} hourly rates running from {HOURLY_COACHING.low}{' '}
+        to {HOURLY_COACHING.high}. {underTwenty}% of those rates sat under USD
+        20.00 and {fiftyUp}% at USD 50.00 or more.
+      </p>
+      <p>
+        Fees change the total. Metafy publishes a 3.7% platform fee plus USD
+        1.79 and a 2.9% processing fee plus USD 0.40 on top of the listed price.
+        The survey measured no coaching outcome, so a higher price tells you
+        nothing about a better lesson. The checks above do.
+      </p>
+    </section>
+
+    <section class="seo-guide" aria-labelledby="duoly-h">
+      <h2 id="duoly-h">Coaching on Duoly</h2>
+      <p>
+        A Duoly lesson costs {lolVod.display} per {lolVod.unit} for replay
+        reviews and focused lessons, the same in every game Duoly coaches. Play
+        and Learn, where the coach joins a live match with you, is priced per{' '}
+        {lolLearn.unit} in League of Legends, at the same price. Every lesson
+        names the coach’s rank tier, and nothing is added at checkout. Browse
+        every format on the <a href="/coaching">coaching page</a>.
+      </p>
+    </section>
+
+    <OfferCard
+      offer={lolOffer}
+      coach
+      art={{ src: '/assets/games/league-of-legends.png', alt: '' }}
+      text={`A ${coachOf(lolOffer.tier)} goes through one of your recorded games with you, stopping where it turned. Bring the replay and one question.`}
+    />
+    <OfferCard
+      offer={mcOffer}
+      coach
+      art={{ src: '/assets/games/minecraft.png', alt: '' }}
+      text={`A ${coachOf(mcOffer.tier)} drills aim, combos, strafing, rod and bow play with you in duels on practice servers.`}
+    />
+
+    <Faq heading="Questions players ask about coaching" items={faqItems} />
+
+    <section class="seo-guide" aria-labelledby="sources-h">
+      <h2 id="sources-h">Sources</h2>
+      <p class="guide-note">
+        Last checked {CHECKED}. Each study was read on the page linked below.
+      </p>
+      <ol class="guide-sources">
+        {sources.map((source) => (
+          <li>
+            <a href={source.url} rel="noopener">
+              {source.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <ClosingCta
+      heading="Bring one question to your first lesson"
+      text="Pick the mistake that keeps costing you games, find the replay where it happens, and book an hour with a coach whose rank and plan you have checked. Leave with homework, play your next games with it, then decide whether a second lesson is worth it."
+      href={bookingHref('lol', { service: 'vod' })}
+      label="Book a coaching hour"
+      art={{ src: '/assets/games/league-of-legends.png', alt: '' }}
+    />
+
+    <nav class="related" aria-label="Related pages">
+      <h2>Keep reading</h2>
+      <div class="chips">
+        <a href="/coaching">Esports coaching by game</a>
+        <a href="/games/league-of-legends/coaching">
+          League of Legends coaching
+        </a>
+        <a href="/games/minecraft/coaching">Minecraft PvP coaching</a>
+        <a href={REPORT_PATH}>Gaming coaching prices in 2026</a>
+        <a href="/compare/metafy">Duoly compared with Metafy</a>
+        <a href="/compare/queueup">Duoly compared with QueueUp</a>
+        <a href="/blog/free-lfg-or-paid-teammate">
+          Free LFG or a paid teammate?
+        </a>
+        <a href="/blog">All Duoly guides</a>
+      </div>
+    </nav>
+  </article>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={serializeJsonLd(article)}
+  />
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={serializeJsonLd(faqSchema(faqItems, path, Astro.site!))}
+  />
+</SiteLayout>
+
+<style>
+  .coach-checks {
+    display: grid;
+    gap: 12px;
+    max-width: 70ch;
+    margin: 16px 0 0;
+    padding-left: 24px;
+  }
+  .guide-standfirst {
+    max-width: 70ch;
+    margin: 20px 0 24px;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .guide-sources {
+    display: grid;
+    gap: 8px;
+    max-width: 70ch;
+    margin: 12px 0 0;
+    padding-left: 22px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .coach-checks strong {
+    color: #f3eeff;
+  }
+</style>

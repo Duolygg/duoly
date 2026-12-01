@@ -49,8 +49,8 @@ const PAGES: [string, string][] = [
     'src/pages/blog/valorant-duo-rank-restrictions.astro',
   ],
   [
-    '/blog/how-to-choose-a-gaming-coach',
-    'src/pages/blog/how-to-choose-a-gaming-coach.astro',
+    '/blog/is-gaming-coaching-worth-it',
+    'src/pages/blog/is-gaming-coaching-worth-it.astro',
   ],
   [
     '/blog/free-lfg-or-paid-teammate',
