@@ -17,28 +17,41 @@ import { heroOffer } from '../../server/seo/hero-offer';
 import { viewerCurrency } from '../../server/currency';
 import { eurToUsd } from '../../server/fx';
 import {
-  EPAL_TWO_FIGURE_CARDS,
+  FIRST_PUBLISHED,
+  FIRST_PUBLISHED_LABEL,
+  SNAPSHOT_PAGES,
   SURVEY_CHECKED,
   SURVEY_CHECKED_LABEL,
   SURVEY_FX,
+  TERMS_CHECKED_LABEL,
 } from '../../content/price-report-2026';
+import { PREVIOUS_CHECKED_LABEL } from '../../content/price-report-2026-11-10';
 import { BUNDLE_PERCENTS } from '../../server/seo/teammate-facts';
 import {
   ANSWERED_COUNT,
   BLOCKED_PLATFORMS,
+  CAPTURE_WINDOW,
   COMPETITOR_COUNT,
   CSV_HEADER,
   DUOLY,
+  EPAL_SAMPLE,
   FREE_PLATFORMS,
   HOURLY_BANDS,
   HOURLY_BY_SOURCE,
   HOURLY_COACHING,
+  HOURLY_MEDIAN_AT_PREVIOUS_FX,
   HOURLY_TOP_SOURCE,
+  METAFY_SAMPLE,
   NO_PRICE_PLATFORMS,
   OBSERVATION_COUNT,
+  PREVIOUS_EDITION,
+  QUEUEUP_INSTANT,
+  SELLER_COUNT,
+  SENSEI_ASSESSMENT,
   SESSION_COACHING,
   TABLE,
   TEAMMATE_PER_GAME,
+  TEAMMATE_TIME,
   VERIFIED_PLATFORM_NAMES,
   VERIFIED_PLATFORMS,
 } from '../../server/seo/price-report';
@@ -74,8 +87,8 @@ const path = REPORT_PATH;
 const csv = REPORT_CSV_PATH;
 const title = 'Gaming Coaching and Teammate Prices 2026 | Duoly';
 const h1 = 'Gaming coaching and teammate prices in 2026';
-const published = SURVEY_CHECKED;
-const description = `Original survey: ${HOURLY_COACHING.count} verified hourly coaching rates across ${COMPETITOR_COUNT} platforms, a median of ${HOURLY_COACHING.median} an hour, with the method, every source and a CSV download.`;
+const published = FIRST_PUBLISHED;
+const description = `Price survey of public coaching and teammate listings, read ${SURVEY_CHECKED_LABEL}: ${HOURLY_COACHING.count} hourly rates, a median of ${HOURLY_COACHING.median}, every seller named, CSV included.`;
 /** The band chart's widest bar, so the bars are drawn to scale. */
 const widestBand = Math.max(...HOURLY_BANDS.map((band) => band.count));
 const weCoachValorant = HOURLY_BY_SOURCE.find(
@@ -96,6 +109,72 @@ const silhouette = platform('Silhouette');
 const kaki = platform('KAKI Gaming');
 const wecoach = platform('WeCoach');
 const duoly = platform('Duoly');
+/** The one teammate offer sold by the clock, read off its own row. */
+const teammateTime = TEAMMATE_TIME[0]!;
+const previous = PREVIOUS_EDITION;
+/** The Metafy formats that are neither an hour nor an unlabelled session. */
+const metafyOther = new Intl.ListFormat('en', { type: 'conjunction' }).format(
+  METAFY_SAMPLE.otherUnits.map(
+    ({ unit, count }) => `${count} sold per ${unit}`,
+  ),
+);
+/**
+ * The edition comparison, first edition beside this one. Every cell is
+ * computed: the first edition from its own rows at its own exchange rate.
+ */
+const changes: [string, string, string][] = [
+  ['Prices recorded', `${previous.observations}`, `${OBSERVATION_COUNT}`],
+  [
+    'Seller or product named on each row',
+    'No',
+    `Yes, ${SELLER_COUNT} sellers plus fixed platform packages`,
+  ],
+  [
+    'Hourly coaching rates',
+    `${previous.hourly.count}`,
+    `${HOURLY_COACHING.count}`,
+  ],
+  [
+    'Median coaching hour',
+    `${previous.hourly.median} (${previous.hourly.medianEur})`,
+    `${HOURLY_COACHING.median} (${HOURLY_COACHING.medianEur})`,
+  ],
+  [
+    'Hourly range',
+    `${previous.hourly.low} to ${previous.hourly.high}`,
+    `${HOURLY_COACHING.low} to ${HOURLY_COACHING.high}`,
+  ],
+  [
+    'Coaching sessions with no stated duration',
+    `${previous.session.count}, median ${previous.session.median}`,
+    `${SESSION_COACHING.count}, median ${SESSION_COACHING.median}`,
+  ],
+  [
+    'E-Pal teammate price per game',
+    `${previous.teammatePerGame.count} cards, median ${previous.teammatePerGame.median} (${previous.teammatePerGame.medianEur})`,
+    `${TEAMMATE_PER_GAME.count} cards, median ${TEAMMATE_PER_GAME.median} (${TEAMMATE_PER_GAME.medianEur})`,
+  ],
+  [
+    'E-Pal teammate time offer',
+    previous.teammateTime.join('; '),
+    teammateTime.label,
+  ],
+  [
+    'E-Pal cards left out under the discount badge rule',
+    `${previous.epalExcluded}`,
+    `${EPAL_SAMPLE.excluded} of ${EPAL_SAMPLE.shown}`,
+  ],
+  [
+    'Metafy rows',
+    `${previous.metafyRows}`,
+    `${METAFY_SAMPLE.count}, cards visible by default`,
+  ],
+  [
+    'Euro conversion',
+    `1 euro to ${previous.fx.usdPerEur} US dollars, ECB, ${previous.fx.publishedLabel}`,
+    `1 euro to ${SURVEY_FX.usdPerEur} US dollars, ECB, ${SURVEY_FX.publishedLabel}`,
+  ],
+];
 const bandList = HOURLY_BANDS.map(
   (band) => `${band.label}, ${band.count} rates`,
 ).join('; ');
@@ -113,6 +192,7 @@ const sources = TABLE.flatMap((row) =>
     platform: row.name,
     title: source.title,
     url: source.url,
+    accessed: source.accessed,
   })),
 );
 const faqItems: [string, string][] = [
@@ -122,23 +202,23 @@ const faqItems: [string, string][] = [
   ],
   [
     'What does a paid gaming teammate cost per game?',
-    `On E-Pal, ${TEAMMATE_PER_GAME.count} Valorant cards showed one price per game, ${TEAMMATE_PER_GAME.low} to ${TEAMMATE_PER_GAME.high}, median ${TEAMMATE_PER_GAME.median}. E-Pal prices 1 Buff at USD 1.00. A Duoly teammate game runs ${DUOLY.teammateFrom} to ${DUOLY.teammateTo}.`,
+    `On E-Pal on ${SURVEY_CHECKED_LABEL}, ${TEAMMATE_PER_GAME.count} Valorant cards showed one price per game, ${TEAMMATE_PER_GAME.low} to ${TEAMMATE_PER_GAME.high}, median ${TEAMMATE_PER_GAME.median}. E-Pal prices 1 Buff at USD 1.00. A Duoly teammate game runs ${DUOLY.teammateFrom} to ${DUOLY.teammateTo}.`,
   ],
   [
     'Which gaming platforms publish their prices openly?',
-    `${VERIFIED_PLATFORMS} of the ${COMPETITOR_COUNT} did: ${verifiedList}. ${FREE_PLATFORMS.length} charge nothing, ${NO_PRICE_PLATFORMS.length - FREE_PLATFORMS.length - BLOCKED_PLATFORMS.length} describe provider-set prices without showing one, and ${BLOCKED_PLATFORMS.length} returned HTTP 403.`,
+    `In the first edition's reading on ${TERMS_CHECKED_LABEL}, ${VERIFIED_PLATFORMS} of the ${COMPETITOR_COUNT} did: ${verifiedList}. ${FREE_PLATFORMS.length} charge nothing, ${NO_PRICE_PLATFORMS.length - FREE_PLATFORMS.length - BLOCKED_PLATFORMS.length} describe provider-set prices without showing one, and ${BLOCKED_PLATFORMS.length} returned HTTP 403. The ${SURVEY_CHECKED_LABEL} snapshot re-read the price pages of those ${VERIFIED_PLATFORMS} only.`,
   ],
   [
     'How were these prices verified?',
-    `Our survey read each figure from the platform's own public page on ${SURVEY_CHECKED_LABEL}, and every dataset row carries that URL and date. A price we could not read was dropped rather than estimated.`,
+    `Our survey read each figure from the platform's own public page on ${SURVEY_CHECKED_LABEL}. Every dataset row names the seller, links the seller profile or product, and carries the page URL and the UTC capture time. A price we could not read was dropped rather than estimated.`,
   ],
   [
     'Can I download this price data?',
-    `Yes. The CSV at duoly.gg${csv} carries all ${OBSERVATION_COUNT} observations plus the Duoly rows, each with its source URL and check date. It is free to reuse under ${REPORT_LICENSE.name} with credit to Duoly.`,
+    `Yes. The CSV at duoly.gg${csv} carries all ${OBSERVATION_COUNT} observations plus the Duoly rows, each with its seller, source URL and capture time. It is free to reuse under ${REPORT_LICENSE.name} with credit to Duoly.`,
   ],
   [
     'Do platform fees change the price you pay?',
-    `Yes, and they differ. Metafy states a 3.7% platform fee plus USD 1.79 and a 2.9% processing fee plus USD 0.40. E-Pal charges 10% on a top-up. Duoly adds nothing at checkout.`,
+    `Yes, and they differ. On ${TERMS_CHECKED_LABEL}, Metafy stated a 3.7% platform fee plus USD 1.79 and a 2.9% processing fee plus USD 0.40, and E-Pal a 10% fee on a top-up. Duoly adds nothing at checkout.`,
   ],
 ];
 const article = {
@@ -156,8 +236,8 @@ const article = {
 const dataset = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
-  name: 'Gaming coaching and teammate prices, November 2026',
-  description: `Prices for gaming coaching and paid gaming teammates, read from ${COMPETITOR_COUNT} platforms' own public pages on ${SURVEY_CHECKED}, plus Duoly's own published prices. ${OBSERVATION_COUNT} verified observations with the source URL and check date on every row.`,
+  name: 'Gaming coaching and teammate prices, December 2026 snapshot',
+  description: `Prices for gaming coaching and paid gaming teammates, read from the public price pages of ${VERIFIED_PLATFORMS} platforms on ${SURVEY_CHECKED}, plus Duoly's own published prices. ${OBSERVATION_COUNT} verified observations, each naming its seller or product, with the source URL and UTC capture time on every row. First edition read ${previous.checked}.`,
   url: new URL(path, Astro.site!).href,
   identifier: new URL(path, Astro.site!).href,
   creator: organizationSchema(Astro.site!),
@@ -165,10 +245,11 @@ const dataset = {
   datePublished: published,
   dateModified: CONTENT_DATES[path],
   temporalCoverage: SURVEY_CHECKED,
+  version: SURVEY_CHECKED,
   isAccessibleForFree: true,
   license: REPORT_LICENSE.url,
   measurementTechnique:
-    'Manual reading of each platform public pricing page, one row per displayed price, with no estimated values',
+    'Reading of each platform public pricing page, one row per seller and displayed price, Metafy cards visible by default only, E-Pal cards with a two-figure discount badge excluded, with no estimated values',
   variableMeasured: [...CSV_HEADER],
   distribution: [
     {
@@ -200,7 +281,7 @@ const dataset = {
     <SeoHero
       eyebrow="Price report"
       h1={h1}
-      lead={`We read the public pricing pages of ${COMPETITOR_COUNT} gaming coaching and teammate platforms on ${SURVEY_CHECKED_LABEL} and recorded every price each one published. This page is the result: ${OBSERVATION_COUNT} verified prices, the method behind them, every source link and a CSV you can download.`}
+      lead={`On ${SURVEY_CHECKED_LABEL} we read the public price pages of the ${VERIFIED_PLATFORMS} gaming coaching and teammate platforms that publish a price and recorded every price shown, each with the seller or product it belongs to. This page is the result: ${OBSERVATION_COUNT} verified prices, the method behind them, every source link and a CSV you can download.`}
       price={`Median coaching hour: ${HOURLY_COACHING.median}`}
       cta={{ href: '#findings-h', label: 'Read the findings' }}
       secondary={{ href: csv, label: 'Download the CSV' }}
@@ -211,22 +292,24 @@ const dataset = {
           alt: 'League of Legends game art',
         },
       ]}
-      chip={`Checked ${SURVEY_CHECKED}`}
+      chip={`Snapshot ${SURVEY_CHECKED}`}
       facts={[
         `${OBSERVATION_COUNT} verified prices`,
         `${VERIFIED_PLATFORMS} of ${COMPETITOR_COUNT} platforms published one`,
         `${HOURLY_COACHING.count} hourly coaching rates`,
-        'Every row carries its source and date',
+        'Every row names its seller and source',
       ]}
     />
     <p class="byline">
-      Research by the <a href="/contact">Duoly team</a>. Published{' '}
-      <time datetime={published}>{SURVEY_CHECKED_LABEL}</time>. This report is a
-      reading of public pricing pages rather than a test of the services. Our
-      survey opened {COMPETITOR_COUNT} gaming coaching and teammate platforms on
-      one day and recorded {OBSERVATION_COUNT} published prices from the{' '}
-      {VERIFIED_PLATFORMS} platforms that showed one. The median coaching hour
-      came out at {HOURLY_COACHING.median}, or {HOURLY_COACHING.medianEur}, with{' '}
+      Research by the <a href="/contact">Duoly team</a>. First published{' '}
+      <time datetime={published}>{FIRST_PUBLISHED_LABEL}</time>, updated with a
+      new snapshot on{' '}
+      <time datetime={SURVEY_CHECKED}>{SURVEY_CHECKED_LABEL}</time>. This report
+      is a reading of public pricing pages rather than a test of the services.
+      The current edition re-read the price pages of the {VERIFIED_PLATFORMS}{' '}
+      platforms that publish a price and recorded {OBSERVATION_COUNT} prices,
+      each tied to a named seller or product. The median coaching hour came out
+      at {HOURLY_COACHING.median}, or {HOURLY_COACHING.medianEur}, with{' '}
       {HOURLY_BANDS[0]!.percent}% of hourly rates under USD 20.00 and{' '}
       {HOURLY_BANDS[4]!.percent}% at USD 50.00 or more. Every euro figure in the
       report uses one rate, the {SURVEY_FX.source} of {SURVEY_FX.publishedLabel}
@@ -254,6 +337,9 @@ const dataset = {
           <a href="#method-h">How was this survey done?</a>
         </li>
         <li>
+          <a href="#changes-h">Changes in this edition</a>
+        </li>
+        <li>
           <a href="#table-h">Which prices did the survey verify?</a>
         </li>
         <li>
@@ -276,12 +362,12 @@ const dataset = {
       <p>
         The median published price of a gaming coaching hour is{' '}
         {HOURLY_COACHING.median}, and the full set runs from{' '}
-        {HOURLY_COACHING.low} to {HOURLY_COACHING.high} an hour. We read{' '}
-        {COMPETITOR_COUNT} platforms on {SURVEY_CHECKED_LABEL} and recorded{' '}
-        {OBSERVATION_COUNT} prices from the {VERIFIED_PLATFORMS} that published
-        one. What stood out was the median, the gap between the three service
-        types, and how much the fees change a total. Every figure also sits in
-        the table further down, next to the page it came from.
+        {HOURLY_COACHING.low} to {HOURLY_COACHING.high} an hour. On{' '}
+        {SURVEY_CHECKED_LABEL} we recorded {OBSERVATION_COUNT} prices from the{' '}
+        {VERIFIED_PLATFORMS} platforms that publish one. What stood out was the
+        median, the gap between the three service types, and how much the fees
+        change a total. Every figure also sits in the table further down, next
+        to the page it came from.
       </p>
       <ul class="report-findings">
         <li>
@@ -321,10 +407,11 @@ const dataset = {
           <span class="report-finding-label">Platform fees vary</span>
           <span class="report-finding-big">3.7% plus USD 1.79</span>
           <span class="report-finding-sub">
-            What Metafy states it adds to a buyer's subtotal
+            What Metafy stated it adds to a buyer's subtotal, read{' '}
+            {TERMS_CHECKED_LABEL}
           </span>
           <span class="report-finding-text">
-            Fees decide the total. Metafy publishes a 3.7% platform fee plus USD
+            Fees decide the total. Metafy published a 3.7% platform fee plus USD
             1.79 and a 2.9% processing fee plus USD 0.40. E-Pal charges 10% on a
             wallet top-up. QueueUp refunds up to USD 35.00 after a first paid
             session. A Duoly order nobody accepts refunds itself after{' '}
@@ -350,22 +437,23 @@ const dataset = {
         </a>{' '}
         published on {SURVEY_FX.publishedLabel}. Our survey found{' '}
         {HOURLY_COACHING.count} rates sold explicitly by the hour, from only{' '}
-        {HOURLY_COACHING.platforms.length} platforms that publish one openly.{' '}
+        {HOURLY_COACHING.platforms.length} platforms that publish one openly:{' '}
         {weCoachValorant.spread.count} Valorant coach cards on{' '}
         {weCoachValorant.platform} with a median of{' '}
         {weCoachValorant.spread.median}, then {weCoachLeague.spread.count}{' '}
         League of Legends cards at the same {weCoachLeague.spread.median}{' '}
-        median, and {metafyHours.spread.count} Overwatch 2 sessions labelled one
+        median, and {metafyHours.spread.count} Overwatch 2 products labelled one
         hour on {metafyHours.platform} at {metafyHours.spread.low} to{' '}
         {metafyHours.spread.high}. The spread is wide:{' '}
         {HOURLY_BANDS[1]!.percent}% of rates sit between USD 20.00 and USD
         29.99, while {HOURLY_BANDS[4]!.percent}% ask USD 50.00 or more. The
         dearest single hour anywhere was {HOURLY_COACHING.high}, or{' '}
         {HOURLY_COACHING.highEur}. Two prices come close to an hour without
-        being one: {queueup.name} fixes an Instant session at USD 24.00 for 45
-        minutes, and {sensei.name} sells a 30 minute skills assessment at USD
-        24.99. Duoly lists {DUOLY.coachingHour} an hour in all{' '}
-        {DUOLY.coachedGames} coached games.
+        being one: {queueup.name} fixes an Instant session at{' '}
+        {QUEUEUP_INSTANT.price} for {QUEUEUP_INSTANT.row.unit}, and{' '}
+        {sensei.name} sells a skills assessment of {SENSEI_ASSESSMENT.row.unit}{' '}
+        at {SENSEI_ASSESSMENT.price}. Duoly lists {DUOLY.coachingHour} an hour
+        in all {DUOLY.coachedGames} coached games.
       </p>
       <div
         class="report-bands"
@@ -401,14 +489,15 @@ const dataset = {
         {TEAMMATE_PER_GAME.count} Valorant provider cards showed a single price
         per game from {TEAMMATE_PER_GAME.low} to {TEAMMATE_PER_GAME.high}, with
         a median of {TEAMMATE_PER_GAME.median}, which is{' '}
-        {TEAMMATE_PER_GAME.medianEur} at the recorded rate.{' '}
-        {EPAL_TWO_FIGURE_CARDS} further cards showed a discount badge with two
-        figures each, so our survey left those out, because the figure on a
-        badge depends on an offer that ends. One card on the same page sold time
-        instead of games, at 15.00 Buff per 30 minutes, and it is the only
-        time-based teammate price the survey could read anywhere. A Duoly
-        teammate game runs {DUOLY.teammateFrom} for {DUOLY.teammateFromService}{' '}
-        in {DUOLY.teammateFromGame} up to {DUOLY.teammateTo} for{' '}
+        {TEAMMATE_PER_GAME.medianEur} at the recorded rate. Of the{' '}
+        {EPAL_SAMPLE.shown} cards on the default page, {EPAL_SAMPLE.excluded}{' '}
+        showed a percentage discount badge with two figures, so our survey left
+        those out, because the figure on a badge depends on an offer that ends.
+        One card on the same page sold time instead of games, at{' '}
+        {teammateTime.label}, and it is the only time-based teammate price the
+        survey could read anywhere. A Duoly teammate game runs{' '}
+        {DUOLY.teammateFrom} for {DUOLY.teammateFromService} in{' '}
+        {DUOLY.teammateFromGame} up to {DUOLY.teammateTo} for{' '}
         {DUOLY.teammateToService} in {DUOLY.teammateToGame}, before the{' '}
         {BUNDLE_PERCENTS[0]}% to {BUNDLE_PERCENTS[2]}% bundle discounts. Two
         platforms charge nothing:{' '}
@@ -426,8 +515,8 @@ const dataset = {
             </li>
             <li>
               <strong>Per time block, provider-set.</strong> {epal.name} again,
-              at 15.00 Buff for 30 minutes on one card, so the same roster sells
-              both a game and a clock.
+              at {teammateTime.label} on one card, so the same roster sells both
+              a game and a clock.
             </li>
             <li>
               <strong>Per game, published tariff.</strong> {duoly.name} at{' '}
@@ -467,16 +556,26 @@ const dataset = {
         {metafy.name} or {sensei.name} pages. Duoly adds nothing at checkout and
         cancels an unaccepted order after {DUOLY.autoCancelMinutes} minutes.
       </p>
+      <p class="official-table-note">
+        The fee and refund wording in this section was read on{' '}
+        {TERMS_CHECKED_LABEL} and was not rechecked for the{' '}
+        {SURVEY_CHECKED_LABEL} snapshot, apart from the {epal.name} wallet page,
+        which was re-read for its Buff rate.
+      </p>
     </section>
 
     <section aria-labelledby="method-h">
       <h2 id="method-h">How was this survey done?</h2>
       <p>
         Every figure in this report came off a public page anyone can open. On{' '}
-        {SURVEY_CHECKED_LABEL} our survey opened the pricing, coaching or
-        provider page of each of the {COMPETITOR_COUNT} platforms and recorded
-        every price shown, one row per displayed figure, with the URL and the
-        date on each row. We created no account and contacted nobody, so a
+        {SURVEY_CHECKED_LABEL}, between {CAPTURE_WINDOW.firstLabel} and{' '}
+        {CAPTURE_WINDOW.lastLabel}, our survey opened the{' '}
+        {SNAPSHOT_PAGES.length} price pages of the {VERIFIED_PLATFORMS}{' '}
+        platforms that publish a price and recorded every price shown, one row
+        per seller and product. Each row carries the seller's display name, a
+        link to the seller profile or the product, the price exactly as printed,
+        the page URL and the UTC time the page was captured, so any row can be
+        traced to one card. We created no account and contacted nobody, so a
         logged-in price is outside this survey. Each row keeps the billing unit
         the page stated, which is why only {HOURLY_COACHING.count} of{' '}
         {OBSERVATION_COUNT} rows reach the hourly median. For example, a USD
@@ -484,27 +583,48 @@ const dataset = {
         an hour. Euro figures use one rate, 1 euro to {SURVEY_FX.usdPerEur} US
         dollars, from the {SURVEY_FX.source} of {SURVEY_FX.publishedLabel}, and
         a wallet unit converts only where the platform publishes the rate:{' '}
-        {epal.name} prices 1 Buff at USD 1.00. The Duoly rows are the prices
-        Duoly published on the same day, taken from its own price list.
+        {epal.name} prices 1 Buff at USD 1.00, and its wallet page stated the
+        same on the snapshot day. No tax, top-up fee or checkout fee is added to
+        any figure. The Duoly rows are the prices on Duoly's own price list when
+        this page was built.
       </p>
       <div class="guide-one">
         <article class="card guide-card" aria-label="Survey rules">
           <p class="guide-tag">Rules we held to</p>
-          <p class="guide-card-title">Four rules behind every row</p>
+          <p class="guide-card-title">Six rules behind every row</p>
           <ul class="checklist">
             <li>
-              <strong>First-party only.</strong> A price counts when the
-              platform's own page showed it on {SURVEY_CHECKED_LABEL}. No
-              roundup, no competitor comparison and no older capture.
+              <strong>Attributable.</strong> Every row names its seller and
+              links the profile or product, {SELLER_COUNT} sellers in all. The
+              fixed packages on {queueup.name} and {sensei.name} name the
+              platform and the product title, because no coach is attached.
+            </li>
+            <li>
+              <strong>Every card on the default page.</strong> {wecoach.name}{' '}
+              rosters are read in full after the public Show all control. On{' '}
+              {metafy.name}, a row is a priced product on a card visible by
+              default, which gives {METAFY_SAMPLE.count} products from{' '}
+              {METAFY_SAMPLE.sellers} sellers; products behind a seller's menu
+              of further sessions stay out, which keeps the sample closest to
+              the first edition's. A struck-out reference figure is recorded as
+              a promotion, and free consultations carry no row.
+            </li>
+            <li>
+              <strong>One figure per card.</strong> Of the {EPAL_SAMPLE.shown}{' '}
+              {epal.name} cards on the default page, {EPAL_SAMPLE.excluded}{' '}
+              showed a percentage discount with two figures and are left out,
+              which leaves {EPAL_SAMPLE.kept}. A card with one figure and a
+              bundle offer keeps its row, with the offer noted.
             </li>
             <li>
               <strong>Dropped, never estimated.</strong>{' '}
-              {BLOCKED_PLATFORMS.length} platforms answered with HTTP 403, so
-              they have no price rows at all.
+              {BLOCKED_PLATFORMS.length} platforms answered with HTTP 403 on{' '}
+              {TERMS_CHECKED_LABEL}, so they have no price rows at all.
             </li>
             <li>
               <strong>The page's own unit.</strong> Per hour, per game, per
-              session or per 30 minutes, exactly as labelled.
+              session or per 15 minutes, exactly as labelled, with the printed
+              label kept beside it.
             </li>
             <li>
               <strong>One recorded rate.</strong> Every euro figure uses the
@@ -516,6 +636,54 @@ const dataset = {
       </div>
     </section>
 
+    <section aria-labelledby="changes-h">
+      <h2 id="changes-h">Changes in this edition</h2>
+      <p>
+        The first edition was read on {PREVIOUS_CHECKED_LABEL}. This edition
+        re-read the same {SNAPSHOT_PAGES.length} price pages on{' '}
+        {SURVEY_CHECKED_LABEL}, added a seller and a capture time to every row,
+        wrote down the {metafy.name} default-visible rule and the {epal.name}{' '}
+        card count, and moved the euro conversion to the ECB rate of the
+        snapshot day. The median coaching hour held at {HOURLY_COACHING.median};
+        at the first edition's rate it would convert to{' '}
+        {HOURLY_MEDIAN_AT_PREVIOUS_FX}, so the change in its euro figure comes
+        from the exchange rate alone. The first edition kept no seller per row,
+        so the table compares the two samples and makes no claim about any one
+        seller's price. The other {COMPETITOR_COUNT - VERIFIED_PLATFORMS}{' '}
+        platforms, the fee and refund wording and the HTTP 403 results were not
+        rechecked and keep their {TERMS_CHECKED_LABEL} date.
+      </p>
+      <div class="official-table-wrap">
+        <table class="report-table report-changes">
+          <caption class="sr-only">
+            {`Headline figures in the ${PREVIOUS_CHECKED_LABEL} and ${SURVEY_CHECKED_LABEL} editions`}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Measure</th>
+              <th scope="col">{PREVIOUS_CHECKED_LABEL}</th>
+              <th scope="col">{SURVEY_CHECKED_LABEL}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {changes.map(([measure, before, after]) => (
+              <tr>
+                <th scope="row">{measure}</th>
+                <td data-label={PREVIOUS_CHECKED_LABEL}>{before}</td>
+                <td data-label={SURVEY_CHECKED_LABEL}>{after}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="official-table-note">
+        {metafy.name} in this edition: {METAFY_SAMPLE.hourly} products sold per
+        hour, {METAFY_SAMPLE.session} with no stated duration and {metafyOther}.
+        First edition euro figures use its own rate of {previous.fx.usdPerEur},
+        published on {previous.fx.publishedLabel}.
+      </p>
+    </section>
+
     <section aria-labelledby="table-h">
       <h2 id="table-h">Which prices did the survey verify?</h2>
       <p>
@@ -525,13 +693,14 @@ const dataset = {
         order is deliberate, because any other order would be an argument and
         not a result. {sensei.name} publishes three fixed packages while{' '}
         {wecoach.name} publishes a rate per coach, so the two rows answer
-        different questions. {ANSWERED_COUNT} of the {COMPETITOR_COUNT}{' '}
+        different questions. In the first edition's reading on{' '}
+        {TERMS_CHECKED_LABEL}, {ANSWERED_COUNT} of the {COMPETITOR_COUNT}{' '}
         platforms answered our request at all.
       </p>
       <div class="official-table-wrap">
         <table class="report-table">
           <caption class="sr-only">
-            {`Verified gaming coaching and teammate prices on ${COMPETITOR_COUNT} platforms plus Duoly, read on ${SURVEY_CHECKED_LABEL}`}
+            {`Verified gaming coaching and teammate prices on ${COMPETITOR_COUNT} platforms plus Duoly, prices read on ${SURVEY_CHECKED_LABEL}`}
           </caption>
           <colgroup>
             <col class="report-col-platform" />
@@ -566,9 +735,12 @@ const dataset = {
         </table>
       </div>
       <p class="official-table-note">
-        Read on <time datetime={SURVEY_CHECKED}>{SURVEY_CHECKED_LABEL}</time>.
-        Prices in a wallet unit are written in that unit. The Duoly figures are
-        the ones published on the <a href="/pricing">Duoly price list</a>.
+        Prices read on{' '}
+        <time datetime={SURVEY_CHECKED}>{SURVEY_CHECKED_LABEL}</time>. Who sets
+        the price, the fee and refund wording and the access results were read
+        on {TERMS_CHECKED_LABEL}. Prices in a wallet unit are written in that
+        unit. The Duoly figures are the ones published on the{' '}
+        <a href="/pricing">Duoly price list</a>.
       </p>
     </section>
 
@@ -576,12 +748,13 @@ const dataset = {
       <h2 id="sources-h">Which pages did the survey read?</h2>
       <p>
         A source list is the whole point of a price report, so every page our
-        survey opened is listed below with the date it was read. Each entry is a
-        page the platform published itself. The {BLOCKED_PLATFORMS.length} pages
-        that answered with HTTP 403 are listed anyway, because a reader deserves
-        to know which pages we tried and failed to read. The {SURVEY_FX.source}{' '}
-        entry is the {SURVEY_FX.usdPerEur} rate every euro figure here is
-        converted at. A handful of these pages carry almost all of it:{' '}
+        survey opened is listed below with the date it was last read. Each entry
+        is a page the platform published itself. The {BLOCKED_PLATFORMS.length}{' '}
+        pages that answered with HTTP 403 on {TERMS_CHECKED_LABEL} are listed
+        anyway, because a reader deserves to know which pages we tried and
+        failed to read. The {SURVEY_FX.source} entry is the{' '}
+        {SURVEY_FX.usdPerEur} rate every euro figure here is converted at. A
+        handful of these pages carry almost all of it:{' '}
         {HOURLY_TOP_SOURCE.percent}% of the hourly rates came from the two{' '}
         {wecoach.name} rosters and the other {100 - HOURLY_TOP_SOURCE.percent}%
         from the {metafy.name} session list, which together rebuild the{' '}
@@ -593,7 +766,7 @@ const dataset = {
             <a href={source.url} rel="nofollow noopener">
               {source.platform}: {source.title}
             </a>{' '}
-            <span class="report-sub">(accessed {SURVEY_CHECKED}).</span>
+            <span class="report-sub">(accessed {source.accessed}).</span>
           </li>
         ))}
       </ol>
@@ -608,17 +781,18 @@ const dataset = {
         are {HOURLY_TOP_SOURCE.platform} coach cards, because almost nobody else
         publishes a rate per hour openly. Provider-set prices change whenever
         the provider likes, so {SURVEY_CHECKED_LABEL} is one reading and not a
-        trend. Every figure is a listed price rather than a total paid: our
-        survey ran no checkout anywhere, so the fee column describes published
-        fees, measures none of them, and no figure includes tax. For example, a{' '}
-        {metafy.name} session listed at USD 25.00 reaches a buyer at more than
-        USD 25.00 once the stated 3.7% and 2.9% fees land. An HTTP 403 describes
-        our access and not the platform: the {BLOCKED_PLATFORMS.length} pages
-        that answered that way run bot protection that a scripted reader trips,
-        and a person opening the same URL in a browser may well see prices. A
-        price says nothing about quality: this survey measures no coaching
-        outcome, no rank change and no satisfaction. Unknown here means we could
-        not establish it on a public page on {SURVEY_CHECKED_LABEL}.
+        trend, and two editions a few weeks apart are two readings. Every figure
+        is a listed price rather than a total paid: our survey ran no checkout
+        anywhere, so the fee column describes published fees, measures none of
+        them, and no figure includes tax. For example, a {metafy.name} session
+        listed at USD 25.00 reaches a buyer at more than USD 25.00 once the
+        stated 3.7% and 2.9% fees land. An HTTP 403 describes our access and not
+        the platform: the {BLOCKED_PLATFORMS.length} pages that answered that
+        way on {TERMS_CHECKED_LABEL} run bot protection that a scripted reader
+        trips, and a person opening the same URL in a browser may well see
+        prices. A price says nothing about quality: this survey measures no
+        coaching outcome, no rank change and no satisfaction. Unknown here means
+        we could not establish it on a public page on the date given beside it.
       </p>
     </section>
 
@@ -628,9 +802,11 @@ const dataset = {
         The dataset is a CSV at <a href={csv}>duoly.gg{csv}</a>, holding exactly
         the numbers this page is written from. It carries one line per
         observation our survey recorded, {OBSERVATION_COUNT} of them from the
-        platforms plus the Duoly rows, and every line names its source URL and
-        the date it was read. The amount column keeps the figure the page showed
-        and amount_eur converts it at the one recorded rate of{' '}
+        platforms plus the Duoly rows. The observation_id, seller and seller_ref
+        columns tie each line to one card, displayed_price and
+        billing_unit_shown keep what the card printed, and captured_at gives the
+        UTC time the page was read. The amount column holds the figure as a
+        number and amount_eur converts it at the one recorded rate of{' '}
         {SURVEY_FX.usdPerEur}, so the {HOURLY_COACHING.median} median and its
         euro conversion can both be rebuilt in a spreadsheet. Quote any figure
         with a link to this page and the check date, or go straight to the

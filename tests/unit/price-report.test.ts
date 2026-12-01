@@ -1,11 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import {
+  EPAL_CARDS_SHOWN,
   EPAL_TWO_FIGURE_CARDS,
+  FIRST_PUBLISHED,
   OBSERVATIONS,
   PLATFORMS,
+  SNAPSHOT_PAGES,
   SURVEY_CHECKED,
   SURVEY_FX,
+  TERMS_CHECKED,
 } from '../../src/content/price-report-2026';
+import {
+  PREVIOUS_FX,
+  PREVIOUS_OBSERVATIONS,
+} from '../../src/content/price-report-2026-11-10';
 import {
   ALL_ROWS,
   BLOCKED_PLATFORMS,
@@ -17,13 +25,18 @@ import {
   HOURLY_BANDS,
   HOURLY_BY_SOURCE,
   HOURLY_COACHING,
+  HOURLY_MEDIAN_AT_PREVIOUS_FX,
+  METAFY_SAMPLE,
   OBSERVATION_COUNT,
+  PREVIOUS_EDITION,
   SESSION_COACHING,
   TABLE,
   TEAMMATE_PER_GAME,
+  TEAMMATE_TIME,
   VERIFIED_PLATFORM_NAMES,
   VERIFIED_PLATFORMS,
   eurMinorOf,
+  medianMinor,
   renderReportCsv,
 } from '../../src/server/seo/price-report';
 import {
@@ -61,8 +74,12 @@ function parseCsvLine(line: string): string[] {
 describe('the 2026 price survey data', () => {
   it('records one first-party, dated, single-unit figure per row', () => {
     expect(OBSERVATIONS.length).toBe(OBSERVATION_COUNT);
+    expect(OBSERVATION_COUNT).toBe(99);
     for (const row of OBSERVATIONS) {
       expect(row.checked).toBe(SURVEY_CHECKED);
+      expect(row.capturedAt.startsWith(`${SURVEY_CHECKED}T`)).toBe(true);
+      expect(row.capturedAt).toMatch(/Z$/);
+      expect(SNAPSHOT_PAGES).toContain(row.source);
       expect(row.source).toMatch(/^https:\/\//);
       // The source has to be the platform's own domain or its help centre, so a
       // roundup or a competitor's comparison can never become a price row.
@@ -73,12 +90,58 @@ describe('the 2026 price survey data', () => {
       expect([
         'hour',
         '2 hours',
+        '90 minutes',
         '45 minutes',
         '30 minutes',
+        '15 minutes',
+        '3 sessions',
+        '4 hours (4 sessions)',
         'session',
         'game',
       ]).toContain(row.unit);
+      // A row with no printed duration is a session, never an hour.
+      if (row.unitShown === '') expect(row.unit).toBe('session');
     }
+  });
+
+  it('attributes every row to one seller and one card', () => {
+    const ids = OBSERVATIONS.map((row) => row.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const row of OBSERVATIONS) {
+      expect(row.id).toMatch(/^DUOLY-2026-12-01-DEFAULT-\d{3}$/);
+      expect(row.seller.trim()).toBe(row.seller);
+      expect(row.seller.length).toBeGreaterThan(0);
+      // A profile or product URL, or a Metafy product UUID.
+      expect(row.sellerRef).toMatch(
+        /^(https:\/\/|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$)/,
+      );
+      expect(row.displayedPrice).toContain(
+        row.currency === 'Buff'
+          ? `${row.amount.toFixed(2)} Buff`
+          : String(row.amount),
+      );
+    }
+    // One row per seller and product: no card counted twice.
+    const cards = OBSERVATIONS.map(
+      (row) => `${row.sellerRef}|${row.productTitle ?? row.service}`,
+    );
+    expect(new Set(cards).size).toBe(cards.length);
+    // A seller that names the platform is a fixed platform package.
+    for (const row of OBSERVATIONS.filter(
+      (entry) => entry.seller === entry.platform,
+    ))
+      expect(row.productTitle).toBeTruthy();
+  });
+
+  it('applies the Metafy default-visible and E-Pal discount badge rules', () => {
+    expect(METAFY_SAMPLE.count).toBe(15);
+    expect(METAFY_SAMPLE.sellers).toBe(9);
+    const epal = OBSERVATIONS.filter((row) => row.platform === 'E-Pal');
+    expect(epal.length + EPAL_TWO_FIGURE_CARDS).toBe(EPAL_CARDS_SHOWN);
+    expect(EPAL_TWO_FIGURE_CARDS).toBe(7);
+    expect(TEAMMATE_TIME.map((entry) => entry.label)).toEqual([
+      '5.00 Buff per 15 minutes',
+    ]);
   });
 
   it('keeps Duoly prices out of the survey file and in the pricing engine', () => {
@@ -107,8 +170,9 @@ describe('the 2026 price survey data', () => {
   });
 
   it('converts to euro with the one recorded ECB reference rate', () => {
-    expect(SURVEY_FX.usdPerEur).toBe(1.1193);
-    expect(SURVEY_FX.published).toBe('2026-11-09');
+    // The ECB daily reference rate of the snapshot day.
+    expect(SURVEY_FX.usdPerEur).toBe(1.0907);
+    expect(SURVEY_FX.published).toBe(SURVEY_CHECKED);
     expect(eurMinorOf({ currency: 'USD', amount: 25 })).toBe(
       Math.round((25 / SURVEY_FX.usdPerEur) * 100),
     );
@@ -119,32 +183,75 @@ describe('the 2026 price survey data', () => {
     expect(eurMinorOf({ currency: 'EUR', amount: 12.99 })).toBe(1299);
   });
 
-  it('publishes the medians and ranges the survey actually found', () => {
+  it('publishes headline medians equal to the ones computed from the rows', () => {
+    // An independent recomputation straight from OBSERVATIONS: sort the cents,
+    // take the middle (or the half-up mean of the two middles) and format.
+    const independentMedian = (type: string, unit: string) => {
+      const cents = OBSERVATIONS.filter(
+        (row) => row.type === type && row.unit === unit,
+      )
+        .map((row) => Math.round(row.amount * 100))
+        .sort((x, y) => x - y);
+      const middle = cents.length / 2;
+      const value = Number.isInteger(middle)
+        ? Math.round((cents[middle - 1]! + cents[middle]!) / 2)
+        : cents[Math.floor(middle)]!;
+      return { count: cents.length, value };
+    };
+    const hour = independentMedian('coaching', 'hour');
+    const session = independentMedian('coaching', 'session');
+    const game = independentMedian('teammate', 'game');
+    expect(HOURLY_COACHING.count).toBe(hour.count);
+    expect(HOURLY_COACHING.median).toBe(`USD ${(hour.value / 100).toFixed(2)}`);
+    expect(HOURLY_COACHING.medianEur).toBe(
+      formatPrice(Math.round(hour.value / SURVEY_FX.usdPerEur), 'EUR'),
+    );
+    expect(SESSION_COACHING.count).toBe(session.count);
+    expect(SESSION_COACHING.median).toBe(
+      `USD ${(session.value / 100).toFixed(2)}`,
+    );
+    expect(TEAMMATE_PER_GAME.count).toBe(game.count);
+    expect(TEAMMATE_PER_GAME.median).toBe(
+      `Buff ${(game.value / 100).toFixed(2)}`,
+    );
+    expect(TEAMMATE_PER_GAME.medianEur).toBe(
+      formatPrice(Math.round(game.value / SURVEY_FX.usdPerEur), 'EUR'),
+    );
+    // Half up on an exact half cent, the case binary floats get wrong.
+    expect(medianMinor([367, 400])).toBe(384);
+  });
+
+  it('publishes the medians and ranges the snapshot actually found', () => {
+    // Cross-checked by hand against the research CSV with Python decimals.
     expect(HOURLY_COACHING).toMatchObject({
-      count: 69,
+      count: 72,
       currency: 'USD',
       median: 'USD 25.00',
       low: 'USD 10.00',
       high: 'USD 175.00',
-      medianEur: '€22.34',
-      lowEur: '€8.93',
-      highEur: '€156.35',
+      medianEur: '€22.92',
+      lowEur: '€9.17',
+      highEur: '€160.45',
       platforms: ['Metafy', 'WeCoach'],
     });
     expect(SESSION_COACHING).toMatchObject({
-      count: 12,
+      count: 8,
       median: 'USD 32.50',
-      low: 'USD 9.99',
-      high: 'USD 100.00',
+      low: 'USD 5.00',
+      high: 'USD 59.99',
     });
     expect(TEAMMATE_PER_GAME).toMatchObject({
       count: 12,
       currency: 'Buff',
-      median: 'Buff 3.84',
+      median: 'Buff 3.00',
+      medianEur: '€2.75',
       low: 'Buff 2.00',
       high: 'Buff 9.00',
       platforms: ['E-Pal'],
     });
+    expect(HOURLY_BANDS.map((band) => band.percent)).toEqual([
+      15, 39, 21, 8, 17,
+    ]);
     // Every hourly rate falls in exactly one band, and the bands cover them all.
     expect(HOURLY_BANDS.reduce((total, band) => total + band.count, 0)).toBe(
       HOURLY_COACHING.count,
@@ -154,17 +261,60 @@ describe('the 2026 price survey data', () => {
     ).toBe(HOURLY_COACHING.count);
   });
 
+  it('restates the first edition from its own rows at its own rate', () => {
+    expect(PREVIOUS_OBSERVATIONS).toHaveLength(97);
+    expect(PREVIOUS_FX).toMatchObject({
+      usdPerEur: 1.1193,
+      published: '2026-11-09',
+    });
+    // The figures the 10 November 2026 edition published.
+    expect(PREVIOUS_EDITION.hourly).toMatchObject({
+      count: 69,
+      median: 'USD 25.00',
+      medianEur: '€22.34',
+    });
+    expect(PREVIOUS_EDITION.session).toMatchObject({
+      count: 12,
+      median: 'USD 32.50',
+    });
+    expect(PREVIOUS_EDITION.teammatePerGame).toMatchObject({
+      count: 12,
+      median: 'Buff 3.84',
+      medianEur: '€3.43',
+    });
+    expect(PREVIOUS_EDITION.teammateTime).toEqual([
+      '15.00 Buff per 30 minutes',
+    ]);
+    expect(PREVIOUS_EDITION.metafyRows).toBe(14);
+    expect(HOURLY_MEDIAN_AT_PREVIOUS_FX).toBe('€22.34');
+  });
+
+  it('dates the platform terms to the first edition', () => {
+    expect(FIRST_PUBLISHED).toBe('2026-11-10');
+    expect(TERMS_CHECKED).toBe('2026-11-10');
+    for (const platform of PLATFORMS)
+      for (const source of platform.sources)
+        expect(
+          source.accessed === SURVEY_CHECKED
+            ? SNAPSHOT_PAGES.includes(source.url as never) ||
+                /epal\.gg\/help|duoly\.gg/.test(source.url)
+            : source.accessed === TERMS_CHECKED,
+          `${platform.name}: ${source.url}`,
+        ).toBe(true);
+  });
+
   it('counts the platforms honestly, including the ones that did not answer', () => {
     expect(COMPETITOR_COUNT).toBe(12);
     expect(
       PLATFORMS.filter((platform) => platform.name === 'Duoly'),
     ).toHaveLength(1);
     expect(VERIFIED_PLATFORMS).toBe(5);
+    // Dataset order, which follows the research snapshot's row order.
     expect(VERIFIED_PLATFORM_NAMES).toEqual([
       'WeCoach',
-      'Metafy',
       'QueueUp',
       'Gamer Sensei',
+      'Metafy',
       'E-Pal',
     ]);
     expect(BLOCKED_PLATFORMS.map((platform) => platform.name)).toEqual([
@@ -223,7 +373,16 @@ describe('the 2026 price survey data', () => {
   });
 
   it('keeps the customer copy rules in the survey copy', () => {
-    const copy = JSON.stringify([OBSERVATIONS, PLATFORMS]);
+    // Seller names, product titles and displayed prices are quoted verbatim
+    // from the source cards, so they are data and keep their own punctuation.
+    const copy = JSON.stringify([
+      OBSERVATIONS.map(({ service, note, promotion }) => ({
+        service,
+        note,
+        promotion,
+      })),
+      PLATFORMS,
+    ]);
     expect(copy).not.toMatch(/[–—]/);
     expect(copy).not.toMatch(/ & /);
     expect(copy).not.toMatch(/not .{1,40}, but /i);
@@ -240,7 +399,7 @@ describe('the 2026 price survey data', () => {
 describe('the 2026 price survey CSV', () => {
   const csv = renderReportCsv();
   const lines = csv.split('\n').filter(Boolean);
-  const header = lines.find((line) => line.startsWith('platform,'))!;
+  const header = lines.find((line) => line.startsWith('observation_id,'))!;
   const data = lines.slice(lines.indexOf(header) + 1);
 
   it('carries one parseable row per observation, with its source and date', () => {
@@ -255,6 +414,9 @@ describe('the 2026 price survey CSV', () => {
       );
       expect(row.source_url).toMatch(/^https:\/\//);
       expect(row.checked_date).toBe(SURVEY_CHECKED);
+      expect(row.observation_id).toMatch(/^DUOLY-/);
+      expect(row.seller).not.toBe('');
+      expect(row.seller_ref).not.toBe('');
       expect(Number(row.amount)).toBeGreaterThan(0);
       expect(Number(row.amount_eur)).toBeGreaterThan(0);
       expect(['coaching', 'teammate', 'lfg']).toContain(row.service_type);
@@ -265,6 +427,8 @@ describe('the 2026 price survey CSV', () => {
     const comments = lines.filter((line) => line.startsWith('#'));
     expect(comments.length).toBeGreaterThanOrEqual(4);
     expect(csv).toContain(`read ${SURVEY_CHECKED}`);
+    expect(csv).toContain(`first published ${FIRST_PUBLISHED}`);
+    expect(csv).toContain(`${EPAL_TWO_FIGURE_CARDS} with a two-figure`);
     expect(csv).toContain(`1 EUR = ${SURVEY_FX.usdPerEur} USD`);
     expect(csv).toContain(SURVEY_FX.source);
     expect(csv).toContain('Buff is E-Pal wallet currency');

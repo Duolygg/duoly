@@ -97,6 +97,7 @@ export const CONTENT_SOURCES: Record<string, string[]> = {
   '/reports/gaming-coaching-and-teammate-prices-2026': [
     'src/pages/reports/gaming-coaching-and-teammate-prices-2026.astro',
     'src/content/price-report-2026.ts',
+    'src/content/price-report-2026-11-10.ts',
     'src/server/seo/price-report.ts',
   ],
 };
@@ -465,5 +466,19 @@ for (const path of [
   '/compare/metafy',
   '/compare/queueup',
   '/reports/gaming-coaching-and-teammate-prices-2026',
+])
+  CONTENT_UPDATED[path] = '2026-12-01';
+/**
+ * 1 December 2026: the price report republished on that day's attributable
+ * snapshot, with every row naming its seller, new medians, the ECB rate of the
+ * snapshot day and a Changes in this edition section. /pricing,
+ * /compare/metafy and /compare/queueup stopped describing the hourly sample as
+ * rates from twelve platforms, since the hourly rates come from two.
+ */
+for (const path of [
+  '/reports/gaming-coaching-and-teammate-prices-2026',
+  '/pricing',
+  '/compare/metafy',
+  '/compare/queueup',
 ])
   CONTENT_UPDATED[path] = '2026-12-01';

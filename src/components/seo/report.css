@@ -284,6 +284,21 @@
   }
 }
 
+/*
+ * The edition comparison: a measure and the two editions side by side. On a
+ * phone it stacks like the platform table, and each cell is labelled with its
+ * edition from the data-label the page writes, so no date is typed in CSS.
+ */
+.report-changes th[scope='col']:first-child {
+  width: 34%;
+}
+
+@media (max-width: 860px) {
+  .report-table.report-changes tbody td::before {
+    content: attr(data-label);
+  }
+}
+
 /* The source list under the table: one dated link per page the survey read. */
 .report-sources {
   display: grid;
