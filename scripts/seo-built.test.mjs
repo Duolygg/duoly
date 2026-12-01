@@ -157,12 +157,12 @@ for (const [path, page] of indexed) {
  */
 const stripTags = (html) =>
   html
-    .replace(/<script[\s\S]*?<\/script>/g, ' ')
-    .replace(/<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&#39;|&#x27;/g, "'")
+    .replace(/&nbsp;|&#\d+;|&(?!amp;)[a-z]+;/gi, ' ')
     .replace(/&amp;/g, '&')
-    .replace(/&nbsp;|&#\d+;|&[a-z]+;/gi, ' ')
     .replace(/\s+/g, ' ');
 for (const [path] of indexed) {
   if (path === '/') continue;
