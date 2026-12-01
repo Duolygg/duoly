@@ -1,6 +1,7 @@
-import { intentPages, intentPath } from '../content/intent-pages';
+import { liveIntentPages, intentPath } from '../content/intent-pages';
 import { FINISHED_HUB_SLUGS } from '../content/hub-pages';
 import { coachFormats } from '../content/coaching-formats';
+import { gameHasSupply } from './supply';
 
 /**
  * Where every indexable page's copy actually lives, and the day that copy last
@@ -66,8 +67,8 @@ export const CONTENT_SOURCES: Record<string, string[]> = {
   '/get-paid-to-play-games': ['src/pages/get-paid-to-play-games.astro'],
   '/blog/what-is-an-egirl': ['src/pages/blog/[slug].astro'],
   '/blog/what-does-lfg-mean': ['src/pages/blog/what-does-lfg-mean.astro'],
-  '/blog/how-to-find-a-valorant-duo': [
-    'src/pages/blog/how-to-find-a-valorant-duo.astro',
+  '/blog/valorant-duo-rank-restrictions': [
+    'src/pages/blog/valorant-duo-rank-restrictions.astro',
   ],
   '/blog/how-to-choose-a-gaming-coach': [
     'src/pages/blog/how-to-choose-a-gaming-coach.astro',
@@ -103,14 +104,18 @@ export const CONTENT_SOURCES: Record<string, string[]> = {
 // the closing paragraph on all three page shapes, so it is a copy source for
 // each of them rather than a component they render through.
 const CITABLE = 'src/server/seo/citable-answers.ts';
+// Game pages for a game with no registered player render noindex
+// (src/site/supply.ts), so they declare no sitemap sources.
 for (const slug of FINISHED_HUB_SLUGS)
-  if (slug !== 'social')
+  if (slug !== 'social' && gameHasSupply(slug))
     CONTENT_SOURCES[`/games/${slug}`] = [
       `src/content/game-hubs/${slug}.ts`,
       'src/content/hub-pages.ts',
       CITABLE,
     ];
-for (const page of intentPages)
+for (const page of liveIntentPages.filter((entry) =>
+  gameHasSupply(entry.gameSlug),
+))
   CONTENT_SOURCES[intentPath(page)] = [
     'src/content/intent-pages.ts',
     'src/content/guide-pages.ts',
@@ -119,7 +124,7 @@ for (const page of intentPages)
 // Keyed off coachFormats rather than a second hand-written slug list: that list
 // drifted once already when a coaching page was added, and the sitemap then
 // quietly stopped declaring sources for it.
-for (const slug of Object.keys(coachFormats))
+for (const slug of Object.keys(coachFormats).filter(gameHasSupply))
   CONTENT_SOURCES[`/games/${slug}/coaching`] = [
     'src/content/coaching.ts',
     'src/content/coaching-examples.ts',
@@ -174,7 +179,7 @@ for (const slug of FINISHED_HUB_SLUGS)
 // others: the window's floor is the day either registry last changed. Both
 // changed on 10 November 2026, #198 for the guides and the five LFG FAQs for
 // the pages, so every teammate page declares that day.
-for (const page of intentPages)
+for (const page of liveIntentPages)
   CONTENT_UPDATED[intentPath(page)] = '2026-11-10';
 /**
  * The same pass gave every guide under /blog a reading measure, real lists
@@ -222,7 +227,6 @@ for (const path of [
   '/ai',
   '/blog/what-is-an-egirl',
   '/blog/free-lfg-or-paid-teammate',
-  '/blog/how-to-find-a-valorant-duo',
   '/reports/gaming-coaching-and-teammate-prices-2026',
 ])
   CONTENT_UPDATED[path] = '2026-11-11';
@@ -250,7 +254,6 @@ for (const path of [
   '/blog',
   '/blog/what-is-an-egirl',
   '/blog/what-does-lfg-mean',
-  '/blog/how-to-find-a-valorant-duo',
   '/blog/how-to-choose-a-gaming-coach',
   '/blog/free-lfg-or-paid-teammate',
   '/compare/e-pal',
@@ -300,7 +303,7 @@ for (const path of [
   ...FINISHED_HUB_SLUGS.filter((slug) => slug !== 'social').map(
     (slug) => `/games/${slug}`,
   ),
-  ...intentPages.map((page) => intentPath(page)),
+  ...liveIntentPages.map((page) => intentPath(page)),
   ...Object.keys(coachFormats).map((slug) => `/games/${slug}/coaching`),
 ])
   CONTENT_UPDATED[path] = '2026-11-12';
@@ -329,7 +332,7 @@ for (const path of [
   ...FINISHED_HUB_SLUGS.filter((slug) => slug !== 'social').map(
     (slug) => `/games/${slug}`,
   ),
-  ...intentPages.map((page) => intentPath(page)),
+  ...liveIntentPages.map((page) => intentPath(page)),
   ...Object.keys(coachFormats).map((slug) => `/games/${slug}/coaching`),
 ])
   CONTENT_UPDATED[path] = '2026-11-13';
@@ -419,3 +422,37 @@ for (const path of [
   '/developers/mcp',
 ])
   CONTENT_UPDATED[path] = '2026-11-25';
+
+/**
+ * 1 December 2026: the repetition pass. Every game hub, teammate page and
+ * coaching page stopped printing the same Discord line, the "for example"
+ * lead-ins, the dated price stamps and the price restated in prose; prices now
+ * sit in the price grid once. citable-answers.ts carries the shared closing and
+ * price note, so /games/social moves with them. /about, /how-it-works and
+ * /trust-and-safety lost the same Discord filler. /blog/what-does-lfg-mean
+ * links each game page instead of the retired teammate pages, and so do
+ * /blog/free-lfg-or-paid-teammate, /compare/e-pal and /compare/queueup. The
+ * Valorant guide moved to /blog/valorant-duo-rank-restrictions with new copy,
+ * and the pages that linked the old address link the new one.
+ */
+for (const path of [
+  '/press',
+  '/blog/valorant-duo-rank-restrictions',
+  '/blog',
+  '/blog/how-to-choose-a-gaming-coach',
+  '/find-gaming-buddies',
+  '/blog/what-does-lfg-mean',
+  '/blog/free-lfg-or-paid-teammate',
+  '/compare/e-pal',
+  '/compare/queueup',
+  '/about',
+  '/how-it-works',
+  '/trust-and-safety',
+  '/games/social',
+  ...FINISHED_HUB_SLUGS.filter((slug) => slug !== 'social').map(
+    (slug) => `/games/${slug}`,
+  ),
+  ...liveIntentPages.map((page) => intentPath(page)),
+  ...Object.keys(coachFormats).map((slug) => `/games/${slug}/coaching`),
+])
+  CONTENT_UPDATED[path] = '2026-12-01';

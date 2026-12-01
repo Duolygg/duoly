@@ -3,11 +3,14 @@ import {
   intentPages,
   intentPath,
   lfgAliasPath,
+  intentIsLive,
+  liveIntentPages,
+  retiredIntentRedirect,
 } from '../../src/content/intent-pages';
 import { intentOffers } from '../../src/server/seo/intent-offers';
 import { calculateQuote } from '../../src/server/pricing';
 import { gameBySlug } from '../../src/site/games';
-import { CONTENT_DATES, INDEXABLE_PATHS } from '../../src/site/seo';
+import { INDEXABLE_PATHS } from '../../src/site/seo';
 import { priceSummary, serviceSchema } from '../../src/server/seo/offers';
 import { bookTeammateLabel } from '../../src/site/seo';
 
@@ -45,8 +48,14 @@ describe('intent page booking facts', () => {
       }
     },
   );
-  it('publishes fifteen distinct finished pages with honest revision dates', () => {
+  it('keeps fifteen distinct pages on file and one of them live', () => {
     expect(intentPages).toHaveLength(15);
+    // 1 December 2026: every intent page except Deadlock's LFG page redirects
+    // to its game hub, and Deadlock has no registered player yet, so no
+    // intent page is indexable today.
+    expect(liveIntentPages.map(intentPath)).toEqual(['/games/deadlock/lfg']);
+    for (const page of intentPages)
+      expect(INDEXABLE_PATHS).not.toContain(intentPath(page));
     // The twelve teammate pages added in November 2026 carry their own date.
     const added = new Set([
       '/games/valorant/lfg',
@@ -63,11 +72,6 @@ describe('intent page booking facts', () => {
       '/games/deadlock/lfg',
     ]);
     for (const page of intentPages) {
-      const path = intentPath(page);
-      expect(INDEXABLE_PATHS).toContain(path);
-      // The day itself comes from git via src/site/content-dates.ts, checked
-      // in tests/unit/seo.test.ts; here it only has to exist and be a date.
-      expect(CONTENT_DATES[path]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(page.title.length).toBeLessThanOrEqual(60);
       expect(page.faq.length).toBeGreaterThanOrEqual(5);
       expect(JSON.stringify(page)).not.toMatch(/[—–&]/);
@@ -112,16 +116,22 @@ describe('intent page booking facts', () => {
 });
 
 describe('lfgAliasPath', () => {
-  it('sends the guessed lfg address to the one teammate page a game has', () => {
-    expect(lfgAliasPath('league-of-legends')).toBe(
-      '/games/league-of-legends/play-with-someone',
-    );
-    expect(lfgAliasPath('marvel-rivals')).toBe(
-      '/games/marvel-rivals/duo-partner',
-    );
-    expect(lfgAliasPath('pokemon-unite')).toBe('/games/pokemon-unite/teammate');
-    expect(lfgAliasPath('fortnite')).toBe('/games/fortnite/duos');
-    expect(lfgAliasPath('minecraft')).toBe('/games/minecraft/player-finder');
+  it('sends the guessed lfg address to the game hub once the teammate page retired', () => {
+    expect(lfgAliasPath('league-of-legends')).toBe('/games/league-of-legends');
+    expect(lfgAliasPath('marvel-rivals')).toBe('/games/marvel-rivals');
+    expect(lfgAliasPath('pokemon-unite')).toBe('/games/pokemon-unite');
+    expect(lfgAliasPath('fortnite')).toBe('/games/fortnite');
+    expect(lfgAliasPath('minecraft')).toBe('/games/minecraft');
+  });
+
+  it('redirects every retired intent page to its hub and keeps the live one', () => {
+    for (const page of intentPages)
+      expect(retiredIntentRedirect(page.gameSlug, page.slug)).toBe(
+        intentIsLive(page) ? null : `/games/${page.gameSlug}`,
+      );
+    expect(retiredIntentRedirect('deadlock', 'lfg')).toBeNull();
+    expect(retiredIntentRedirect('valorant', 'lfg')).toBe('/games/valorant');
+    expect(retiredIntentRedirect('dota-2', 'lfg')).toBeNull();
   });
 
   it('leaves real lfg pages and unknown games alone', () => {

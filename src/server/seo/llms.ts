@@ -43,9 +43,9 @@ const GUIDE_ENTRIES: [string, string, string][] = [
     'LFG means looking for group: the meaning, the LFM and LF1M variants, LFG Discord servers and what a post has to name.',
   ],
   [
-    'How to find a Valorant duo',
-    '/blog/how-to-find-a-valorant-duo',
-    'The free Discord and Reddit routes first, the six fields a duo post has to name, and when a booked teammate is worth paying for.',
+    'Valorant duo rank restrictions',
+    '/blog/valorant-duo-rank-restrictions',
+    "Riot's party rank table for duos and trios, the four-stack ban, five-stack RR penalties, Premier entry rules and Riot's rules on shared accounts.",
   ],
   [
     'How to choose a gaming coach',

@@ -89,7 +89,7 @@ export const TEAMMATE_MIN_RANKS: readonly [string, string][] = [
 export const REVIEW_STAGES: readonly [string, string][] = [
   ['Apply', 'The form: identity, age, game, rank, region and an intro video.'],
   ['Rank check', 'Duoly verifies the account and its rank history.'],
-  ['Tryout game', 'One game with the Duoly team using Discord.'],
+  ['Tryout game', 'One game with the Duoly team on Discord.'],
   ['Go online', 'The account is switched on and can accept orders.'],
 ];
 

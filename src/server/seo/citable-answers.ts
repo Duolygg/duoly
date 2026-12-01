@@ -1,5 +1,4 @@
 import { BUNDLE_UNITS, quantityDiscountPercent } from '../../contracts/pricing';
-import { CATALOG_PRICES_UPDATED_LABEL } from '../../site/price-dates';
 import { servicesFor } from '../../design-reference/lib/catalog.js';
 import { SITE_GAMES } from '../../site/games';
 import { cleanCopy, type seoOffers } from './offers';
@@ -98,103 +97,72 @@ export function pricesAnswer(gameId: string, offers: Offers, coach: boolean) {
     : `Choose the session and how much time you want to book. Agree on voice and a start time in the order chat.`;
 }
 
+/**
+ * The closing paragraph of a coaching page: what to bring to the first lesson,
+ * in this game's own terms. One sentence per game, written once; the booking
+ * mechanics live in the steps and the price lives in the price grid.
+ */
 export function closingAnswer(gameName: string) {
-  const goals: Record<string, string> = {
+  const bring: Record<string, string> = {
     Valorant:
-      'one agent and one round you keep losing, for example a B site retake',
+      'Bring the agent you actually queue and the round you keep losing. A B site retake that never trades is a perfect first clip.',
     'League of Legends':
-      'one matchup and one wave decision, for example a recall that gave up plates',
+      'Bring one matchup and one wave you misplayed. A recall that handed over two plates tells a coach more than a full scoreboard.',
     'Rocket League':
-      'one Doubles clip and one recovery, for example a rebound you keep chasing',
+      'Bring one Doubles replay and the rebound you keep chasing. Your coach works out the recovery with you.',
     Fortnite:
-      'one mode and one lost fight, for example a box fight ended by a fast edit',
+      'Bring the mode you play and one fight you lost. A box fight that ended on a fast edit is enough to build a drill around.',
     'Teamfight Tactics':
-      'one full game and two spending moments, for example a roll-down at stage 3',
+      'Bring one full game and mark the two stages where you spent gold, such as a roll down at stage 3.',
     'Apex Legends':
-      'one rotation and one fight, for example a crossing that drew a third party',
+      'Bring one rotation and the fight it led into. A crossing that pulled in a third squad shows exactly where the plan broke.',
     'Marvel Rivals':
-      'one hero and one team fight, for example an ultimate nobody followed',
+      'Bring your hero and one team fight. An ultimate nobody followed is the clearest clip you can send.',
     'Counter-Strike 2':
-      'one demo and two timestamps, for example an execute nobody followed',
+      'Bring one demo and two round numbers. An execute nobody followed up is a strong place to start.',
     'Overwatch 2':
-      'one role and one team fight, for example an engage your team could not follow',
+      'Bring your role and one team fight. An engage your team never joined shows the cooldown story in seconds.',
     'Rainbow Six Siege':
-      'one map and one site, for example a retake that arrived a few seconds late',
+      'Bring one map and one site. A retake that arrived a few seconds late is the round worth rewinding.',
     'Call of Duty':
-      'one mode and one rotation, for example a move that started after the circle closed',
+      'Bring your mode and one rotation. A move that started after the circle closed is the clip to send.',
     'Dota 2':
-      'one position and one item, for example a Black King Bar bought after the fight',
+      'Bring your position and one item timing. A Black King Bar bought after the fight it was meant for makes a sharp first replay.',
     Minecraft:
-      'one mode and one lost round, for example a rush that left your own bed open',
+      'Bring your mode, your combat version and one lost fight. That is enough to build an hour of drills around.',
     'World of Warcraft':
-      'one spec and one pull, for example a cast nobody had a kick left for',
+      'Bring your spec and one pull that went wrong. A cast nobody had a kick for is where a Mythic+ review starts.',
     Deadlock:
-      'one hero and one mid game moment, for example a Mid Boss attempt with no vision',
+      'Bring your hero and one mid game moment. A Mid Boss attempt without vision is a good first clip.',
   };
-  return `A ${gameName} lesson from Duoly is one booked session on a problem you pick. Bring ${goals[gameName] ?? 'one situation from your games'}. Then share the goal in the order chat, meet your coach using Discord and stay on your own account.`;
+  return `${bring[gameName] ?? 'Bring one situation from your own games.'} You stay on your own account the whole time.`;
 }
 
 /**
- * Second closing paragraph: the facts a reader still needs after deciding to book.
- * Written as a self-contained answer so an assistant quoting only the closing
- * section still states where payment happens, that bundles exclude coaching and
- * where the refund rules live. The price line is appended by ClosingCta.
+ * Second closing paragraph: how a booking finishes. Two short sentences that
+ * appear once per page; prices stay in the price grid.
  */
 export function closingDetail(offers: Offers) {
   const coach = offers[0]!.cat === 'training';
-  const bundles = coach
-    ? // The price line under this paragraph is appended by ClosingCta, so
-      // naming the figure again here only repeated it a sentence earlier.
-      // A reader does not know or care that there is a pricing engine. What they
-      // need is that the figure on the page is the figure at checkout, and when
-      // it was last checked.
-      `Coaching has no quantity or bundle discount, so booking a second ${offers[0]!.unit} never lowers what a ${offers[0]!.title} costs. The price here is the price at checkout, and these figures were last checked on ${CATALOG_PRICES_UPDATED_LABEL}.`
-    : // The grid above states the same ladder as "10% off 3 games, 20% off 5
-      // and 25% off 10", and this paragraph used to repeat that sentence word
-      // for word. A closing summary is read after the grid, so it states the
-      // saving per bundle and the one category that never discounts, which the
-      // grid note does not carry. Still self-contained: every figure is here.
-      `Quantity and bundle discounts come off in the checkout rather than on request, where ${savingLadder(offers)}. Coaching is the exception and takes no discount at any size.`;
-  return `Booking takes three steps: choose the ${coach ? 'lesson' : 'session'}, pay on duoly.gg, then agree a start time in the order room. The payment always happens on Duoly, never in a private message. ${bundles} A Duoly ${coach ? 'coach' : 'teammate'} accepts the order from the queue rather than receiving an assignment, and the Duoly terms carry the cancellation and refund rules. Expect a question about rank, role and region before the first match loads.`;
+  return coach
+    ? 'You pay once on duoly.gg, then meet your coach in the order chat to set the time. Cancellation and refund rules are in the terms.'
+    : 'You pay once on duoly.gg, then agree a start time with your teammate in the order chat. Cancellation and refund rules are in the terms.';
 }
 
 /**
- * The sentence every price grid owes a reader: what the listed figure includes,
- * what moves it, and where it becomes final. Shared by the hub, intent and
- * coaching price sections so the rules are stated once and stay true per
- * category: bundles come from calculateQuote, and coaching has none.
- *
- * It used to be four clauses wired together with "First, ... Second, ... For
- * example, ...", and the example was not one: "a longer booking reaches the
- * largest discount shown" named no booking and no discount, and it was wrong
- * beside a grid where 25% off 10 belongs to the main service alone. The note
- * now states the rank rule, the discount rule and where the order finishes, as
- * three plain sentences. The last one was a single clause that mixed two
- * different facts, payment and play, so it is two sentences now.
- *
- * On a coaching grid the discount rule names the discounts it is excluding.
- * "Quantity discounts and bundles do not apply to coaching" is true and leaves
- * a reader who has just read a teammate page wondering which discounts those
- * were, so the note states the ladder it rules out, from the same engine that
- * applies it to teammate orders.
+ * The line under every price grid: what one price buys and what moves it.
+ * Stated once per grid, with no payment or voice chat boilerplate; the booking
+ * steps carry those.
  */
 export function priceNote(offers: Offers, coach = false) {
   const ranked = offers.some((offer) => offer.rank);
   const unit = offers[0]!.unit === 'hour' ? 'hour' : 'game';
-  const rule = ranked
-    ? 'Your own rank moves a ranked price.'
-    : 'These services are flat priced, so every rank pays the same.';
-  if (coach)
-    return `Each coaching price above covers one ${unit}, before account perks. Your rank does not change it, and quantity discounts and bundles do not apply at any size. Payment finishes on duoly.gg. You keep your own account and meet your coach using Discord for voice and screen share.`;
-  // A hub renders this note under the teammate grid and again under the team
-  // grid, which printed the discount ladder and the account sentence twice on
-  // one page. The team grid states what is different about booking a group and
-  // points at the rules rather than repeating them; the ladder it used to
-  // repeat belongs to the main teammate service anyway.
+  if (coach) {
+    const units = new Set(offers.map((offer) => offer.unit));
+    const covers = units.size > 1 ? 'one game or one hour' : `one ${unit}`;
+    return `Each price covers ${covers} with your coach. Your rank does not change it, and coaching has no bundle discount.`;
+  }
   if (offers[0]!.cat === 'other')
-    // The flat-price rule reads the same under both grids on a game where
-    // nothing is ranked, which printed one sentence twice on a page. The group
-    // grid states the rule for a group instead.
-    return `Each price above covers one ${unit} for the whole group, before account perks. ${ranked ? 'A group price moves with your own rank, like the ranked services above.' : 'Every rank pays this same figure, whoever is in the group.'} The discount rules are the ones listed with the teammate prices above, and payment finishes on duoly.gg.`;
-  return `Every figure above is the base price from Duoly for one ${unit}, before account perks. ${rule} ${quantityAnswer(offers)} Payment finishes on duoly.gg. You play on your own account and talk using Discord.`;
+    return `Each price covers one ${unit} for the whole group. ${ranked ? 'Ranked group prices follow your own rank.' : 'Every rank pays the same.'}`;
+  return `Each price covers one ${unit}. ${ranked ? 'Your own rank sets the ranked price.' : 'Every rank pays the same.'} ${quantityAnswer(offers)}`;
 }

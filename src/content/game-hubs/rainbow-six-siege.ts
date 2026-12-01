@@ -25,7 +25,7 @@ export const rainbowSixSiege: HubPageCopy = {
     'Only after teammates for tonight, free or paid? The dedicated page sets the free Discords next to the paid Ranked sessions, rank by rank.',
   format: {
     heading: 'What can you book for Rainbow Six Siege on Duoly?',
-    text: 'A Rainbow Six Siege booking on Duoly is a single reviewed teammate, a 5-stack fill or a coaching hour. The Ranked tiers are Duo Plus with an Emerald+ teammate, Duo Pro with a Diamond+ caller and Duo Apex with a Champion-level player. Ranked prices follow your own rank, from {{p_duo2_low}} to {{p_duo2_high}} per match on Duo Pro. Quick Match and Arcade holds one flat price of {{p_quick}} at every rank, and Duo Apex costs {{p_duo3}}. Bundles of {{main}} cut the total, {{bundles}}. The fill: 5-Stack Fill hires Diamond+ players for up to {{seats_stack}} seats from {{p_stack_low}} per match, which turns a part-full party into a real five. Lessons start from {{p_ops}} per hour in the Operator Lab. Name your data centre and rank using Discord first.',
+    text: 'A Rainbow Six Siege booking on Duoly is a single reviewed teammate, a 5-stack fill or a coaching hour. The Ranked tiers are Duo Plus with an Emerald+ teammate, Duo Pro with a Diamond+ caller and Duo Apex with a Champion-level player. Name your data centre and rank first.',
   },
   services: {
     duo1: 'Ranked with an Emerald player who drones, calls and takes anchor or entry as needed.',
@@ -49,24 +49,24 @@ export const rainbowSixSiege: HubPageCopy = {
   },
   intros: {
     teammate:
-      'Teammate prices are per match, and the Ranked services read your own rank: Duo Pro costs {{p_duo2_low}} per match at {{rank_duo2_low}} and {{p_duo2_high}} at {{rank_duo2_high}}. Quick Match, Arcade and Deathmatch, plus the Gamer Girl sessions, hold one price for everybody, because none of them have a ladder to climb. Pick the mode, because the mode decides whether the rank list on a card matters. Read the teammate tier beside the price: Duo Plus names an Emerald+ player, Duo Pro a Diamond+ caller and Duo Apex a Champion-level player from {{p_duo3_low}} per match. Only {{main}} is sold in bundles, {{bundles}}, and every other service books {{picker}}. Agree the site setup using Discord before match 1.',
-    team: 'A stack fill is one order that hires several players at once, so a part-full party becomes a real five. 5-Stack Fill covers up to {{seats_stack}} seats at {{p_stack}} per match at {{rank_stack}}, from {{p_stack_low}} at {{rank_stack_low}}. Count the seats you actually need, because every seat is priced on its own. Name the jobs, because a five wants a hard breach, a drone, an anchor and a roamer covered rather than five fraggers. Bundles of {{main}} take {{bundles}}. For example, a trio short 2 players books 2 seats rather than 4, agreed using Discord.',
+      'Teammate prices are per match, and Ranked follows your own rank, so a higher lobby costs more than a lower one. Quick Match, Arcade and Deathmatch, plus the Gamer Girl sessions, hold one price for everybody, because none of them have a ladder to climb. Pick the mode, because the mode decides whether the rank list on a card matters. Agree the site setup before match 1.',
+    team: 'A stack fill is one order that hires several players at once, so a part-full party becomes a real five. Count the seats you actually need, because every seat is priced on its own. Name the jobs, because a five wants a hard breach, a drone, an anchor and a roamer covered. A trio short 2 players books 2 seats.',
     coaching:
-      'Lessons are priced by the hour and get no quantity or bundle discount at all, so the {{pct3}} to {{pct10}} bundle savings on teammate matches stop here. Operator Lab and Map and Callouts each cost {{p_ops}} per hour, one on a gadget pair and one on your weakest map. Play and Learn is the live option covering one real Ranked match at {{p_learn}}. Pick the problem rather than the format. For example, a player who loses the same site every match books the map hour instead of a fourth Ranked queue. Screen share runs using Discord, and no lesson from Duoly promises a rank, which the Player Protection rules from Ubisoft prohibit outright.',
+      'Let the problem pick the format. A player who loses the same site every match books the map hour instead of a fourth Ranked queue. Screen share runs on Discord, and no lesson from Duoly promises a rank, which the Player Protection rules from Ubisoft prohibit outright.',
   },
   steps: {
     heading: 'How does booking a Siege duo work?',
     items: [
-      'Pick a service and the number of matches first. Duo Pro is the Ranked tier with a Diamond+ teammate, and 3 matches at {{rank_duo2}} cost {{p_duo2_x3}} with the {{pct3}} bundle discount in November 2026. Five matches take {{pct5}} off.',
+      'Pick a service and the number of matches. Bundle and quantity discounts come off at checkout by themselves.',
       'Add your data centre, rank, role and language at checkout. Name EU West, {{rank_duo2}} and whether you anchor or entry, so your teammate reads the real request first.',
-      'Meet your teammate in the order chat using Discord. Agree operators and the first site, then add each other with your Ubisoft name. One Duo Pro match costs {{p_duo2}} at {{rank_duo2}}.',
+      'Meet your teammate in the order chat. Agree operators and the first site, then add each other with your Ubisoft name.',
     ],
     note: 'Duoly reviews every Siege teammate before any order goes live. See the [payment and refund terms](/terms), read the [privacy policy](/privacy) for what gets stored, or [contact support](/contact) any time.',
   },
   decide: {
     heading: 'Which Rainbow Six Siege session fits you?',
     intro:
-      'The right Siege session is the one matching your goal for the evening. Quick Match and Arcade hold one price at every rank, {{p_quick}} and {{p_arcade}} per match. Ranked is priced by your own rank, from {{p_duo2_low}} per match on Duo Pro, and a stack fill is priced per seat instead. A {{main}} bundle takes {{bundles}}, so a bundle beats booking 1 at a time. Voice runs using Discord.',
+      'Start with the goal, and each card names the Siege session built for it.',
     picks: [
       {
         goal: 'Climbing Ranked this season?',
@@ -104,29 +104,29 @@ export const rainbowSixSiege: HubPageCopy = {
     {
       heading: 'Who is the teammate you queue with?',
       paragraphs: [
-        'The teammate you queue with is a reviewed Siege player who applied for the game and showed a rank before taking orders. Duo Plus names an Emerald+ player, Duo Pro a Diamond+ player and Duo Apex a Champion-level player from {{p_duo3_low}} per match, which is the top tier Duoly sells for the game. Orders are not auto-assigned: a teammate picks yours up from the queue, so the person who accepts chose your request. Nobody from Duoly ever logs into your account.',
-        'What the rank buys is information. A Diamond+ teammate drones the site before the push and names the defender instead of guessing, so the callout lands while the timer still matters. Voice runs using Discord for exactly that reason. Rank also sets the price: Duo Pro costs {{p_duo2_low}} per match at {{rank_duo2_low}} and {{p_duo2_high}} at {{rank_duo2_high}}. A {{main}} bundle saves more the bigger it is: {{savings}}. You keep your operator and your account in all 3 matches.',
+        'The teammate you queue with is a reviewed Siege player who applied for the game and showed a rank before taking orders. Orders are not auto-assigned: a teammate picks yours up from the queue, so the person who accepts chose your request. Nobody from Duoly ever logs into your account.',
+        'What the rank buys is information. A Diamond+ teammate drones the site before the push and names the defender instead of guessing, so the callout lands while the timer still matters. Voice runs on Discord for exactly that reason. A {{main}} bundle saves more the bigger it is: {{savings}}. You keep your operator and your account in all 3 matches.',
       ],
     },
     {
       heading: 'What does a Siege 5-stack fill include?',
       paragraphs: [
-        '5-Stack Fill is one order that hires several Diamond+ players at once, so a part-full party becomes a real five from {{p_stack_low}} per match for up to {{seats_stack}} seats. Count the seats, because every seat is priced on its own, so a trio short 2 players books 2 rather than 4. Name the jobs you already cover, since a five needs a hard breach, a live drone, an anchor and a roamer. For example, a pair with no hard breach books 3 seats and asks for a Thermite main.',
-        'The fill starts like any other order. Pick the service, pick the seat count, pay once, then meet the squad in the order chat. Name your platform, your data centre and the maps you practise, so the roster arrives ready for the right setup. Voice runs using Discord, invites go out with your Ubisoft name, and nobody needs your login. The Player Protection rules from Ubisoft prohibit paying to inflate a rank, so every session here is shared playing time rather than a result.',
+        'Count the seats, because every seat is priced on its own, so a trio short 2 players books 2. Name the jobs you already cover, since a five needs a hard breach, a live drone, an anchor and a roamer. A pair with no hard breach books 3 seats and asks for a Thermite main.',
+        'The fill starts like any other order. Pick the service, pick the seat count, pay once, then meet the squad in the order chat. Name your platform, your data centre and the maps you practise, so the roster arrives ready for the right setup. Voice runs on Discord, invites go out with your Ubisoft name, and nobody needs your login. The Player Protection rules from Ubisoft prohibit paying to inflate a rank, so every session here is shared playing time.',
       ],
     },
     {
       heading: 'Example evening: three Duo Pro matches on EU West',
       paragraphs: [
-        'Here is an example evening, priced with the Duoly checkout calculator on {{checked}}. A {{rank_duo2}} player on EU West books 3 Duo Pro matches with a Diamond teammate. The total is {{p_duo2_x3}} with the {{pct3}} bundle discount, against {{p_duo2}} for one match. The order chat opens straight after payment, and the first message names the data centre, the rank and the role: EU West, {{rank_duo2}}, anchor on defence, looking for a partner who drones the site properly.',
-        'From there the evening runs on a short plan. You agree two maps and a site setup for each, voice goes on, and the friend request goes out on Ubisoft Connect. After each match you pick one adjustment, for example droning before the entry instead of during it, agreed using Discord. Three matches usually fill about 90 minutes at that rank, and 5 matches take {{pct5}} off the total.',
+        'A {{rank_duo2}} player on EU West books 3 Duo Pro matches with a Diamond teammate. The order chat opens straight after payment, and the first message names the data centre, the rank and the role: EU West, {{rank_duo2}}, anchor on defence, looking for a partner who drones the site properly.',
+        'From there the evening runs on a short plan. You agree two maps and a site setup for each, voice goes on, and the friend request goes out on Ubisoft Connect. After each match you pick one adjustment, like droning before the entry instead of during it.',
       ],
     },
     {
       heading: 'When is Siege coaching the better booking?',
       paragraphs: [
-        'Siege coaching is the better booking when the goal is a repeatable fix rather than company for the next match. A duo teammate answers a quick question between rounds. A coach stops the clip, names the pattern and leaves you with homework. Operator Lab and Map and Callouts each cost {{p_ops}} per hour, and coaching carries no quantity or bundle discount, so the {{pct3}} to {{pct10}} bundle savings apply to teammate matches only.',
-        'Name the round you keep losing. For example, a player who drops the same site every match gains more from one map hour at {{p_maps}} than from a fourth Ranked queue. A player who only wants to warm up gains more from Arcade and Deathmatch at {{p_arcade}} per match in 2026. Play and Learn is one live Ranked match with a Champion coach at {{p_learn}}, and screen share runs using Discord. The full service list, preparation tips and lesson formats live on the [Rainbow Six Siege coaching page](/games/rainbow-six-siege/coaching). The [Rainbow Six Siege LFG page](/games/rainbow-six-siege/lfg) sets the free routes beside the paid ones, and [Counter-Strike 2 teammates](/games/counter-strike-2) is the other tactical shooter here.',
+        'Siege coaching is the better booking when the goal is a repeatable fix. A duo teammate answers a quick question between rounds. A coach stops the clip, names the pattern and leaves you with homework.',
+        'Name the round you keep losing. The full service list, preparation tips and lesson formats live on the [Rainbow Six Siege coaching page](/games/rainbow-six-siege/coaching). [Counter-Strike 2 teammates](/games/counter-strike-2) is the other tactical shooter here.',
       ],
     },
   ],
@@ -139,7 +139,7 @@ export const rainbowSixSiege: HubPageCopy = {
       ],
       [
         'How much does a Siege duo cost?',
-        'Duo Pro is {{p_duo2}} per match at {{rank_duo2}}, and {{p_duo2_low}} at the lowest rank. Ten matches cost {{p_duo2_x10}} with {{pct10}} off in 2026.',
+        'Duo Pro is {{p_duo2}} per match at {{rank_duo2}}, and {{p_duo2_low}} at the lowest rank. Ten matches cost {{p_duo2_x10}} with {{pct10}} off.',
       ],
       [
         'How do I book a full Rainbow Six Siege five?',
@@ -147,11 +147,11 @@ export const rainbowSixSiege: HubPageCopy = {
       ],
       [
         'Can I ask for a specific role?',
-        'Yes: name anchor, roam or entry in the order chat, with voice using Discord, and your teammate plans the operator pool and the site setup around the request.',
+        'Yes: name anchor, roam or entry in the order chat, and your teammate plans the operator pool and the site setup around the request.',
       ],
       [
         'Can a stack fill cover fewer seats?',
-        'Yes: set the seats to the gaps you actually have, for example 2 of 4, and agree roles using Discord first. 5-Stack Fill opens at {{seats_stack}} seats.',
+        'Yes: set the seats to the gaps you actually have, like 2 of 4, and agree roles first. 5-Stack Fill opens at {{seats_stack}} seats.',
       ],
       [
         'Do you need my account?',
@@ -161,6 +161,6 @@ export const rainbowSixSiege: HubPageCopy = {
   },
   closing: {
     heading: 'Ready to queue in Rainbow Six Siege?',
-    text: 'Duo Pro is the Ranked tier with a Diamond+ caller from Duoly. Three matches at {{rank_duo2}} cost {{p_duo2_x3}} with {{pct3}} off, and 5 matches take {{pct5}} off. Quick Match stays {{p_quick}} per match at any rank, and Arcade costs {{p_arcade}}. 5-Stack Fill hires Diamond+ players for up to {{seats_stack}} seats from {{p_stack_low}} per match when you want a real five in 2026. Agree your site setup using Discord, then add each other on Ubisoft Connect.',
+    text: 'Duo Pro is the Ranked tier with a Diamond+ caller from Duoly. Agree your site setup, then add each other on Ubisoft Connect.',
   },
 };

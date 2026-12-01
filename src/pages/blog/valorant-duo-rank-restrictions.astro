@@ -1,0 +1,262 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import SeoHero from '../../components/seo/SeoHero.astro';
+import GuideTable from '../../components/seo/GuideTable.astro';
+import Faq from '../../components/seo/Faq.astro';
+import '../../components/seo/seo.css';
+import '../../components/seo/article.css';
+import '../../components/seo/guide-article.css';
+import { pageViewer } from '../../site/viewer';
+import { faqSchema } from '../../server/seo/offers';
+import {
+  serializeJsonLd,
+  CONTENT_DATES,
+  organizationSchema,
+  VALORANT_GUIDE_PATH,
+} from '../../site/seo';
+
+const { viewer, csrf } = await pageViewer(Astro);
+const path = VALORANT_GUIDE_PATH;
+const title = 'Valorant Duo Rank Restrictions: Who Can Queue Together';
+const h1 = 'Valorant duo rank restrictions';
+const published = '2026-12-01';
+// Every rule below was read on Riot's own pages on this day. Re-read them and
+// move the date when Riot changes the table.
+const CHECKED = '1 December 2026';
+const riot = {
+  faq: 'https://support.riotgames.com/en-us/valorant/gameplay/valorant-competitive-mode-faq',
+  rr: 'https://support.riotgames.com/en-us/valorant/gameplay/how-rank-rating-rr-is-calculated',
+  patch310:
+    'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-3-10/',
+  premier:
+    'https://support.riotgames.com/en-us/valorant/gameplay/premier-joining-leaving-teams',
+  penalties:
+    'https://support.riotgames.com/en-us/valorant/penalties/penalties-and-bans-faq',
+  mfa: 'https://support.riotgames.com/en-us/valorant/account/riot-mobile-mfa-verification-for-valorant-faq',
+  patch1109:
+    'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-11-09/',
+};
+const lead =
+  'In Valorant Competitive, a party of 2 or 3 has to fit inside Riot’s rank range. Iron and Bronze can queue with up to Silver, Silver with up to Gold, and Gold with up to Platinum. From Platinum up, Riot allows one tier higher at most, so Platinum 2 can queue with up to Diamond 2. Five-stacks skip the table.';
+const faqItems: [string, string][] = [
+  [
+    'What ranks can duo in Valorant?',
+    'Iron and Bronze can duo with up to Silver, Silver with up to Gold, and Gold with up to Platinum. From Platinum to Radiant, the higher player can be at most one tier above, so Platinum 2 can duo with up to Diamond 2. Immortal 1 and above can still duo, inside the same limit.',
+  ],
+  [
+    'Does Valorant have ranks?',
+    'Yes. Competitive has nine ranks: Iron, Bronze, Silver, Gold, Platinum, Diamond, Ascendant, Immortal and Radiant. Every rank except Radiant has three tiers, and Competitive opens at Account Level 20.',
+  ],
+  [
+    'Can four friends queue Competitive together?',
+    'No. Riot does not allow four-player groups in Competitive. Play as a three inside the rank table, or add a fifth player and queue as a five-stack.',
+  ],
+  [
+    'Do five-stacks have a rank limit?',
+    'No. A full party of five can queue at any ranks. A wide rank spread costs the team Rank Rating instead, from 0% up to 90% depending on the gap.',
+  ],
+];
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: h1,
+  description: lead,
+  mainEntityOfPage: new URL(path, Astro.site!).href,
+  datePublished: published,
+  dateModified: CONTENT_DATES[path],
+  author: organizationSchema(Astro.site!),
+  publisher: organizationSchema(Astro.site!),
+  image: new URL('/og/duoly.jpg', Astro.site!).href,
+};
+---
+
+<SiteLayout
+  title={title}
+  description="Which Valorant ranks can queue together: Riot's duo and trio table, the four-stack ban, five-stack RR penalties and the rules on shared accounts."
+  indexing="index, follow"
+  viewer={viewer}
+  csrf={csrf}
+>
+  <article class="seo-page seo-article">
+    <Breadcrumbs
+      items={[
+        { name: 'Home', path: '/' },
+        { name: 'Blog', path: '/blog' },
+        { name: h1, path },
+      ]}
+    />
+    <SeoHero
+      eyebrow="Guide"
+      h1={h1}
+      lead={lead}
+      cta={{ href: '#table-h', label: 'See the rank table' }}
+      secondary={{ href: '#five-h', label: 'Five-stack rules' }}
+      art={[{ src: '/assets/games/valorant.png', alt: 'Valorant game art' }]}
+      chip={`Checked on Riot's pages, ${CHECKED}`}
+      facts={[
+        'Parties of 2 or 3 follow the table',
+        'Four-stacks cannot queue',
+        'Five-stacks pay in RR',
+      ]}
+      analyticsGame="val"
+    />
+    <p class="byline">
+      By <a href="/contact">Duoly team</a>. Published{' '}
+      <time datetime={published}>{CHECKED}</time>.
+    </p>
+
+    <section class="seo-guide" aria-labelledby="table-h">
+      <h2 id="table-h">Riot’s party rank table for duos and trios</h2>
+      <p class="guide-answer">
+        The lowest-ranked player in the party sets the ceiling. Find their rank
+        in the left column, and the right column shows the highest rank that can
+        join the queue with them.
+      </p>
+      <GuideTable
+        caption="Valorant Competitive party rank restrictions for parties of 2 or 3"
+        columns={['Lowest rank in party', 'Highest rank allowed']}
+        rows={[
+          { head: 'Iron or Bronze', cells: ['Silver'] },
+          { head: 'Silver', cells: ['Gold'] },
+          { head: 'Gold', cells: ['Platinum'] },
+          {
+            head: 'Platinum, Diamond, Ascendant, Immortal or Radiant',
+            cells: [
+              'One tier higher at most. Platinum 2 can queue with up to Diamond 2.',
+            ],
+          },
+        ]}
+      />
+      <p class="guide-note">
+        Last checked {CHECKED} against Riot’s{' '}
+        <a href={riot.faq} rel="noopener">
+          Competitive Mode FAQ
+        </a>
+        .
+      </p>
+      <p>
+        Read Riot’s example closely. Platinum 2 with Diamond 2 is a full rank
+        apart, so “one tier” in this table means one rank, matched at the same
+        number. Every rank except Radiant has three tiers, and the table checks
+        everyone in the party against its lowest player.
+      </p>
+    </section>
+
+    <section class="seo-guide" aria-labelledby="four-h">
+      <h2 id="four-h">
+        Four-stacks are out, and Immortal plays solo, duo or five
+      </h2>
+      <p>
+        Competitive takes parties of 1, 2, 3 or 5. Four-player groups cannot
+        queue at all. Riot removed them in patch 3.10 because a four-stack tends
+        to leave the fifth, solo player with a poor match. From Immortal 1 up,
+        the options narrow again: you can queue solo, as a duo or as a full
+        five, so an Immortal trio has to find two more players.
+      </p>
+    </section>
+
+    <section class="seo-guide" aria-labelledby="five-h">
+      <h2 id="five-h">Five-stacks skip the table and pay in RR</h2>
+      <p>
+        A full party of five can queue at any mix of ranks. Three Irons and two
+        Ascendants is a legal Competitive team. A wide spread costs Rank Rating
+        instead:
+      </p>
+      <ul>
+        <li>
+          If everyone is Ascendant 3 or below and anyone sits outside the normal
+          party range, the team takes a 25% RR reduction.
+        </li>
+        <li>One or more Immortal players means a 25% RR reduction.</li>
+        <li>
+          One or more Radiant players means a 75% RR reduction, and Riot says
+          any player below Radiant in that group cuts potential RR by 90%.
+        </li>
+      </ul>
+      <p>
+        Riot’s{' '}
+        <a href={riot.rr} rel="noopener">
+          RR article
+        </a>{' '}
+        puts the full range at 0% to 90%, depending on the spread. Five-stacks
+        are matched only against other five-stacks, so queues run longer. Riot
+        opened five-stacks to every rank in{' '}
+        <a href={riot.patch310} rel="noopener">
+          patch 3.10
+        </a>
+        , in November 2021, and said why: “the most common reason that players
+        smurf, is because they want to play with their friends outside the
+        bounds of our current ranked restrictions.”
+      </p>
+    </section>
+
+    <section class="seo-guide" aria-labelledby="premier-h">
+      <h2 id="premier-h">Premier runs on team rules</h2>
+      <p>
+        Riot publishes the party table for the Competitive queue. Premier has
+        its own entry rules: an SMS-verified Riot account, at least one ranked
+        placement in the account’s lifetime and an account in good standing.
+        Once a team has played its first match of a Stage, a new player cannot
+        join if their MMR would move the team into a different division, which
+        the top five players on the roster decide. The details are in Riot’s{' '}
+        <a href={riot.premier} rel="noopener">
+          Premier team guide
+        </a>
+        .
+      </p>
+    </section>
+
+    <section class="seo-guide" aria-labelledby="accounts-h">
+      <h2 id="accounts-h">Shared accounts break Riot’s rules</h2>
+      <p>
+        The rank table is the reason some players hand their login to a
+        higher-ranked friend. Riot treats that as boosting, which its{' '}
+        <a href={riot.penalties} rel="noopener">
+          penalties FAQ
+        </a>{' '}
+        defines as a higher-ranking player logging into another player’s account
+        to raise its rank. The same FAQ lists teamplay restrictions of 3 to 365
+        days and game bans from 7 days to permanent.
+      </p>
+      <p>
+        Riot also hunts shared accounts. Since{' '}
+        <a href={riot.patch1109} rel="noopener">
+          patch 11.09
+        </a>
+        , accounts Riot flags as shared must turn on Riot Mobile multi-factor
+        authentication before they can play Competitive, and so must every
+        account that has reached Ascendant. Riot’s{' '}
+        <a href={riot.mfa} rel="noopener">
+          MFA FAQ
+        </a>{' '}
+        dates the rollout to 28 October 2025 for NA, LATAM, BR and KR, 21
+        January 2026 for EU and 18 February 2026 for APAC. The same patch notes
+        say purchased accounts detected for boosting will be banned. Play with a
+        friend of a different rank on your own accounts, inside the table or as
+        a five.
+      </p>
+    </section>
+
+    <Faq heading="Valorant party questions, answered" items={faqItems} />
+
+    <section class="seo-guide" aria-labelledby="next-h">
+      <h2 id="next-h">Climb inside the limits</h2>
+      <p>
+        A coach reviews your games while you play on your own account. Browse{' '}
+        <a href="/coaching">coaching by game</a> or read more{' '}
+        <a href="/blog">Duoly guides</a>.
+      </p>
+    </section>
+  </article>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={serializeJsonLd(article)}
+  />
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={serializeJsonLd(faqSchema(faqItems, path, Astro.site!))}
+  />
+</SiteLayout>

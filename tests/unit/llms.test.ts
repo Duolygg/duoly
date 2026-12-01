@@ -7,6 +7,7 @@ import { games, services } from '../../src/server/mcp/catalog';
 import { handleMcp } from '../../src/server/mcp/http';
 import { BOOKING_PARAMS } from '../../src/contracts/booking-link';
 import { existsSync } from 'node:fs';
+import { gameHasSupply } from '../../src/site/supply';
 
 describe('llms.txt', () => {
   it('includes the indexable E-Pal comparison exactly once', () => {
@@ -93,9 +94,11 @@ describe('llms.txt', () => {
   it('derives the game and coaching listings from the public, filtered catalog', () => {
     const text = renderLlms();
     for (const game of games()) {
-      expect(text).toContain(
-        `[${game.name}](https://duoly.gg/games/${game.slug})`,
-      );
+      // A game with no registered player renders noindex and stays out of
+      // llms.txt until one joins (src/site/supply.ts).
+      const link = `[${game.name}](https://duoly.gg/games/${game.slug})`;
+      if (gameHasSupply(game.slug)) expect(text).toContain(link);
+      else expect(text).not.toContain(link);
       for (const service of services(game.id)) {
         expect(['gg', 'social']).not.toContain(service.category);
       }

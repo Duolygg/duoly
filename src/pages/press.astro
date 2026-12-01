@@ -59,7 +59,6 @@ const CATEGORY_WORDS = CATEGORY_HEADINGS.map(([, heading]) =>
 ).join(', ');
 
 const faq: [string, string][] = [
-  ['What is Duoly in one sentence?', BOILERPLATE_SENTENCE],
   [
     'Who operates Duoly?',
     `Duoly is a sole proprietorship based in ${BUSINESS_LOCATION}, legally represented by ${BUSINESS.representedBy} and registered under Austrian trade register number GISA ${BUSINESS.gisa}. The full legal notice, including the supervisory authority, is on the imprint.`,
@@ -189,7 +188,7 @@ const faq: [string, string][] = [
       <p>
         Duoly offers {SERVICE_COUNT} services across {PLAYABLE_GAMES} games plus
         voice sessions, grouped into {CATEGORY_WORDS}. Coaching covers{' '}
-        {COACHABLE_GAMES} games and includes VOD reviews using Discord screen
+        {COACHABLE_GAMES} games and includes VOD reviews over Discord screen
         share.
       </p>
       <p>

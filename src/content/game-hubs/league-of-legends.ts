@@ -22,10 +22,10 @@ export const leagueOfLegends: HubPageCopy = {
     'pokemon-unite',
   ],
   intent:
-    'After the duo partner page rather than every League service? It covers ARAM, normals and ranked duo on their own, with the free routes next to the paid ones.',
+    'After the duo partner page? It covers ARAM, normals and ranked duo on their own, with the free routes next to the paid ones.',
   format: {
     heading: 'What can you book for League of Legends on Duoly?',
-    text: 'A League of Legends booking on Duoly is one of three things: a teammate who queues with you, a Teams fill that turns a part-full group into a five, or a lesson by the hour. The teammate tiers are Duo Plus with a Diamond 4+ player, Duo Pro with a Master+ player and Duo Apex with a Grandmaster+ player. Ranked prices follow your own rank, from {{p_duo2_low}} to {{p_duo2_high}} per game on Duo Pro. Casual modes keep one flat price: ARAM Night, Normal Draft and Swiftplay each cost {{p_aram}} per game. Bundles of {{main}} cut the total, {{bundles}}. The fills: Ranked 5s books a whole Master+ five from {{p_ranked5_low}} per game, Flex Squad covers up to {{seats_flex}} empty Ranked Flex seats at {{p_flex}} and Clash Roster is the tournament-weekend version at {{p_clash}}. Lessons start from {{p_vod}} per hour. Name your server and rank in the order chat using Discord before anybody hits Find Match.',
+    text: 'A League of Legends booking on Duoly is one of three things: a teammate who queues with you, a Teams fill that turns a part-full group into a five, or a lesson by the hour. The teammate tiers are Duo Plus with a Diamond 4+ player, Duo Pro with a Master+ player and Duo Apex with a Grandmaster+ player. Name your server and rank in the order chat before anybody hits Find Match.',
   },
   services: {
     duo1: 'Ranked Solo/Duo with a Diamond 4+ teammate who plays around your lane and pings objectives.',
@@ -56,24 +56,24 @@ export const leagueOfLegends: HubPageCopy = {
   },
   intros: {
     teammate:
-      'Teammate prices are per game, and only ranked services move with your own rank: Duo Pro costs {{p_duo2_low}} per game at {{rank_duo2_low}} and {{p_duo2_high}} at {{rank_duo2_high}}. ARAM Night, Normal Draft, Swiftplay and the Gamer Girl sessions hold one price for everybody. Pick the mode, because the mode decides whether the rank list on a card matters. Read the teammate tier beside the price: Duo Plus names a Diamond 4+ player, Duo Pro a Master+ player and Duo Apex a Grandmaster+ player from {{p_duo3_low}} per game. Arena Partner is the 2v2v2v2 option from {{p_arena_low}}, with augments picked to combo with yours. Only {{main}} is sold in bundles, {{bundles}}, and every other service books {{picker}}. Agree the lane pairing in the order chat using Discord before game 1.',
-    team: 'A Teams fill is one order that hires several players at once, so a part-full group becomes a real five. Flex Squad fills up to {{seats_flex}} empty Ranked Flex seats from {{p_flex_low}} per game, and Ranked 5s books the whole five at {{p_ranked5}}. Clash Roster is the third shape at {{p_clash}} per game, with Master+ players who know draft and scouting for a tournament weekend. Count the seats you actually need, because every seat is priced on its own. Name the roles, because a five wants top, jungle, mid, bot and support covered rather than five mid laners. Bundles of {{main}} still take {{bundles}}. For example, a trio short two players books 2 seats rather than 4.',
+      'Teammate prices are per game, and ranked Solo/Duo reads your own rank, so a Challenger lobby costs more than an Iron one. ARAM Night, Normal Draft, Swiftplay and the Gamer Girl sessions hold one price for everybody. Pick the mode, because the mode decides whether the rank list on a card matters. Agree the lane pairing in the order chat before game 1.',
+    team: 'A Teams fill is one order that hires several players at once, so a part-full group becomes a real five. Count the seats you actually need, because every seat is priced on its own. Name the roles, because a five wants top, jungle, mid, bot and support covered. A trio short two players books 2 seats.',
     coaching:
-      'Lessons are priced by the hour and get no quantity or bundle discount at all, so the {{pct3}} to {{pct10}} bundle savings on teammate games stop here. VOD Review and Champion Mastery each cost {{p_vod}} per hour. Play and Learn is the exception that covers one live ranked game at {{p_learn}} rather than a clock hour. Pick the problem rather than the format. For example, a player who keeps dying on the third wave books VOD Review instead of a fourth duo game. Screen share runs using Discord, the coach never logs into your account, and no lesson from Duoly promises a rank.',
+      'Let the problem pick the format. A player who keeps dying on the third wave books VOD Review instead of a fourth duo game. Screen share runs on Discord, the coach never logs into your account, and no lesson from Duoly promises a rank.',
   },
   steps: {
     heading: 'How does booking a League of Legends duo work?',
     items: [
-      'Pick a service and the number of games first. Duo Pro is the ranked Solo/Duo tier with a Master+ teammate, and 3 games at {{rank_duo2}} on EUW cost {{p_duo2_x3}} with the {{pct3}} bundle discount in November 2026. Five games take {{pct5}} off.',
+      'Pick a service and the number of games. Bundle and quantity discounts come off at checkout by themselves.',
       'Add your server, rank, main role and language at checkout. Name EUW, {{rank_duo2}} and the lane you want covered, so your teammate reads the real request before accepting.',
-      'Meet your teammate in the order chat using Discord. Agree champions and the mode, then send the invite from the League client. One Duo Pro game costs {{p_duo2}} at {{rank_duo2}}.',
+      'Meet your teammate in the order chat. Agree champions and the mode, then send the invite from the League client.',
     ],
     note: 'Duoly reviews every League teammate before any order goes live. See the [payment and refund terms](/terms), read the [privacy policy](/privacy) for what gets stored, or [contact support](/contact) any time.',
   },
   decide: {
     heading: 'Which League of Legends session fits you?',
     intro:
-      'The right League session is the one matching your goal tonight. The casual modes hold one price at every rank: ARAM Night, Normal Draft and Swiftplay are each {{p_aram}} per game. Ranked follows the rank you sit at, and a Teams fill is priced per seat instead. A {{main}} bundle takes {{bundles}}, so a bundle beats booking 1 at a time. Voice runs using Discord.',
+      'Start with the goal, and each card names the League session built for it. Ranked follows the rank you sit at, and a Teams fill is priced per seat instead.',
     picks: [
       {
         goal: 'Climbing Solo/Duo this split?',
@@ -111,29 +111,29 @@ export const leagueOfLegends: HubPageCopy = {
     {
       heading: 'Who is the teammate you queue with?',
       paragraphs: [
-        'The teammate you queue with is a reviewed League player who applied for the game and showed a rank before taking orders. Duo Plus names a Diamond 4+ player, Duo Pro a Master+ player and Duo Apex a Grandmaster+ player from {{p_duo3_low}} per game, which is the top tier Duoly sells for the game. Orders are not auto-assigned: a teammate picks yours up from the queue, so the person who accepts chose your request. Nobody from Duoly ever logs into your account.',
-        'What the tier buys is calm, useful comms. A Master+ teammate names the next objective, says when a summoner spell is down and calls the reset. Voice runs using Discord, so the call arrives before the fight rather than after. Rank also sets the price: Duo Pro costs {{p_duo2_low}} per game at {{rank_duo2_low}} and {{p_duo2_high}} at {{rank_duo2_high}}. Bundles of {{main}} cut that total: {{bundles}}. You keep your champion, your decisions and your account in all 3 games.',
+        'The teammate you queue with is a reviewed League player who applied for the game and showed a rank before taking orders. Orders are not auto-assigned: a teammate picks yours up from the queue, so the person who accepts chose your request. Nobody from Duoly ever logs into your account.',
+        'What the tier buys is calm, useful comms. A Master+ teammate names the next objective, says when a summoner spell is down and calls the reset. Voice runs on Discord, so the call arrives before the fight. You keep your champion, your decisions and your account in all 3 games.',
       ],
     },
     {
       heading: 'What does a League of Legends five-stack booking include?',
       paragraphs: [
-        'A League five-stack booking is one of three Teams services. Ranked 5s books a whole Master+ five from {{p_ranked5_low}} per game, with one shotcaller and voice all game. Flex Squad fills only the seats you are missing, up to {{seats_flex}} of them from {{p_flex_low}} per game, so a trio short two players books 2 seats rather than 4. Clash Roster is the tournament-weekend version at {{p_clash}} per game, with players who know draft and scouting.',
-        'All three start the same way. Pick the service, pick the seat count, pay once, then meet the roster in the order chat. Name your server, the roles you already cover and the evening you want to play, so nobody turns up expecting mid. For example, a duo that always lacks a jungler books 1 seat and keeps its own bot lane. Voice runs using Discord, invites come from the League client, and bundles of {{main}} still take {{bundles}}.',
+        'A League five-stack booking is one of three Teams services. Ranked 5s books a whole Master+ five with one shotcaller and voice all game. Flex Squad fills only the seats you are missing. Clash Roster is the tournament-weekend version, with players who know draft and scouting.',
+        'All three start the same way. Pick the service, pick the seat count, pay once, then meet the roster in the order chat. Name your server, the roles you already cover and the evening you want to play, so nobody turns up expecting mid. A duo that always lacks a jungler books 1 seat and keeps its own bot lane.',
       ],
     },
     {
       heading: 'Example evening: three ARAM Night games on EUW',
       paragraphs: [
-        'Here is an example evening, priced with the Duoly checkout calculator on {{checked}}. ARAM Night is the one to show, because the Howling Abyss has no rank gate at all, so any 2 accounts on EUW can queue it. Three games cost {{p_aram_x3}}, three times {{p_aram}} for a single game, because the discount starts at 5 games. The order chat opens straight after payment, and the first message names the server and what you want from the evening: EUW, happy to play frontline, looking for someone who engages first.',
-        'From there the evening runs on a short plan. You agree who takes the engage and who holds the poke, voice goes on, and the invite comes from the League client. After each game you pick one adjustment, for example grouping on the enemy side of the bridge instead of defending the tower, agreed using Discord. The same shape works on Normal Draft or Swiftplay, both {{p_aram}} per game, and Arena Partner is the 2v2v2v2 version from {{p_arena_low}}.',
+        'ARAM Night is the one to show, because the Howling Abyss has no rank gate at all, so any 2 accounts on EUW can queue it. The order chat opens straight after payment, and the first message names the server and what you want from the evening: EUW, happy to play frontline, looking for someone who engages first.',
+        'From there the evening runs on a short plan. You agree who takes the engage and who holds the poke, voice goes on, and the invite comes from the League client. After each game you pick one adjustment, like grouping on the enemy side of the bridge instead of defending the tower.',
       ],
     },
     {
       heading: 'When is League coaching the better booking?',
       paragraphs: [
-        'League coaching is the better booking when the goal is a repeatable fix rather than company for the next game. A duo teammate answers a quick question between fights. A coach stops the game, names the pattern and leaves you with homework. VOD Review and Champion Mastery each cost {{p_vod}} per hour, and coaching carries no quantity or bundle discount, so the {{pct3}} to {{pct10}} bundle savings apply to teammate games only.',
-        'A player who keeps dying on the third wave gains more from one review of wave states at {{p_vod}} than from a fourth duo game. A player who wants a calm evening gains more from ARAM Night at {{p_aram}} per game. Screen share runs using Discord, and Play and Learn covers one live ranked game at {{p_learn}} instead of a clock hour. The full service list, preparation tips and lesson formats live on the [League of Legends coaching page](/games/league-of-legends/coaching). The [Play League of Legends with someone](/games/league-of-legends/play-with-someone) page covers ARAM, normals and ranked duo on their own, while [Teamfight Tactics partners](/games/teamfight-tactics) and [Wild Rift teammates](/games/wild-rift) are the other Riot games Duoly sells.',
+        'League coaching is the better booking when the goal is a repeatable fix. A duo teammate answers a quick question between fights. A coach stops the game, names the pattern and leaves you with homework.',
+        'The full service list, preparation tips and lesson formats live on the [League of Legends coaching page](/games/league-of-legends/coaching). [Teamfight Tactics partners](/games/teamfight-tactics) and [Wild Rift teammates](/games/wild-rift) are the other Riot games Duoly sells.',
       ],
     },
   ],
@@ -154,11 +154,11 @@ export const leagueOfLegends: HubPageCopy = {
       ],
       [
         'Can I choose my role and my lane partner?',
-        'Yes: name the role in the order chat and your teammate plans around the pick, for example a Master+ ADC trading on your support engage, with voice using Discord.',
+        'Yes: name the role in the order chat and your teammate plans around the pick, like a Master+ ADC trading on your support engage.',
       ],
       [
         'Do bundles make several games cheaper?',
-        'Yes, on {{main}}: {{bundles}}, so 3 Duo Pro games cost {{p_duo2_x3}} at {{rank_duo2}} in 2026.',
+        'Yes, on {{main}}: {{bundles}}, so 3 Duo Pro games cost {{p_duo2_x3}} at {{rank_duo2}}.',
       ],
       [
         'Where do I book a League of Legends coach?',
@@ -168,6 +168,6 @@ export const leagueOfLegends: HubPageCopy = {
   },
   closing: {
     heading: 'Ready to queue in League of Legends?',
-    text: 'Duo Pro is the ranked Solo/Duo tier with a Master+ teammate from Duoly. Three games at {{rank_duo2}} on EUW cost {{p_duo2_x3}} with {{pct3}} off, and 5 games take {{pct5}} off. ARAM Night stays {{p_aram}} per game at any rank, and Normal Draft costs the same. Ranked 5s books a whole Master+ five from {{p_ranked5_low}} per game, and Flex Squad fills up to {{seats_flex}} empty seats at {{p_flex}} in 2026. Pick your rank and role, then agree champions and the mode in the order chat using Discord.',
+    text: 'Duo Pro is the ranked Solo/Duo tier with a Master+ teammate from Duoly. Pick your rank and role, then agree champions and the mode in the order chat.',
   },
 };

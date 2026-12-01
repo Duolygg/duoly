@@ -20,6 +20,7 @@ import {
 } from '../../../server/seo/citable-answers';
 import { intentForGame, intentPath } from '../../../content/intent-pages';
 import { gameBySlug } from '../../../site/games';
+import { gameIndexing } from '../../../site/supply';
 import { pageViewer } from '../../../site/viewer';
 import { viewerCurrency } from '../../../server/currency';
 import { eurToUsd } from '../../../server/fx';
@@ -129,12 +130,22 @@ const descriptions: Record<string, string> = {
   deadlock: `Deadlock coaching ${summary.toLowerCase()}. Book a live ranked match or an hour on macro and souls, and work on farming, items and Mid Boss timings.`,
 };
 const description = descriptions[game.slug]!;
+// The cover section answers its own heading first: which lessons exist, named
+// from the live offers, so the page never opens on advice alone.
+const lessonNames = [...new Set(offers.map((offer) => offer.title))];
+const listed =
+  lessonNames.length > 1
+    ? `${lessonNames.slice(0, -1).join(', ')} and ${lessonNames.at(-1)}`
+    : (lessonNames[0] ?? 'one lesson');
+const coverLead = lesson.headings?.cover
+  ? ''
+  : `${game.name} coaching on Duoly comes in ${lessonNames.length === 1 ? 'one format' : `${lessonNames.length} formats`}: ${listed}. Each one works on a problem from your own games. `;
 ---
 
 <SiteLayout
   title={lesson.title}
   description={description}
-  indexing="index, follow"
+  indexing={gameIndexing(game.slug)}
   viewer={viewer}
   csrf={csrf}
 >
@@ -160,8 +171,13 @@ const description = descriptions[game.slug]!;
       facts={coachingFacts(offers)}
     />
     <section aria-labelledby="get-h">
-      <h2 id="get-h">What does {game.name} coaching cover?</h2>
-      <p>{withPrices(lesson.format, offers).replaceAll('**', '')}</p>
+      <h2 id="get-h">
+        {lesson.headings?.cover ?? `What does ${game.name} coaching cover?`}
+      </h2>
+      <p>
+        {coverLead}
+        {withPrices(lesson.format, offers).replaceAll('**', '')}
+      </p>
     </section>
     <CoachFormats
       copy={formats}
@@ -181,7 +197,9 @@ const description = descriptions[game.slug]!;
       examples={exampleOffers(game.id, offers)}
     />
     <Steps
-      heading={`How do you book ${game.name} coaching?`}
+      heading={
+        lesson.headings?.book ?? `How do you book ${game.name} coaching?`
+      }
       steps={lesson.steps.map((step) => withPrices(step, offers))}
     >
       <p>
@@ -198,7 +216,10 @@ const description = descriptions[game.slug]!;
       label={`${game.name} focus`}
     />
     <section class="card" aria-labelledby="prep-h">
-      <h2 id="prep-h">How should you prepare for {game.name} coaching?</h2>
+      <h2 id="prep-h">
+        {lesson.headings?.prepare ??
+          `How should you prepare for ${game.name} coaching?`}
+      </h2>
       <ul class="checklist">
         {withPrices(lesson.prepare, offers)
           .split(/(?<=\.)\s+/)
@@ -208,19 +229,36 @@ const description = descriptions[game.slug]!;
       </ul>
     </section>
     <Faq
-      heading={`What do players ask about ${game.name} coaching?`}
+      heading={
+        lesson.headings?.faq ??
+        `What do players ask about ${game.name} coaching?`
+      }
       items={lesson.faq.map(([question, answer]) => [
         question,
         withPrices(answer, offers),
       ])}
     />
+    {lesson.sources && (
+      <section class="card sources" aria-labelledby="sources-h">
+        <h2 id="sources-h">Sources</h2>
+        <p>Checked {lesson.sourcesChecked}.</p>
+        <ul>
+          {lesson.sources.map((source) => (
+            <li>
+              <a href={source.href} rel="noopener">
+                {source.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     <ClosingCta
       heading={`Ready for your ${game.name} lesson?`}
       text={closingAnswer(game.name)}
       extra={closingDetail(offers)}
       href={book}
       label={`Book ${game.name} coaching`}
-      price={summary}
       art={{ src: game.img, alt: '' }}
     />
     <nav class="related" aria-label="Related pages">

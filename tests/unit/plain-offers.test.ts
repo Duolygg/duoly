@@ -32,9 +32,10 @@ describe('plain offer copy keeps the service and engine price together', () => {
       expect(quantityAnswer(offers)).toContain(cheapest.title);
       expect(quantityAnswer(offers)).toContain('services without bundles');
       expect(priceNote(offers)).not.toContain('For example,');
-      expect(priceNote(offers)).toContain(
-        'Payment finishes on duoly.gg. You play on your own account',
-      );
+      // The note under the grid says what a price buys and stops there; the
+      // payment and account lines live once in the booking steps.
+      expect(priceNote(offers)).toMatch(/^Each price covers one (game|hour)\./);
+      expect(priceNote(offers)).not.toMatch(/Discord|duoly\.gg/);
     });
   }
   it('a truncated coaching checklist line has no dangling punctuation', () => {
@@ -44,9 +45,7 @@ describe('plain offer copy keeps the service and engine price together', () => {
   });
   it('coaching describes its own price rules without advertising teammate savings', () => {
     const offers = seoOffers('val', 'training', context);
-    expect(priceNote(offers, true)).toContain(
-      'quantity discounts and bundles do not apply',
-    );
+    expect(priceNote(offers, true)).toContain('no bundle discount');
     expect(priceNote(offers, true)).not.toMatch(/\d+%/);
   });
 });

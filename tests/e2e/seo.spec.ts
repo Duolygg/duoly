@@ -3,6 +3,7 @@ import { COACHING_SLUGS, INDEXABLE_PATHS } from '../../src/site/seo';
 import { seoOffers } from '../../src/server/seo/offers';
 import { hubOffers } from '../../src/server/seo/hub';
 import { gameBySlug } from '../../src/site/games';
+import { gameHasSupply } from '../../src/site/supply';
 const pages = [
   ...COACHING_SLUGS.map((slug) => `/games/${slug}/coaching`),
   '/games/social',
@@ -12,7 +13,7 @@ const pages = [
   // The November 2026 GEO set: three answer-first guides and two comparisons.
   // They render no price grid of their own, so they reach the shared copy and
   // structured-data checks below only.
-  '/blog/how-to-find-a-valorant-duo',
+  '/blog/valorant-duo-rank-restrictions',
   '/blog/how-to-choose-a-gaming-coach',
   '/blog/free-lfg-or-paid-teammate',
   '/compare/metafy',
@@ -37,9 +38,12 @@ for (const path of pages) {
       'href',
       `https://duoly.gg${path}`,
     );
+    // Games with no registered player stay reachable but render noindex.
+    const game = path.match(/^\/games\/([^/]+)/)?.[1];
+    const indexed = !game || gameHasSupply(game);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       'content',
-      'index, follow',
+      indexed ? 'index, follow' : 'noindex, follow',
     );
     expect(response?.headers()['x-robots-tag'] ?? '').not.toContain('noindex');
     const text = await page.locator('article.seo-page').innerText();

@@ -10,7 +10,6 @@ import GuideTable from '../../components/seo/GuideTable.astro';
 import '../../components/seo/seo.css';
 import '../../components/seo/article.css';
 import { pageViewer } from '../../site/viewer';
-import { intentPages, intentPath } from '../../content/intent-pages';
 import { gameBySlug } from '../../site/games';
 import { faqSchema } from '../../server/seo/offers';
 import { BUNDLE_PERCENTS as bundle } from '../../server/seo/teammate-facts';
@@ -27,6 +26,7 @@ import {
   bookingHref,
   CONTENT_DATES,
   organizationSchema,
+  HUB_PATHS,
 } from '../../site/seo';
 const { viewer, csrf, currency: accountCurrency } = await pageViewer(Astro);
 const currency = await viewerCurrency(Astro.cookies, accountCurrency);
@@ -52,10 +52,10 @@ const bookedFrom = valorantOffer.price.replace(/^From /, '');
 const path = '/blog/what-does-lfg-mean';
 const title = 'What Does LFG Mean? LFG Meaning in Gaming | Duoly';
 const h1 = 'What does LFG mean in gaming?';
-// Every teammate page, so the guide hands a reader straight to their game.
-const pages = intentPages.map((page) => ({
-  name: gameBySlug(page.gameSlug)!.name,
-  path: intentPath(page),
+// Every indexable game page, so the guide hands a reader straight to their game.
+const pages = HUB_PATHS.filter((hub) => hub !== '/games/social').map((hub) => ({
+  name: gameBySlug(hub.replace('/games/', ''))!.name,
+  path: hub,
 }));
 const faqItems: [string, string][] = [
   [
@@ -304,8 +304,8 @@ const article = {
     <Faq heading="Questions about LFG?" items={faqItems} />
     <ClosingCta
       heading="Skip the wait for a reply?"
-      text={`An LFG post costs nothing and depends on who happens to answer. A Duoly booking is a reviewed teammate at an agreed time and rank. Pick your game from the ${pages.length} teammate pages above, name your mode and rank, agree voice with Discord and send the invite from your own account.`}
-      extra={`Use both routes. Keep posting in your game Discord, because a regular group costs nothing and a good match there lasts months. Book a session on the evening a post goes unanswered, or for the mode nobody in the channel plays. A Wingman pair in Counter-Strike 2 and a Mythic+ key in World of Warcraft both want one specific player rather than whoever the queue hands over, and that is exactly the gap a booking fills. The teammate page for your game carries the full card.`}
+      text={`An LFG post costs nothing and depends on who happens to answer. A Duoly booking is a reviewed teammate at an agreed time and rank. Pick your game from the ${pages.length} game pages above, name your mode and rank, agree voice with Discord and send the invite from your own account.`}
+      extra={`Use both routes. Keep posting in your game Discord, because a regular group costs nothing and a good match there lasts months. Book a session on the evening a post goes unanswered, or for the mode nobody in the channel plays. A Wingman pair in Counter-Strike 2 and a Mythic+ key in World of Warcraft both want one specific player rather than whoever the queue hands over, and that is exactly the gap a booking fills. Your game page carries the full card.`}
       href={bookingHref('val', { service: 'duo2' })}
       label="Book a teammate"
       art={{ src: '/assets/games/valorant.png', alt: '' }}
@@ -318,8 +318,8 @@ const article = {
         <a href="/blog/free-lfg-or-paid-teammate">
           Free LFG or a paid teammate?
         </a>
-        <a href="/blog/how-to-find-a-valorant-duo">
-          How to find a Valorant duo
+        <a href="/blog/valorant-duo-rank-restrictions">
+          Valorant duo rank restrictions
         </a>
         <a href="/blog/what-is-an-egirl">What is an e-girl?</a>
         <a href="/games">All games and services</a>

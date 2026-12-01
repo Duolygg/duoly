@@ -46,18 +46,21 @@ for (const [path, title] of shellPages) {
     await expect(page.locator('footer.site-footer')).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       'content',
-      [
-        '/games',
-        '/games/valorant',
-        '/blog',
-        '/about',
-        '/fees-and-refunds',
-        '/contact',
-        '/terms',
-        '/privacy',
-      ].includes(path)
-        ? 'index, follow'
-        : 'noindex, nofollow',
+      // /games/valorant has no registered player yet (src/site/supply.ts), so
+      // it renders noindex, follow until one registers.
+      path === '/games/valorant'
+        ? 'noindex, follow'
+        : [
+              '/games',
+              '/blog',
+              '/about',
+              '/fees-and-refunds',
+              '/contact',
+              '/terms',
+              '/privacy',
+            ].includes(path)
+          ? 'index, follow'
+          : 'noindex, nofollow',
     );
     await expect(page.getByText('Design preview', { exact: true })).toHaveCount(
       0,
@@ -227,8 +230,9 @@ test('sitemap lists public pages and every game page', async ({ request }) => {
   const response = await request.get('/sitemap.xml');
   expect(response.status()).toBe(200);
   const xml = await response.text();
-  for (const path of ['/games', '/blog', '/games/valorant'])
+  for (const path of ['/games', '/blog', '/games/league-of-legends'])
     expect(xml).toContain(`${path}</loc>`);
+  expect(xml).not.toContain('/games/valorant</loc>');
   expect(xml).not.toContain('/imprint');
   expect(xml).not.toContain('/admin');
   const robots = await request.get('/robots.txt');
