@@ -14,6 +14,7 @@ import {
   COMPARE_PATHS,
   GUIDE_PATHS,
   INDEXABLE_PATHS,
+  VALORANT_GUIDE_PATH,
 } from '../../src/site/seo';
 import { CONTENT_SOURCES, CONTENT_UPDATED } from '../../src/site/content-dates';
 import type {
@@ -44,8 +45,8 @@ const quoteOf = (selection: typeof metafySelection) =>
 /** The pages this branch adds, with the file each one renders from. */
 const PAGES: [string, string][] = [
   [
-    '/blog/how-to-find-a-valorant-duo',
-    'src/pages/blog/how-to-find-a-valorant-duo.astro',
+    '/blog/valorant-duo-rank-restrictions',
+    'src/pages/blog/valorant-duo-rank-restrictions.astro',
   ],
   [
     '/blog/how-to-choose-a-gaming-coach',
@@ -179,17 +180,15 @@ describe('the November 2026 guides and comparisons', () => {
     }
   });
 
-  it('answers first, with a question heading and a dated check', () => {
+  it('answers first, in real sections, with a dated check', () => {
     for (const [path, file] of PAGES) {
       const text = source(file);
       const headings = [...text.matchAll(/<h2[^>]*>([^<]+)</g)].map((m) =>
         m[1]!.trim(),
       );
+      // Headings may promise or ask; 1 December 2026 dropped the rule that
+      // three of them had to be questions.
       expect(headings.length, `${path} has sections`).toBeGreaterThanOrEqual(4);
-      expect(
-        headings.filter((heading) => heading.endsWith('?')).length,
-        `${path}: ${headings.join(' | ')}`,
-      ).toBeGreaterThanOrEqual(3);
       // Every page dates its own claims, either in words or through the
       // CHECKED constant its sourced content module exports.
       expect(text).toMatch(/9 November 2026|Last checked \{CHECKED\}/);
@@ -235,7 +234,11 @@ describe('the November 2026 guides and comparisons', () => {
   });
 
   it('offers two bookable Duoly sessions in each guide', () => {
-    for (const path of GUIDE_PATHS) {
+    // The Valorant rank guide is publisher rules only: Duoly has no Valorant
+    // player yet, so it names no Duoly Valorant session.
+    for (const path of GUIDE_PATHS.filter(
+      (guide) => guide !== VALORANT_GUIDE_PATH,
+    )) {
       const file = PAGES.find(([page]) => page === path)![1];
       const text = source(file);
       const offers = new Set(

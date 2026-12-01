@@ -35,8 +35,10 @@ export const LFG_GUIDE_PATH = '/blog/what-does-lfg-mean';
  * The answer-first guides added for the November 2026 GEO pass, in the order
  * /blog lists them. Each one has its own page file under src/pages/blog.
  */
+/** Moved from /blog/how-to-find-a-valorant-duo on 1 December 2026 (301). */
+export const VALORANT_GUIDE_PATH = '/blog/valorant-duo-rank-restrictions';
 export const GUIDE_PATHS = [
-  '/blog/how-to-find-a-valorant-duo',
+  VALORANT_GUIDE_PATH,
   '/blog/how-to-choose-a-gaming-coach',
   '/blog/free-lfg-or-paid-teammate',
 ] as const;

@@ -12,7 +12,7 @@ const pages = [
   // The November 2026 GEO set: three answer-first guides and two comparisons.
   // They render no price grid of their own, so they reach the shared copy and
   // structured-data checks below only.
-  '/blog/how-to-find-a-valorant-duo',
+  '/blog/valorant-duo-rank-restrictions',
   '/blog/how-to-choose-a-gaming-coach',
   '/blog/free-lfg-or-paid-teammate',
   '/compare/metafy',

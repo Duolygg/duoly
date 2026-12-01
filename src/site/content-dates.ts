@@ -67,8 +67,8 @@ export const CONTENT_SOURCES: Record<string, string[]> = {
   '/get-paid-to-play-games': ['src/pages/get-paid-to-play-games.astro'],
   '/blog/what-is-an-egirl': ['src/pages/blog/[slug].astro'],
   '/blog/what-does-lfg-mean': ['src/pages/blog/what-does-lfg-mean.astro'],
-  '/blog/how-to-find-a-valorant-duo': [
-    'src/pages/blog/how-to-find-a-valorant-duo.astro',
+  '/blog/valorant-duo-rank-restrictions': [
+    'src/pages/blog/valorant-duo-rank-restrictions.astro',
   ],
   '/blog/how-to-choose-a-gaming-coach': [
     'src/pages/blog/how-to-choose-a-gaming-coach.astro',
@@ -227,7 +227,6 @@ for (const path of [
   '/ai',
   '/blog/what-is-an-egirl',
   '/blog/free-lfg-or-paid-teammate',
-  '/blog/how-to-find-a-valorant-duo',
   '/reports/gaming-coaching-and-teammate-prices-2026',
 ])
   CONTENT_UPDATED[path] = '2026-11-11';
@@ -255,7 +254,6 @@ for (const path of [
   '/blog',
   '/blog/what-is-an-egirl',
   '/blog/what-does-lfg-mean',
-  '/blog/how-to-find-a-valorant-duo',
   '/blog/how-to-choose-a-gaming-coach',
   '/blog/free-lfg-or-paid-teammate',
   '/compare/e-pal',
@@ -433,9 +431,15 @@ for (const path of [
  * price note, so /games/social moves with them. /about, /how-it-works and
  * /trust-and-safety lost the same Discord filler. /blog/what-does-lfg-mean
  * links each game page instead of the retired teammate pages, and so do
- * /blog/free-lfg-or-paid-teammate, /compare/e-pal and /compare/queueup.
+ * /blog/free-lfg-or-paid-teammate, /compare/e-pal and /compare/queueup. The
+ * Valorant guide moved to /blog/valorant-duo-rank-restrictions with new copy,
+ * and the pages that linked the old address link the new one.
  */
 for (const path of [
+  '/blog/valorant-duo-rank-restrictions',
+  '/blog',
+  '/blog/how-to-choose-a-gaming-coach',
+  '/find-gaming-buddies',
   '/blog/what-does-lfg-mean',
   '/blog/free-lfg-or-paid-teammate',
   '/compare/e-pal',

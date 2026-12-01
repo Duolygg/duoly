@@ -447,7 +447,7 @@ for (const [slug, rival, host] of [
 // The three answer-first guides. Each one answers in the first block, dates its
 // external claims and keeps its FAQPage markup equal to the visible questions.
 for (const slug of [
-  'how-to-find-a-valorant-duo',
+  'valorant-duo-rank-restrictions',
   'how-to-choose-a-gaming-coach',
   'free-lfg-or-paid-teammate',
 ]) {
@@ -922,3 +922,22 @@ test('required editorial links and two related coaching pages exist', () => {
   link('/apply', '/get-paid-to-play-games');
   link('/blog', '/blog/what-is-an-egirl');
 });
+
+// 1 December 2026: retired addresses answer with a permanent redirect to the
+// page that covers them now, so old links and bookmarks keep working.
+const REDIRECTS = [
+  ['/blog/how-to-find-a-valorant-duo', '/blog/valorant-duo-rank-restrictions'],
+  ['/games/league-of-legends/play-with-someone', '/games/league-of-legends'],
+  ['/games/league-of-legends/lfg', '/games/league-of-legends'],
+  ['/games/valorant/lfg', '/games/valorant'],
+  ['/games/marvel-rivals/duo-partner', '/games/marvel-rivals'],
+  ['/games/pokemon-unite/teammate', '/games/pokemon-unite'],
+  ['/games/fortnite/duos', '/games/fortnite'],
+  ['/games/minecraft/player-finder', '/games/minecraft'],
+];
+for (const [from, to] of REDIRECTS)
+  test(`301 redirect: ${from}`, async () => {
+    const response = await fetch(new URL(from, base), { redirect: 'manual' });
+    assert.equal(response.status, 301);
+    assert.equal(new URL(response.headers.get('location'), base).pathname, to);
+  });
