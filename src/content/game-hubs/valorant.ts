@@ -130,7 +130,7 @@ export const valorant: HubPageCopy = {
       heading: 'When is Valorant coaching the better booking?',
       paragraphs: [
         'Valorant coaching is the better booking when the goal is a repeatable fix. A duo teammate answers a quick question between rounds. A coach stops the match, names the pattern and leaves you with homework.',
-        'The full service list, preparation tips and lesson formats live on the [Valorant coaching page](/games/valorant/coaching). The [Valorant LFG page](/games/valorant/lfg) sets the free Discords beside the paid duo, and [Counter-Strike 2 teammates](/games/counter-strike-2) and [Rainbow Six Siege teammates](/games/rainbow-six-siege) are the other tactical shooters here.',
+        'The full service list, preparation tips and lesson formats live on the [Valorant coaching page](/games/valorant/coaching). [Counter-Strike 2 teammates](/games/counter-strike-2) and [Rainbow Six Siege teammates](/games/rainbow-six-siege) are the other tactical shooters here.',
       ],
     },
   ],

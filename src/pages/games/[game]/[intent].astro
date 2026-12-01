@@ -16,9 +16,13 @@ import '../../../components/seo/lfg-post.css';
 import '../../../components/seo/intent-hero.css';
 import {
   intentPages,
+  intentIsLive,
   intentPath,
   lfgAliasPath,
+  liveIntentPages,
+  retiredIntentRedirect,
 } from '../../../content/intent-pages';
+import { gameIndexing } from '../../../site/supply';
 import { intentOffers } from '../../../server/seo/intent-offers';
 import { closingDetail } from '../../../server/seo/citable-answers';
 import { gameBySlug } from '../../../site/games';
@@ -49,10 +53,12 @@ const page = intentPages.find(
     entry.gameSlug === Astro.params.game && entry.slug === Astro.params.intent,
 );
 const game = gameBySlug(Astro.params.game);
+const retired = retiredIntentRedirect(Astro.params.game, Astro.params.intent);
+if (retired) return Astro.redirect(retired, 301);
 const alias =
   Astro.params.intent === 'lfg' ? lfgAliasPath(Astro.params.game) : null;
 if (!page && alias) return Astro.redirect(alias, 301);
-if (!page || !game) {
+if (!page || !game || !intentIsLive(page)) {
   Astro.response.status = 404;
   return Astro.rewrite('/404');
 }
@@ -77,7 +83,7 @@ const faqItems = guideFaq(page, guidePrices);
 <SiteLayout
   title={page.title}
   description={page.description(summary.toLowerCase())}
-  indexing="index, follow"
+  indexing={gameIndexing(game.slug)}
   viewer={viewer}
   csrf={csrf}
 >
@@ -176,7 +182,7 @@ const faqItems = guideFaq(page, guidePrices);
         </a>
         <a href="/games">All games and services</a>
         <a href="/compare/e-pal">Duoly vs E-Pal comparison</a>
-        {intentPages
+        {liveIntentPages
           .filter((entry) => entry !== page)
           .map((entry) => (
             <a href={intentPath(entry)}>

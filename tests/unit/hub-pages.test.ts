@@ -34,6 +34,7 @@ import { SITE_GAMES, gameBySlug } from '../../src/site/games';
 import { HUB_PATHS, INDEXABLE_PATHS, hubChips } from '../../src/site/seo';
 import { renderLlms } from '../../src/server/seo/llms';
 import { priceNote } from '../../src/server/seo/citable-answers';
+import { gameHasSupply } from '../../src/site/supply';
 
 const EUR: QuoteContext = { customerCurrency: 'EUR', eurToUsd: 1 };
 const USD: QuoteContext = { customerCurrency: 'USD', eurToUsd: 1.12 };
@@ -287,7 +288,7 @@ describe.each(HUB_PAGES.map((page) => page.gameSlug))('%s hub', (slug) => {
       expect(FINISHED_HUB_SLUGS, related).toContain(related);
       expect(hubChips([related])).toHaveLength(1);
     }
-    if (lessons[slug])
+    if (lessons[slug] && gameHasSupply(slug))
       expect(INDEXABLE_PATHS).toContain(`/games/${slug}/coaching`);
   });
 });
@@ -319,5 +320,8 @@ it('leaves the Social hub copy untouched and keeps the Valorant URL', () => {
   // The LFG query belongs to /games/valorant/lfg, so the hub stays off it.
   expect(valorant.title).not.toMatch(/LFG/i);
   expect(valorant.h1).not.toMatch(/LFG/i);
-  expect(HUB_PATHS).toContain('/games/valorant');
+  // Valorant has no registered player yet (src/site/supply.ts), so its hub
+  // renders noindex and stays out of the indexable hub list until one joins.
+  expect(HUB_PATHS).not.toContain('/games/valorant');
+  expect(FINISHED_HUB_SLUGS).toContain('valorant');
 });

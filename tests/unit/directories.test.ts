@@ -9,6 +9,7 @@ import { servicesFor } from '../../src/design-reference/lib/catalog.js';
 import { SITE_GAMES } from '../../src/site/games';
 import { COACHING_SLUGS, INDEXABLE_PATHS } from '../../src/site/seo';
 import { intentForGame, intentPath } from '../../src/content/intent-pages';
+import { gameHasSupply } from '../../src/site/supply';
 
 const currencies = ['EUR', 'USD'] as const;
 
@@ -101,7 +102,10 @@ describe('all-games directories', () => {
       expect(game.dedicated).toBe(
         (COACHING_SLUGS as readonly string[]).includes(game.slug),
       );
-      expect(INDEXABLE_PATHS).toContain(game.path);
+      // Games with no registered player keep their card, linking a page
+      // that renders noindex until a player joins (src/site/supply.ts).
+      if (gameHasSupply(game.slug))
+        expect(INDEXABLE_PATHS).toContain(game.path);
     }
     for (const game of teammateDirectory(context)) {
       const intent = intentForGame(game.slug);
@@ -109,7 +113,8 @@ describe('all-games directories', () => {
         intent ? intentPath(intent) : `/games/${game.slug}`,
       );
       expect(game.dedicated).toBe(Boolean(intent));
-      expect(INDEXABLE_PATHS).toContain(game.path);
+      if (gameHasSupply(game.slug))
+        expect(INDEXABLE_PATHS).toContain(game.path);
     }
   });
 

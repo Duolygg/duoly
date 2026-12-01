@@ -128,7 +128,7 @@ export const fortnite: HubPageCopy = {
       heading: 'When is Fortnite coaching the better booking?',
       paragraphs: [
         'Fortnite coaching is the better booking when the goal is a repeatable fix. A duo teammate answers a quick question between games. A coach drills one skill in Creative and leaves you with homework.',
-        'Name the pattern you keep repeating. The full service list, preparation tips and lesson formats live on the [Fortnite coaching page](/games/fortnite/coaching). The [Fortnite duos page](/games/fortnite/duos) sets the free Discords and the Fill button beside the paid hours, and [Apex Legends teammates](/games/apex-legends) and [PUBG teammates](/games/pubg) cover the other battle royales.',
+        'Name the pattern you keep repeating. The full service list, preparation tips and lesson formats live on the [Fortnite coaching page](/games/fortnite/coaching). [Apex Legends teammates](/games/apex-legends) and [PUBG teammates](/games/pubg) cover the other battle royales.',
       ],
     },
   ],

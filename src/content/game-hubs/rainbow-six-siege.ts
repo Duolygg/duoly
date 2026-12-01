@@ -126,7 +126,7 @@ export const rainbowSixSiege: HubPageCopy = {
       heading: 'When is Siege coaching the better booking?',
       paragraphs: [
         'Siege coaching is the better booking when the goal is a repeatable fix. A duo teammate answers a quick question between rounds. A coach stops the clip, names the pattern and leaves you with homework.',
-        'Name the round you keep losing. The full service list, preparation tips and lesson formats live on the [Rainbow Six Siege coaching page](/games/rainbow-six-siege/coaching). The [Rainbow Six Siege LFG page](/games/rainbow-six-siege/lfg) sets the free routes beside the paid ones, and [Counter-Strike 2 teammates](/games/counter-strike-2) is the other tactical shooter here.',
+        'Name the round you keep losing. The full service list, preparation tips and lesson formats live on the [Rainbow Six Siege coaching page](/games/rainbow-six-siege/coaching). [Counter-Strike 2 teammates](/games/counter-strike-2) is the other tactical shooter here.',
       ],
     },
   ],

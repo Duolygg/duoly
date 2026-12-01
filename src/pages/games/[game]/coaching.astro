@@ -20,6 +20,7 @@ import {
 } from '../../../server/seo/citable-answers';
 import { intentForGame, intentPath } from '../../../content/intent-pages';
 import { gameBySlug } from '../../../site/games';
+import { gameIndexing } from '../../../site/supply';
 import { pageViewer } from '../../../site/viewer';
 import { viewerCurrency } from '../../../server/currency';
 import { eurToUsd } from '../../../server/fx';
@@ -134,7 +135,7 @@ const description = descriptions[game.slug]!;
 <SiteLayout
   title={lesson.title}
   description={description}
-  indexing="index, follow"
+  indexing={gameIndexing(game.slug)}
   viewer={viewer}
   csrf={csrf}
 >

@@ -125,7 +125,7 @@ export const marvelRivals: HubPageCopy = {
       heading: 'When is Marvel Rivals coaching the better booking?',
       paragraphs: [
         'Marvel Rivals coaching is the better booking when the goal is a repeatable fix. A duo teammate answers a quick question between fights. A coach pauses the clip, names the pattern and leaves you with homework.',
-        'Name the habit you keep repeating. The full lesson list lives on the [Marvel Rivals coaching page](/games/marvel-rivals/coaching), and the two-player side is covered on the [Marvel Rivals duo partner](/games/marvel-rivals/duo-partner) page. [Overwatch 2 teammates](/games/overwatch-2) and [Deadlock teammates](/games/deadlock) are the other hero shooters here.',
+        'Name the habit you keep repeating. The full lesson list lives on the [Marvel Rivals coaching page](/games/marvel-rivals/coaching). [Overwatch 2 teammates](/games/overwatch-2) and [Deadlock teammates](/games/deadlock) are the other hero shooters here.',
       ],
     },
   ],

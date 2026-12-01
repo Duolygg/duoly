@@ -1,4 +1,5 @@
-import { intentPages, intentPath } from '../content/intent-pages';
+import { liveIntentPages, intentPath } from '../content/intent-pages';
+import { gameHasSupply } from './supply';
 import { FINISHED_HUB_SLUGS } from '../content/hub-pages';
 import { ABOUT_STORY } from '../content/about-story';
 import { CONTENT_UPDATED } from './content-dates';
@@ -63,8 +64,13 @@ export const COMPARE_PATHS = [
 /** The two all-games directories: coaching and teammates, across every game. */
 export const COACHING_INDEX_PATH = '/coaching';
 export const BUDDIES_PATH = '/find-gaming-buddies';
-/** A game hub is indexable once its copy exists (src/content/hub-pages.ts). */
-export const HUB_PATHS = FINISHED_HUB_SLUGS.map((slug) => `/games/${slug}`);
+/**
+ * A game hub is indexable once its copy exists (src/content/hub-pages.ts) and
+ * at least one registered player covers the game (src/site/supply.ts).
+ */
+export const HUB_PATHS = FINISHED_HUB_SLUGS.filter(gameHasSupply).map(
+  (slug) => `/games/${slug}`,
+);
 /**
  * Hub chips for the related-link blocks of pages that are not about one game,
  * so every hub keeps contextual inbound links from more than its own siblings.
@@ -100,8 +106,12 @@ export const INDEXABLE_PATHS = [
   REPORT_PATH,
   COACHING_INDEX_PATH,
   BUDDIES_PATH,
-  ...intentPages.map(intentPath),
-  ...COACHING_SLUGS.map((slug) => `/games/${slug}/coaching`),
+  ...liveIntentPages
+    .filter((page) => gameHasSupply(page.gameSlug))
+    .map(intentPath),
+  ...COACHING_SLUGS.filter(gameHasSupply).map(
+    (slug) => `/games/${slug}/coaching`,
+  ),
 ];
 /**
  * Content revision dates, shared by sitemap.xml and editorial metadata.

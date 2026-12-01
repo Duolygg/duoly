@@ -23,10 +23,7 @@ const slugs = [
   'world-of-warcraft',
   'deadlock',
 ];
-const paths = [
-  ...slugs.map((slug) => `/games/${slug}/coaching`),
-  '/games/pokemon-unite/teammate',
-];
+const paths = slugs.map((slug) => `/games/${slug}/coaching`);
 
 test('every built coaching page exposes exactly the visible FAQ answers and readable prices', async () => {
   const browser = await chromium.launch();

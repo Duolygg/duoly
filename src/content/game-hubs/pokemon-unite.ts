@@ -125,7 +125,7 @@ export const pokemonUnite: HubPageCopy = {
       heading: 'When is Pokémon Unite coaching the better booking?',
       paragraphs: [
         'Pokémon Unite coaching is the better booking when the goal is a repeatable fix.',
-        'Name the objective you keep losing. The one-teammate side is covered on the [Pokémon Unite teammate](/games/pokemon-unite/teammate) page. [League of Legends teammates](/games/league-of-legends) and [Teamfight Tactics partners](/games/teamfight-tactics) are the nearest neighbours here.',
+        'Name the objective you keep losing. [League of Legends teammates](/games/league-of-legends) and [Teamfight Tactics partners](/games/teamfight-tactics) are the nearest neighbours here.',
       ],
     },
   ],

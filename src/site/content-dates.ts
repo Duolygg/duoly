@@ -1,6 +1,7 @@
-import { intentPages, intentPath } from '../content/intent-pages';
+import { liveIntentPages, intentPath } from '../content/intent-pages';
 import { FINISHED_HUB_SLUGS } from '../content/hub-pages';
 import { coachFormats } from '../content/coaching-formats';
+import { gameHasSupply } from './supply';
 
 /**
  * Where every indexable page's copy actually lives, and the day that copy last
@@ -103,14 +104,18 @@ export const CONTENT_SOURCES: Record<string, string[]> = {
 // the closing paragraph on all three page shapes, so it is a copy source for
 // each of them rather than a component they render through.
 const CITABLE = 'src/server/seo/citable-answers.ts';
+// Game pages for a game with no registered player render noindex
+// (src/site/supply.ts), so they declare no sitemap sources.
 for (const slug of FINISHED_HUB_SLUGS)
-  if (slug !== 'social')
+  if (slug !== 'social' && gameHasSupply(slug))
     CONTENT_SOURCES[`/games/${slug}`] = [
       `src/content/game-hubs/${slug}.ts`,
       'src/content/hub-pages.ts',
       CITABLE,
     ];
-for (const page of intentPages)
+for (const page of liveIntentPages.filter((entry) =>
+  gameHasSupply(entry.gameSlug),
+))
   CONTENT_SOURCES[intentPath(page)] = [
     'src/content/intent-pages.ts',
     'src/content/guide-pages.ts',
@@ -119,7 +124,7 @@ for (const page of intentPages)
 // Keyed off coachFormats rather than a second hand-written slug list: that list
 // drifted once already when a coaching page was added, and the sitemap then
 // quietly stopped declaring sources for it.
-for (const slug of Object.keys(coachFormats))
+for (const slug of Object.keys(coachFormats).filter(gameHasSupply))
   CONTENT_SOURCES[`/games/${slug}/coaching`] = [
     'src/content/coaching.ts',
     'src/content/coaching-examples.ts',
@@ -174,7 +179,7 @@ for (const slug of FINISHED_HUB_SLUGS)
 // others: the window's floor is the day either registry last changed. Both
 // changed on 10 November 2026, #198 for the guides and the five LFG FAQs for
 // the pages, so every teammate page declares that day.
-for (const page of intentPages)
+for (const page of liveIntentPages)
   CONTENT_UPDATED[intentPath(page)] = '2026-11-10';
 /**
  * The same pass gave every guide under /blog a reading measure, real lists
@@ -300,7 +305,7 @@ for (const path of [
   ...FINISHED_HUB_SLUGS.filter((slug) => slug !== 'social').map(
     (slug) => `/games/${slug}`,
   ),
-  ...intentPages.map((page) => intentPath(page)),
+  ...liveIntentPages.map((page) => intentPath(page)),
   ...Object.keys(coachFormats).map((slug) => `/games/${slug}/coaching`),
 ])
   CONTENT_UPDATED[path] = '2026-11-12';
@@ -329,7 +334,7 @@ for (const path of [
   ...FINISHED_HUB_SLUGS.filter((slug) => slug !== 'social').map(
     (slug) => `/games/${slug}`,
   ),
-  ...intentPages.map((page) => intentPath(page)),
+  ...liveIntentPages.map((page) => intentPath(page)),
   ...Object.keys(coachFormats).map((slug) => `/games/${slug}/coaching`),
 ])
   CONTENT_UPDATED[path] = '2026-11-13';
@@ -426,9 +431,15 @@ for (const path of [
  * lead-ins, the dated price stamps and the price restated in prose; prices now
  * sit in the price grid once. citable-answers.ts carries the shared closing and
  * price note, so /games/social moves with them. /about, /how-it-works and
- * /trust-and-safety lost the same Discord filler.
+ * /trust-and-safety lost the same Discord filler. /blog/what-does-lfg-mean
+ * links each game page instead of the retired teammate pages, and so do
+ * /blog/free-lfg-or-paid-teammate, /compare/e-pal and /compare/queueup.
  */
 for (const path of [
+  '/blog/what-does-lfg-mean',
+  '/blog/free-lfg-or-paid-teammate',
+  '/compare/e-pal',
+  '/compare/queueup',
   '/about',
   '/how-it-works',
   '/trust-and-safety',
@@ -436,7 +447,7 @@ for (const path of [
   ...FINISHED_HUB_SLUGS.filter((slug) => slug !== 'social').map(
     (slug) => `/games/${slug}`,
   ),
-  ...intentPages.map((page) => intentPath(page)),
+  ...liveIntentPages.map((page) => intentPath(page)),
   ...Object.keys(coachFormats).map((slug) => `/games/${slug}/coaching`),
 ])
   CONTENT_UPDATED[path] = '2026-12-01';

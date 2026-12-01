@@ -363,7 +363,7 @@ test('E-Pal comparison page is factual, dated and internally linked', () => {
   assert(html.includes(`Last checked ${article.dateModified}`), 'dated check');
   assert.match(html, /€16\.17/);
   assert.match(html, /€5\.99/);
-  assert(html.includes('/games/league-of-legends/play-with-someone'));
+  assert(html.includes('/games/league-of-legends'));
   assert(html.includes('/games/valorant'));
   assert(html.includes('/developers/mcp'));
   assert(!/epal\.gg[^"'\s]*\.(png|svg|jpg)/i.test(html), 'no E-Pal imagery');

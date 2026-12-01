@@ -7,6 +7,7 @@ import GameHub from '../../components/seo/GameHub.astro';
 import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
 import { pageViewer } from '../../site/viewer';
 import { gameBySlug } from '../../site/games';
+import { gameHasSupply } from '../../site/supply';
 import { lessons } from '../../content/coaching';
 import { intentForGame, intentPath } from '../../content/intent-pages';
 import { socialContent } from '../../content/hubs';
@@ -64,7 +65,9 @@ const title = hubCopy
 <SiteLayout
   title={title}
   description={description}
-  indexing={finished ? 'index, follow' : 'noindex, follow'}
+  indexing={
+    finished && gameHasSupply(game.slug) ? 'index, follow' : 'noindex, follow'
+  }
   viewer={viewer}
   csrf={csrf}
 >

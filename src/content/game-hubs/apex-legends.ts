@@ -123,7 +123,7 @@ export const apexLegends: HubPageCopy = {
       heading: 'When is Apex coaching the better booking?',
       paragraphs: [
         'Apex coaching is the better booking when the goal is a repeatable fix. A duo teammate answers a quick question between games. A coach drills one skill in the Firing Range and leaves you with homework.',
-        'Name the fight you keep losing. The full service list, preparation tips and lesson formats live on the [Apex Legends coaching page](/games/apex-legends/coaching). The [Apex Legends LFG page](/games/apex-legends/lfg) sets the free Discords beside the paid hours, and [Fortnite teammates](/games/fortnite) and [PUBG teammates](/games/pubg) cover the other two battle royales Duoly sells.',
+        'Name the fight you keep losing. The full service list, preparation tips and lesson formats live on the [Apex Legends coaching page](/games/apex-legends/coaching). [Fortnite teammates](/games/fortnite) and [PUBG teammates](/games/pubg) cover the other two battle royales Duoly sells.',
       ],
     },
   ],

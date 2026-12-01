@@ -1527,19 +1527,49 @@ export const intentPages: IntentPage[] = [
   },
 ];
 
-export const intentForGame = (slug: string) =>
-  intentPages.find((page) => page.gameSlug === slug);
 export const intentPath = (page: IntentPage) =>
   `/games/${page.gameSlug}/${page.slug}`;
 
 /**
- * `/games/<game>/lfg` is the address people guess. A game whose teammate page
- * lives under another slug (League's play-with-someone, Fortnite's duos)
- * answers that guess with a permanent redirect instead of a 404.
+ * The intent pages that still render. 1 December 2026: every other teammate
+ * and LFG page answered the same search as its game hub with near-identical
+ * copy, so each one now redirects (301) to /games/<game> and drops out of the
+ * sitemap and the llms files. Deadlock's LFG page stays, because Deadlock
+ * players search for LFG channels the hub does not cover.
+ */
+export const LIVE_INTENT_PATHS: ReadonlySet<string> = new Set([
+  '/games/deadlock/lfg',
+]);
+export const intentIsLive = (page: IntentPage) =>
+  LIVE_INTENT_PATHS.has(intentPath(page));
+export const liveIntentPages = intentPages.filter(intentIsLive);
+
+/** The live intent page for a game, if it has one. */
+export const intentForGame = (slug: string) =>
+  liveIntentPages.find((page) => page.gameSlug === slug);
+
+/** Where a retired intent page's address points now: its game hub. */
+export const retiredIntentRedirect = (
+  gameSlug: string | undefined,
+  slug: string | undefined,
+) => {
+  const page = intentPages.find(
+    (entry) => entry.gameSlug === gameSlug && entry.slug === slug,
+  );
+  return page && !intentIsLive(page) ? `/games/${page.gameSlug}` : null;
+};
+
+/**
+ * `/games/<game>/lfg` is the address people guess. A game that had a teammate
+ * page under another slug (League's play-with-someone, Fortnite's duos)
+ * answers that guess with a permanent redirect to the page that now covers it:
+ * the live intent page, or the game hub once the intent page retired.
  */
 export const lfgAliasPath = (gameSlug: string | undefined) => {
   if (!gameSlug) return null;
   const forGame = intentPages.filter((page) => page.gameSlug === gameSlug);
   if (forGame.length !== 1 || forGame[0]!.slug === 'lfg') return null;
-  return intentPath(forGame[0]!);
+  return intentIsLive(forGame[0]!)
+    ? intentPath(forGame[0]!)
+    : `/games/${gameSlug}`;
 };

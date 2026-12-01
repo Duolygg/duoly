@@ -124,7 +124,7 @@ export const overwatch2: HubPageCopy = {
       heading: 'When is Overwatch coaching the better booking?',
       paragraphs: [
         'Overwatch coaching is the better booking when the goal is a repeatable fix. A duo teammate answers a quick question between rounds. A coach pauses the replay, names the pattern and leaves you with homework.',
-        'Name the habit you keep repeating. The full service list, preparation tips and lesson formats live on the [Overwatch 2 coaching page](/games/overwatch-2/coaching). The [Overwatch 2 LFG page](/games/overwatch-2/lfg) sets the free routes beside the paid ones, and [Marvel Rivals teammates](/games/marvel-rivals) is the other hero shooter here.',
+        'Name the habit you keep repeating. The full service list, preparation tips and lesson formats live on the [Overwatch 2 coaching page](/games/overwatch-2/coaching). [Marvel Rivals teammates](/games/marvel-rivals) is the other hero shooter here.',
       ],
     },
   ],

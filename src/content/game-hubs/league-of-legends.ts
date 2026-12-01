@@ -133,7 +133,7 @@ export const leagueOfLegends: HubPageCopy = {
       heading: 'When is League coaching the better booking?',
       paragraphs: [
         'League coaching is the better booking when the goal is a repeatable fix. A duo teammate answers a quick question between fights. A coach stops the game, names the pattern and leaves you with homework.',
-        'The full service list, preparation tips and lesson formats live on the [League of Legends coaching page](/games/league-of-legends/coaching). The [Play League of Legends with someone](/games/league-of-legends/play-with-someone) page covers ARAM, normals and ranked duo on their own, while [Teamfight Tactics partners](/games/teamfight-tactics) and [Wild Rift teammates](/games/wild-rift) are the other Riot games Duoly sells.',
+        'The full service list, preparation tips and lesson formats live on the [League of Legends coaching page](/games/league-of-legends/coaching). [Teamfight Tactics partners](/games/teamfight-tactics) and [Wild Rift teammates](/games/wild-rift) are the other Riot games Duoly sells.',
       ],
     },
   ],

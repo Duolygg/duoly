@@ -124,7 +124,7 @@ export const callOfDuty: HubPageCopy = {
       heading: 'When is Call of Duty coaching the better booking?',
       paragraphs: [
         'Call of Duty coaching is the better booking when the goal is a repeatable fix. A duo teammate answers a quick question between games. A coach watches an hour of your play, names the pattern and leaves you with homework.',
-        'Name the pattern you keep repeating. Call of Duty has no separate Duoly coaching page yet, so every lesson is booked from the prices above. The [Call of Duty LFG page](/games/call-of-duty/lfg) sets the free Discords beside the paid hours, and [Fortnite teammates](/games/fortnite) and [Apex Legends teammates](/games/apex-legends) cover the other battle royales.',
+        'Name the pattern you keep repeating. Call of Duty has no separate Duoly coaching page yet, so every lesson is booked from the prices above. [Fortnite teammates](/games/fortnite) and [Apex Legends teammates](/games/apex-legends) cover the other battle royales.',
       ],
     },
   ],
