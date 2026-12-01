@@ -10,7 +10,7 @@ import {
 import { intentPages, intentPath } from '../../content/intent-pages';
 import { games, services } from '../mcp/catalog';
 import { SURVEY_CHECKED } from '../../content/price-report-2026';
-import { COMPETITOR_COUNT, HOURLY_COACHING } from './price-report';
+import { HOURLY_COACHING, VERIFIED_PLATFORMS } from './price-report';
 
 // Keep the public documentation contract exhaustive when tools are added or removed.
 const purposes: Record<(typeof MCP.tools)[number]['name'], string> = {
@@ -280,12 +280,12 @@ export function llmsBody(): string[] {
           link(
             'Gaming coaching and teammate prices 2026',
             REPORT_PATH,
-            `Prices read from ${COMPETITOR_COUNT} platforms' own public pages on ${SURVEY_CHECKED}, with the median hourly coaching price of ${HOURLY_COACHING.median}, the method, every source link and a dataset download.`,
+            `Prices read from the public price pages of ${VERIFIED_PLATFORMS} platforms on ${SURVEY_CHECKED}, each naming its seller, with the median hourly coaching price of ${HOURLY_COACHING.median}, the method, every source link and a dataset download.`,
           ),
           link(
             'Price survey dataset',
             REPORT_CSV_PATH,
-            'The same survey as CSV: one row per verified price, each with its source URL and the date it was read.',
+            'The same survey as CSV: one row per verified price, each with its seller, source URL and the UTC time it was read.',
           ),
         ]
       : []),

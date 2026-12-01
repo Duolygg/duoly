@@ -11,10 +11,7 @@ import { pageViewer } from '../../site/viewer';
 import { hubChips, serializeJsonLd, REPORT_PATH } from '../../site/seo';
 import { faqSchema } from '../../server/seo/offers';
 import { COACHABLE_GAMES } from '../../server/seo/teammate-facts';
-import {
-  COMPETITOR_COUNT,
-  HOURLY_COACHING,
-} from '../../server/seo/price-report';
+import { HOURLY_COACHING } from '../../server/seo/price-report';
 import {
   QUEUEUP_CHECKED as CHECKED,
   duolyShare,
@@ -321,10 +318,10 @@ const webPage = articlePageSchema(
         not independent. QueueUp is a trademark of its owner and is named here
         for comparison only. Prices and policies can change, so open the source
         pages before booking anything. For the wider market, our{' '}
-        <a href={REPORT_PATH}>2026 gaming coaching price survey</a> reads{' '}
-        {COMPETITOR_COUNT} platforms on one day and publishes{' '}
-        {HOURLY_COACHING.count} hourly rates with a median of{' '}
-        {HOURLY_COACHING.median}, dataset included.
+        <a href={REPORT_PATH}>2026 gaming coaching price survey</a> reads the
+        public price pages on one day and publishes {HOURLY_COACHING.count}{' '}
+        hourly rates with a median of {HOURLY_COACHING.median}, dataset
+        included.
       </p>
       <ol class="cmp-sources">
         {queueupSources.map((source, index) => (

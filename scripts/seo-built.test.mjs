@@ -553,40 +553,52 @@ test('the price report publishes its dataset, its sources and its inbound links'
     'https://creativecommons.org/licenses/by/4.0/',
     'the dataset states its reuse licence',
   );
-  assert.equal(dataset.temporalCoverage, '2026-11-10');
+  // The current snapshot's day; the first edition stays in datePublished.
+  assert.equal(dataset.temporalCoverage, '2026-12-01');
   const download = dataset.distribution[0];
   assert.equal(download.encodingFormat, 'text/csv');
   assert.equal(download.contentUrl, `https://duoly.gg${path}.csv`);
   assert(
     dataset.variableMeasured.includes('source_url') &&
-      dataset.variableMeasured.includes('checked_date'),
-    'every row names its source and date',
+      dataset.variableMeasured.includes('checked_date') &&
+      dataset.variableMeasured.includes('seller') &&
+      dataset.variableMeasured.includes('captured_at'),
+    'every row names its seller, source and capture time',
   );
   // The download the markup promises, served as CSV with its source column.
   const csv = await fetch(`${base}${path}.csv`);
   assert.equal(csv.status, 200);
   assert.match(csv.headers.get('content-type'), /text\/csv/);
   const body = await csv.text();
-  const header = body.split('\n').find((line) => line.startsWith('platform,'));
+  const header = body
+    .split('\n')
+    .find((line) => line.startsWith('observation_id,'));
   assert.equal(
     header,
-    'platform,game,service,service_type,billing_unit,currency,amount,amount_eur,source_url,checked_date,note',
+    'observation_id,platform,game,service,service_type,seller,seller_ref,product_title,displayed_price,billing_unit_shown,billing_unit,currency,amount,amount_eur,promotion,source_url,checked_date,captured_at,note',
   );
   assert(
-    body.split('\n').filter((line) => line.startsWith('WeCoach,')).length >= 60,
+    body.split('\n').filter((line) => line.split(',')[1] === 'WeCoach')
+      .length >= 60,
     'the hourly rates are in the download',
   );
-  // The survey date, the recorded rate and the median, all in the visible copy.
-  assert.match(html, /10 November 2026/, 'the survey date');
-  assert.match(html, /1\.1193/, 'the recorded ECB rate');
+  // Both edition dates, both recorded rates and the median, all visible.
+  assert.match(html, /10 November 2026/, 'the first edition date');
+  assert.match(html, /1 December 2026/, 'the snapshot date');
+  assert.match(html, /1\.0907/, 'the recorded ECB rate');
+  assert.match(html, /1\.1193/, 'the first edition ECB rate');
+  assert.match(html, /Changes in this edition/, 'the changes section');
   assert.match(html, /USD 25\.00/, 'the median hourly rate');
   assert.match(html, /€12\.99/, 'the Duoly coaching hour from the engine');
   assert.doesNotMatch(html, /\{\{\w+\}\}/, 'price tokens filled');
   assert.doesNotMatch(html, /[–—]/, 'no em or en dashes');
   // One table row per platform, each with its sources listed underneath.
   assert(
-    (html.match(/<tbody>[\s\S]*?<\/tbody>/)[0].match(/<tr>/g) || []).length ===
-      13,
+    (
+      html
+        .match(/<table class="report-table"[^>]*>[\s\S]*?<\/tbody>/)[0]
+        .match(/<tr>/g) || []
+    ).length === 14,
     'twelve platforms plus Duoly',
   );
   for (const host of [

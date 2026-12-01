@@ -11,10 +11,7 @@ import { pageViewer } from '../../site/viewer';
 import { hubChips, serializeJsonLd, REPORT_PATH } from '../../site/seo';
 import { faqSchema } from '../../server/seo/offers';
 import { COACHABLE_GAMES } from '../../server/seo/teammate-facts';
-import {
-  COMPETITOR_COUNT,
-  HOURLY_COACHING,
-} from '../../server/seo/price-report';
+import { HOURLY_COACHING } from '../../server/seo/price-report';
 import {
   METAFY_CHECKED as CHECKED,
   metafyExample,
@@ -325,8 +322,8 @@ const webPage = articlePageSchema(
         for comparison only. Prices and policies can change, so open the source
         pages before booking anything. For the wider market, our{' '}
         <a href={REPORT_PATH}>2026 gaming coaching price survey</a> records{' '}
-        {HOURLY_COACHING.count} hourly rates from {COMPETITOR_COUNT} platforms
-        with a median of {HOURLY_COACHING.median}, and publishes the dataset.
+        {HOURLY_COACHING.count} hourly rates, each tied to a named coach, with a
+        median of {HOURLY_COACHING.median}, and publishes the dataset.
       </p>
       <ol class="cmp-sources">
         {metafySources.map((source, index) => (

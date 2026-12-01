@@ -1,12 +1,22 @@
 import {
+  EPAL_CARDS_SHOWN,
+  EPAL_TWO_FIGURE_CARDS,
+  FIRST_PUBLISHED,
   OBSERVATIONS,
   PLATFORMS,
-  SURVEY_CHECKED,
+  SNAPSHOT_DATE,
   SURVEY_FX,
+  TERMS_CHECKED,
   type PriceObservation,
   type SurveyPlatform,
   type SurveyUnit,
 } from '../../content/price-report-2026';
+import {
+  PREVIOUS_CHECKED,
+  PREVIOUS_EPAL_EXCLUDED,
+  PREVIOUS_FX,
+  PREVIOUS_OBSERVATIONS,
+} from '../../content/price-report-2026-11-10';
 import { PRICE_TABLE } from './price-table';
 import {
   COACHABLE_GAMES,
@@ -35,14 +45,20 @@ import { CATALOG_PRICES_UPDATED_LABEL } from '../../site/price-dates';
 /** Buff is E-Pal's wallet unit, and E-Pal's own wallet page prices it at USD 1.00. */
 const BUFF_IN_USD = 1;
 
-/** One observation in euro minor units, at the recorded ECB reference rate. */
-export const eurMinorOf = (row: {
-  currency: 'USD' | 'Buff' | 'EUR';
-  amount: number;
-}): number => {
+/**
+ * One observation in euro minor units, at the recorded ECB reference rate, or
+ * at another edition's rate when the report restates that edition's figures.
+ */
+export const eurMinorOf = (
+  row: {
+    currency: 'USD' | 'Buff' | 'EUR';
+    amount: number;
+  },
+  usdPerEur: number = SURVEY_FX.usdPerEur,
+): number => {
   if (row.currency === 'EUR') return Math.round(row.amount * 100);
   const usd = row.currency === 'Buff' ? row.amount * BUFF_IN_USD : row.amount;
-  return Math.round((usd / SURVEY_FX.usdPerEur) * 100);
+  return Math.round((usd / usdPerEur) * 100);
 };
 
 export interface ReportRow extends Omit<PriceObservation, 'currency'> {
@@ -101,41 +117,47 @@ export const DUOLY = {
   pricesUpdated: CATALOG_PRICES_UPDATED_LABEL,
 } as const;
 
-/** Duoly's two rows in the dataset, in the same shape as every observation. */
-export const DUOLY_ROWS: readonly ReportRow[] = [
+/** The attribution fields every Duoly row shares: Duoly sells, its price list says so. */
+const duolyRow = (
+  index: number,
+  amount: number,
+  row: Pick<ReportRow, 'game' | 'service' | 'type' | 'unit' | 'note'>,
+): ReportRow =>
   withEuro({
+    id: `DUOLY-PRICE-LIST-${index}`,
     platform: 'Duoly',
+    seller: 'Duoly',
+    sellerRef: 'https://duoly.gg/pricing',
+    displayedPrice: formatPrice(Math.round(amount * 100), 'EUR'),
+    unitShown: '',
+    currency: 'EUR',
+    amount,
+    source: 'https://duoly.gg/pricing',
+    checked: SNAPSHOT_DATE,
+    capturedAt: '',
+    ...row,
+  });
+
+/** Duoly's rows in the dataset, in the same shape as every observation. */
+export const DUOLY_ROWS: readonly ReportRow[] = [
+  duolyRow(1, DUOLY.coachingHourEurMinor / 100, {
     game: 'Every coached game',
     service: `${coachingRow.title}, one flat published price`,
     type: 'coaching',
     unit: 'hour',
-    currency: 'EUR',
-    amount: DUOLY.coachingHourEurMinor / 100,
-    source: 'https://duoly.gg/pricing',
-    checked: SURVEY_CHECKED,
     note: `The same hourly price in all ${DUOLY.coachedGames} coached games, published on the Duoly price list.`,
   }),
-  withEuro({
-    platform: 'Duoly',
+  duolyRow(2, minorOf(DUOLY.teammateFrom) / 100, {
     game: DUOLY.teammateFromGame,
     service: `${DUOLY.teammateFromService}, cheapest teammate game in the catalog`,
     type: 'teammate',
     unit: 'game',
-    currency: 'EUR',
-    amount: minorOf(DUOLY.teammateFrom) / 100,
-    source: 'https://duoly.gg/pricing',
-    checked: SURVEY_CHECKED,
   }),
-  withEuro({
-    platform: 'Duoly',
+  duolyRow(3, minorOf(DUOLY.teammateTo) / 100, {
     game: DUOLY.teammateToGame,
     service: `${DUOLY.teammateToService}, dearest teammate game in the catalog`,
     type: 'teammate',
     unit: 'game',
-    currency: 'EUR',
-    amount: minorOf(DUOLY.teammateTo) / 100,
-    source: 'https://duoly.gg/pricing',
-    checked: SURVEY_CHECKED,
   }),
 ];
 
@@ -145,7 +167,14 @@ export const ALL_ROWS: readonly ReportRow[] = [
   ...DUOLY_ROWS,
 ];
 
-const median = (values: readonly number[]) => {
+/**
+ * The median of a list of amounts in minor units (cents), rounded half up.
+ *
+ * Integer cents keep the arithmetic exact: an even count averages two whole
+ * numbers, so the only rounding is a half cent, which goes up (383.5 cents is
+ * USD 3.84). Binary floating point never sees a fractional price here.
+ */
+export const medianMinor = (values: readonly number[]): number => {
   const sorted = [...values].sort((a, b) => a - b);
   const middle = Math.floor(sorted.length / 2);
   return sorted.length % 2
@@ -163,11 +192,17 @@ export interface Spread {
   readonly median: string;
   readonly low: string;
   readonly high: string;
-  /** The same three figures in euro, at the recorded ECB reference rate. */
+  /** The same three figures in euro, at the edition's ECB reference rate. */
   readonly medianEur: string;
   readonly lowEur: string;
   readonly highEur: string;
 }
+
+type Priced = {
+  readonly platform: string;
+  readonly currency: 'USD' | 'Buff' | 'EUR';
+  readonly amount: number;
+};
 
 /**
  * The median, lowest and highest price in one slice of the survey.
@@ -178,9 +213,13 @@ export interface Spread {
  * rows disagree on currency reports the euro conversion alone, because an
  * average across wallet units would mean nothing.
  */
-const spread = (rows: readonly ReportRow[]): Spread => {
+export const spread = (
+  rows: readonly Priced[],
+  usdPerEur: number = SURVEY_FX.usdPerEur,
+): Spread => {
   const currencies = [...new Set(rows.map((row) => row.currency))];
   const currency = currencies.length === 1 ? currencies[0]! : 'mixed';
+  const platforms = [...new Set(rows.map((row) => row.platform))].sort();
   const label = (amount: number) =>
     currency === 'EUR'
       ? formatPrice(Math.round(amount * 100), 'EUR')
@@ -190,28 +229,29 @@ const spread = (rows: readonly ReportRow[]): Spread => {
   const inEur = (amount: number) =>
     currency === 'mixed'
       ? ''
-      : formatPrice(eurMinorOf({ currency, amount }), 'EUR');
+      : formatPrice(eurMinorOf({ currency, amount }, usdPerEur), 'EUR');
   if (currency === 'mixed') {
-    const minors = rows.map((row) => row.eurMinor);
+    const minors = rows.map((row) => eurMinorOf(row, usdPerEur));
     return {
       count: rows.length,
-      platforms: [...new Set(rows.map((row) => row.platform))].sort(),
+      platforms,
       currency,
       median: '',
       low: '',
       high: '',
-      medianEur: formatPrice(median(minors), 'EUR'),
+      medianEur: formatPrice(medianMinor(minors), 'EUR'),
       lowEur: formatPrice(Math.min(...minors), 'EUR'),
       highEur: formatPrice(Math.max(...minors), 'EUR'),
     };
   }
   const amounts = rows.map((row) => row.amount);
-  const mid = median(amounts.map((amount) => Math.round(amount * 100))) / 100;
+  const mid =
+    medianMinor(amounts.map((amount) => Math.round(amount * 100))) / 100;
   const low = Math.min(...amounts);
   const high = Math.max(...amounts);
   return {
     count: rows.length,
-    platforms: [...new Set(rows.map((row) => row.platform))].sort(),
+    platforms,
     currency,
     median: label(mid),
     low: label(low),
@@ -232,6 +272,29 @@ export const HOURLY_COACHING = spread(of('coaching', 'hour'));
 export const SESSION_COACHING = spread(of('coaching', 'session'));
 /** Paid teammate time sold per game, which is E-Pal's model and Duoly's. */
 export const TEAMMATE_PER_GAME = spread(of('teammate', 'game'));
+
+/** A price with its unit, for a sentence such as "5.00 Buff per 15 minutes". */
+const priceWithUnit = (row: ReportRow) =>
+  `${row.currency === 'Buff' ? `${row.amount.toFixed(2)} Buff` : `${row.currency} ${row.amount.toFixed(2)}`} per ${row.unit}`;
+
+/**
+ * Teammate time sold by the clock rather than per game. The report names the
+ * one card that does it, so the figure, the unit and the seller come from the
+ * row itself.
+ */
+export const TEAMMATE_TIME = competitorRows
+  .filter((row) => row.type === 'teammate' && row.unit !== 'game')
+  .map((row) => ({ row, label: priceWithUnit(row) }));
+
+/** The two fixed packages that come close to an hour without being one. */
+const fixedRow = (platform: string, unit: SurveyUnit) => {
+  const row = competitorRows.find(
+    (entry) => entry.platform === platform && entry.unit === unit,
+  )!;
+  return { row, price: `${row.currency} ${row.amount.toFixed(2)}` };
+};
+export const QUEUEUP_INSTANT = fixedRow('QueueUp', '45 minutes');
+export const SENSEI_ASSESSMENT = fixedRow('Gamer Sensei', '30 minutes');
 
 /**
  * The hourly rates grouped by the page they were read from, so a reader can
@@ -258,33 +321,35 @@ export const HOURLY_BY_SOURCE: readonly {
   };
 });
 
+/** The band edges in US dollars; the last band is open ended. */
+const BANDS: readonly [string, (amount: number) => boolean][] = [
+  ['Under USD 20', (amount) => amount < 20],
+  ['USD 20 to 29.99', (amount) => amount >= 20 && amount < 30],
+  ['USD 30 to 39.99', (amount) => amount >= 30 && amount < 40],
+  ['USD 40 to 49.99', (amount) => amount >= 40 && amount < 50],
+  ['USD 50 and above', (amount) => amount >= 50],
+];
+
+const bandsOf = (amounts: readonly number[]) =>
+  BANDS.map(([label, test]) => {
+    const count = amounts.filter(test).length;
+    return {
+      label,
+      count,
+      percent: Math.round((count / amounts.length) * 100),
+    };
+  });
+
 /**
  * How the verified hourly rates fall into price bands, for the one visual on
  * the page. Bands are in US dollars, which is the currency every hourly row
- * was priced in, and the last band is open ended.
+ * was priced in.
  */
 export const HOURLY_BANDS: readonly {
   readonly label: string;
   readonly count: number;
   readonly percent: number;
-}[] = (() => {
-  const rows = of('coaching', 'hour');
-  const bands: [string, (amount: number) => boolean][] = [
-    ['Under USD 20', (amount) => amount < 20],
-    ['USD 20 to 29.99', (amount) => amount >= 20 && amount < 30],
-    ['USD 30 to 39.99', (amount) => amount >= 30 && amount < 40],
-    ['USD 40 to 49.99', (amount) => amount >= 40 && amount < 50],
-    ['USD 50 and above', (amount) => amount >= 50],
-  ];
-  return bands.map(([label, test]) => {
-    const count = rows.filter((row) => test(row.amount)).length;
-    return {
-      label,
-      count,
-      percent: Math.round((count / rows.length) * 100),
-    };
-  });
-})();
+}[] = bandsOf(of('coaching', 'hour').map((row) => row.amount));
 
 /**
  * The share of hourly rates that came from one platform, as a percentage.
@@ -310,6 +375,90 @@ export const HOURLY_TOP_SOURCE = (() => {
     total: rows.length,
   };
 })();
+
+/**
+ * The Metafy sample under the default-visible rule: how many products, from
+ * how many sellers, and how many of them a buyer can read as an hour.
+ */
+export const METAFY_SAMPLE = (() => {
+  const rows = competitorRows.filter((row) => row.platform === 'Metafy');
+  const units = new Map<SurveyUnit, number>();
+  for (const row of rows) units.set(row.unit, (units.get(row.unit) ?? 0) + 1);
+  return {
+    count: rows.length,
+    sellers: new Set(rows.map((row) => row.seller)).size,
+    hourly: units.get('hour') ?? 0,
+    session: units.get('session') ?? 0,
+    otherUnits: [...units.entries()]
+      .filter(([unit]) => unit !== 'hour' && unit !== 'session')
+      .map(([unit, count]) => ({ unit, count })),
+    promoted: rows.filter((row) => row.promotion).length,
+  };
+})();
+
+/** The E-Pal roster: cards shown, cards kept, cards left out. */
+export const EPAL_SAMPLE = {
+  shown: EPAL_CARDS_SHOWN,
+  kept: OBSERVATIONS.filter((row) => row.platform === 'E-Pal').length,
+  excluded: EPAL_TWO_FIGURE_CARDS,
+  withBundleOffer: OBSERVATIONS.filter(
+    (row) => row.platform === 'E-Pal' && row.promotion,
+  ).length,
+} as const;
+
+/** Rows that name a seller other than the platform, which is the attribution claim. */
+export const SELLER_COUNT = new Set(
+  OBSERVATIONS.filter((row) => row.seller !== row.platform).map(
+    (row) => `${row.platform}|${row.seller}`,
+  ),
+).size;
+
+const utcTime = (iso: string) => `${iso.slice(11, 16)} UTC`;
+/** The first and last capture of the snapshot, as UTC clock times. */
+export const CAPTURE_WINDOW = (() => {
+  const times = OBSERVATIONS.map((row) => row.capturedAt).sort();
+  return {
+    first: times[0]!,
+    last: times.at(-1)!,
+    firstLabel: utcTime(times[0]!),
+    lastLabel: utcTime(times.at(-1)!),
+  };
+})();
+
+/**
+ * The first edition's headline figures, computed from its rows at its own
+ * exchange rate with the same helpers, so the Changes section quotes what
+ * that edition published without a typed-in number.
+ */
+const previousOf = (type: 'coaching' | 'teammate', unit: SurveyUnit) =>
+  PREVIOUS_OBSERVATIONS.filter((row) => row.type === type && row.unit === unit);
+export const PREVIOUS_EDITION = {
+  checked: PREVIOUS_CHECKED,
+  fx: PREVIOUS_FX,
+  observations: PREVIOUS_OBSERVATIONS.length,
+  hourly: spread(previousOf('coaching', 'hour'), PREVIOUS_FX.usdPerEur),
+  session: spread(previousOf('coaching', 'session'), PREVIOUS_FX.usdPerEur),
+  teammatePerGame: spread(
+    previousOf('teammate', 'game'),
+    PREVIOUS_FX.usdPerEur,
+  ),
+  teammateTime: PREVIOUS_OBSERVATIONS.filter(
+    (row) => row.type === 'teammate' && row.unit !== 'game',
+  ).map((row) => `${row.amount.toFixed(2)} ${row.currency} per ${row.unit}`),
+  metafyRows: PREVIOUS_OBSERVATIONS.filter((row) => row.platform === 'Metafy')
+    .length,
+  epalExcluded: PREVIOUS_EPAL_EXCLUDED,
+  bands: bandsOf(previousOf('coaching', 'hour').map((row) => row.amount)),
+} as const;
+
+/**
+ * The new hourly median converted at the first edition's rate, so the report
+ * can say how much of the euro change is the exchange rate alone.
+ */
+export const HOURLY_MEDIAN_AT_PREVIOUS_FX = spread(
+  of('coaching', 'hour'),
+  PREVIOUS_FX.usdPerEur,
+).medianEur;
 
 /** Platforms that published no price on the pages the survey read. */
 export const NO_PRICE_PLATFORMS = PLATFORMS.filter(
@@ -399,49 +548,73 @@ const csvCell = (value: string | number) => {
   return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 };
 
+/**
+ * The dataset columns. observation_id, seller and seller_ref make each row
+ * attributable; displayed_price and billing_unit_shown keep what the card
+ * printed, next to the normalised amount and billing_unit the statistics use.
+ */
 export const CSV_HEADER = [
+  'observation_id',
   'platform',
   'game',
   'service',
   'service_type',
+  'seller',
+  'seller_ref',
+  'product_title',
+  'displayed_price',
+  'billing_unit_shown',
   'billing_unit',
   'currency',
   'amount',
   'amount_eur',
+  'promotion',
   'source_url',
   'checked_date',
+  'captured_at',
   'note',
 ] as const;
 
 /**
  * The dataset as CSV, generated at build time from the same rows the table
  * renders. One line per observation, the euro column converted at the recorded
- * ECB rate, and a comment block above the header naming the rate and the day
- * every row was read.
+ * ECB rate, and a comment block above the header naming the rate, the day
+ * every row was read and the sampling rules.
  */
 export function renderReportCsv() {
   const lines = ALL_ROWS.map((row) =>
     [
+      row.id,
       row.platform,
       row.game,
       row.service,
       row.type,
+      row.seller,
+      row.sellerRef,
+      row.productTitle ?? '',
+      row.displayedPrice,
+      row.unitShown,
       row.unit,
       row.currency,
       row.amount.toFixed(2),
       (row.eurMinor / 100).toFixed(2),
+      row.promotion ?? '',
       row.source,
       row.checked,
+      row.capturedAt,
       row.note ?? '',
     ]
       .map(csvCell)
       .join(','),
   );
   return [
-    `# Duoly gaming coaching and teammate price survey, read ${SURVEY_CHECKED}`,
+    `# Duoly gaming coaching and teammate price survey, snapshot read ${SNAPSHOT_DATE}; first published ${FIRST_PUBLISHED}`,
     `# amount_eur converted at 1 EUR = ${SURVEY_FX.usdPerEur} USD, ${SURVEY_FX.source}, ${SURVEY_FX.published}`,
     '# Buff is E-Pal wallet currency, priced at USD 1.00 on the E-Pal wallet help page',
+    `# Metafy: products on cards visible by default only. E-Pal: ${EPAL_CARDS_SHOWN} cards shown, ${EPAL_TWO_FIGURE_CARDS} with a two-figure discount badge excluded`,
+    `# Platform fees, refunds and access results on the report page were read ${TERMS_CHECKED} and are not in this file`,
     "# Duoly rows are Duoly's own published prices, not a reading of a rival page",
+    `# Licence: CC BY 4.0. Previous edition read ${PREVIOUS_CHECKED} at 1 EUR = ${PREVIOUS_FX.usdPerEur} USD`,
     CSV_HEADER.join(','),
     ...lines,
     '',

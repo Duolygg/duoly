@@ -41,15 +41,19 @@ import {
   DUOLY,
   HOURLY_COACHING,
   OBSERVATION_COUNT,
+  PREVIOUS_EDITION,
   SESSION_COACHING,
   TABLE,
   TEAMMATE_PER_GAME,
+  TEAMMATE_TIME,
   VERIFIED_PLATFORMS,
 } from './price-report';
 import {
+  FIRST_PUBLISHED_LABEL,
   SURVEY_CHECKED,
   SURVEY_CHECKED_LABEL,
   SURVEY_FX,
+  TERMS_CHECKED_LABEL,
 } from '../../content/price-report-2026';
 import { ABOUT_STORY } from '../../content/about-story';
 import { HUB_PAGES, FINISHED_HUB_SLUGS } from '../../content/hub-pages';
@@ -192,12 +196,13 @@ const surveySection = () =>
     ? [
         '## Original research: gaming coaching and teammate prices 2026',
         '',
-        `Duoly read the public pricing pages of ${COMPETITOR_COUNT} gaming coaching and teammate platforms on ${SURVEY_CHECKED_LABEL} and recorded ${OBSERVATION_COUNT} prices from the ${VERIFIED_PLATFORMS} that published one. Euro figures use one rate, 1 euro to ${SURVEY_FX.usdPerEur} US dollars, from the ${SURVEY_FX.source} published on ${SURVEY_FX.publishedLabel}.`,
+        `On ${SURVEY_CHECKED_LABEL} Duoly read the public price pages of the ${VERIFIED_PLATFORMS} gaming coaching and teammate platforms that publish a price and recorded ${OBSERVATION_COUNT} prices, each naming its seller or product. Euro figures use one rate, 1 euro to ${SURVEY_FX.usdPerEur} US dollars, from the ${SURVEY_FX.source} published on ${SURVEY_FX.publishedLabel}. The report was first published on ${FIRST_PUBLISHED_LABEL} from a reading of ${COMPETITOR_COUNT} platforms; the price models, fees and refund terms below date from that reading on ${TERMS_CHECKED_LABEL}.`,
         '',
         `- Median hourly coaching price: ${HOURLY_COACHING.median}, which is ${HOURLY_COACHING.medianEur}, from ${HOURLY_COACHING.count} coach-set hourly rates.`,
         `- Hourly coaching range: ${HOURLY_COACHING.low} to ${HOURLY_COACHING.high} an hour.`,
-        `- Coaching sold per session with no stated duration: ${SESSION_COACHING.low} to ${SESSION_COACHING.high}.`,
-        `- Paid teammate time per game: ${TEAMMATE_PER_GAME.low} to ${TEAMMATE_PER_GAME.high} in Buff on E-Pal, which prices 1 Buff at USD 1.00.`,
+        `- Coaching sold per session with no stated duration: ${SESSION_COACHING.count} prices, median ${SESSION_COACHING.median}, range ${SESSION_COACHING.low} to ${SESSION_COACHING.high}.`,
+        `- Paid teammate time per game: ${TEAMMATE_PER_GAME.low} to ${TEAMMATE_PER_GAME.high} in Buff on E-Pal, median ${TEAMMATE_PER_GAME.median} (${TEAMMATE_PER_GAME.medianEur}), which prices 1 Buff at USD 1.00. One card sold time at ${TEAMMATE_TIME.map((entry) => entry.label).join('; ')}.`,
+        `- First edition, ${PREVIOUS_EDITION.checked}: ${PREVIOUS_EDITION.observations} prices, hourly median ${PREVIOUS_EDITION.hourly.median} (${PREVIOUS_EDITION.hourly.medianEur} at ${PREVIOUS_EDITION.fx.usdPerEur}), teammate per-game median ${PREVIOUS_EDITION.teammatePerGame.median} (${PREVIOUS_EDITION.teammatePerGame.medianEur}).`,
         `- Duoly for comparison: ${DUOLY.coachingHour} an hour in all ${DUOLY.coachedGames} coached games, and ${DUOLY.teammateFrom} to ${DUOLY.teammateTo} for one teammate game.`,
         '',
         '### Verified prices by platform',

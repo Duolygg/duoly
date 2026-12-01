@@ -13,7 +13,8 @@ import {
   serializeJsonLd,
   REPORT_PATH,
 } from '../site/seo';
-import { COMPETITOR_COUNT, HOURLY_COACHING } from '../server/seo/price-report';
+import { HOURLY_COACHING } from '../server/seo/price-report';
+import { SURVEY_CHECKED_LABEL } from '../content/price-report-2026';
 import { faqSchema } from '../server/seo/offers';
 import { officialPageSchema } from '../server/seo/official';
 import { BUSINESS_LOCATION } from '../site/entity';
@@ -328,7 +329,7 @@ const faq: [string, string][] = [
         {LOL_COACH_TIER}. For the market outside Duoly, our{' '}
         <a href={REPORT_PATH}>2026 gaming coaching and teammate price report</a>{' '}
         found a median of {HOURLY_COACHING.median} an hour across{' '}
-        {HOURLY_COACHING.count} rates from {COMPETITOR_COUNT} platforms.
+        {HOURLY_COACHING.count} rates read on {SURVEY_CHECKED_LABEL}.
       </p>
     </section>
 
