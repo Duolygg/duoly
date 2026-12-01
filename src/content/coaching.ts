@@ -655,7 +655,7 @@ export const lessons: Record<string, Lesson> = {
     ],
   },
   minecraft: {
-    title: 'Minecraft PvP Coaching: Sword, Bedwars and UHC Lessons | Duoly',
+    title: 'Minecraft PvP Coaching: Sword, Bedwars, UHC | Duoly',
     h1: 'Minecraft PvP coaching that starts with your mode',
     lead: 'Sword duels, Bedwars, UHC and crystal fights each reward different hands, and 1.8 combat plays differently from 1.9+. Book an hour with a top PvPer or a 1000 star Bedwars coach and spend all of it on the game you queue.',
     format:

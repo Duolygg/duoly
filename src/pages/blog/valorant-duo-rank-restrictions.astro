@@ -18,7 +18,7 @@ import {
 
 const { viewer, csrf } = await pageViewer(Astro);
 const path = VALORANT_GUIDE_PATH;
-const title = 'Valorant Duo Rank Restrictions: What Ranks Can Queue Together';
+const title = 'Valorant Duo Rank Restrictions: Who Can Queue Together';
 const h1 = 'Valorant duo rank restrictions';
 const published = '2026-12-01';
 // Every rule below was read on Riot's own pages on this day. Re-read them and
@@ -73,7 +73,7 @@ const article = {
 
 <SiteLayout
   title={title}
-  description="Which Valorant ranks can queue together: Riot's party table for duos and trios, the four-stack ban, five-stack RR penalties, Premier rules and Riot's rules on shared accounts."
+  description="Which Valorant ranks can queue together: Riot's duo and trio table, the four-stack ban, five-stack RR penalties and the rules on shared accounts."
   indexing="index, follow"
   viewer={viewer}
   csrf={csrf}

@@ -2,6 +2,7 @@
 // Run after pnpm build, scripts/seo-preview.mjs and scripts/seo-audit.mjs.
 import { test } from 'node:test';
 import { aiLaunchState } from '../src/site/ai.ts';
+import { NO_SUPPLY_GAME_SLUGS } from '../src/site/supply.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -236,9 +237,22 @@ const dataHubs = hubPaths.filter(
 );
 test('the sitemap lists a hub for every game Duoly sells', () => {
   // 20 games plus Social (src/design-reference/lib/games.js), 19 of them
-  // rendered from src/content/game-hubs.
-  assert.equal(hubPaths.length, 21, `hubs in sitemap: ${hubPaths.length}`);
-  assert.equal(dataHubs.length, 19);
+  // rendered from src/content/game-hubs. Games with no registered player
+  // (src/site/supply.ts) stay reachable but leave the sitemap.
+  assert.equal(
+    hubPaths.length,
+    21 - NO_SUPPLY_GAME_SLUGS.length,
+    `hubs in sitemap: ${hubPaths.length}`,
+  );
+  assert.equal(
+    dataHubs.length,
+    19 - NO_SUPPLY_GAME_SLUGS.filter((slug) => slug !== 'valorant').length,
+  );
+  for (const slug of NO_SUPPLY_GAME_SLUGS)
+    assert(
+      !hubPaths.includes(`/games/${slug}`),
+      `${slug} hub left the sitemap`,
+    );
 });
 for (const path of dataHubs) {
   test(`game hub is finished, indexable and the linking centre: ${path}`, () => {
@@ -303,6 +317,7 @@ const NO_OFFER_LINK = [
   '/privacy',
   '/imprint',
   '/press',
+  '/blog/valorant-duo-rank-restrictions',
 ];
 
 test(`every sitemap URL is reachable with ${HARD_MIN_INBOUND}+ inbound links`, () => {
@@ -468,8 +483,12 @@ for (const slug of [
         `${path}: visible answer for ${question.name}`,
       );
     }
-    assert.match(html, /data-cta="closing"/);
     assert.doesNotMatch(html, /\{\{\w+\}\}/, 'price tokens filled');
+    link(path, '/blog');
+    // The Valorant rank guide covers Riot's rules only: Duoly has no Valorant
+    // player yet, so it carries no closing offer and no booking links.
+    if (slug === 'valorant-duo-rank-restrictions') return;
+    assert.match(html, /data-cta="closing"/);
     // Two different bookable offers per guide, in the guide's own content. A
     // game and service pair, because the same lesson in two games is two
     // offers and the same service id twice is one.
@@ -628,23 +647,9 @@ test('sitemap has exactly the indexable self-canonical 200 URLs in both directio
   );
 });
 // game, slug, catalog id, preselected service
-const intentRoutes = [
-  ['league-of-legends', 'play-with-someone', 'lol', 'norm'],
-  ['marvel-rivals', 'duo-partner', 'mr', 'quick'],
-  ['pokemon-unite', 'teammate', 'pu', 'quick'],
-  ['valorant', 'lfg', 'val', 'duo2'],
-  ['fortnite', 'duos', 'fn', 'duo2'],
-  ['overwatch-2', 'lfg', 'ow', 'qp'],
-  ['apex-legends', 'lfg', 'apex', 'duos'],
-  ['call-of-duty', 'lfg', 'cod', 'duo2'],
-  ['rainbow-six-siege', 'lfg', 'r6', 'duo2'],
-  ['counter-strike-2', 'lfg', 'cs2', 'duo2'],
-  ['rocket-league', 'lfg', 'rl', 'duo2'],
-  ['world-of-warcraft', 'lfg', 'wow', 'duo2'],
-  ['minecraft', 'player-finder', 'mc', 'duo2'],
-  ['arc-raiders', 'lfg', 'arc', 'duo2'],
-  ['deadlock', 'lfg', 'dl', 'duo2'],
-];
+// 1 December 2026: every other intent page answers 301 to its game hub (see
+// REDIRECTS below), so Deadlock LFG is the one intent page still rendered.
+const intentRoutes = [['deadlock', 'lfg', 'dl', 'duo2']];
 for (const [game, slug, id, serviceId] of intentRoutes) {
   const path = `/games/${game}/${slug}`;
   test(`intent page content, prices, booking and editorial links: ${path}`, () => {
@@ -763,11 +768,12 @@ for (const [game, slug, id, serviceId] of intentRoutes) {
       new RegExp(`game=${id}(?:&amp;|&)service=${serviceId}#modes-h`),
     );
     assert.match(html, /data-cta="closing"/);
-    assert.match(
-      sitemapEntries.find((entry) => entry.url === `https://duoly.gg${path}`)
-        .lastmod,
-      /^\d{4}-\d{2}-\d{2}$/,
+    const entry = sitemapEntries.find(
+      (item) => item.url === `https://duoly.gg${path}`,
     );
+    // A game without players is noindex and leaves the sitemap.
+    if (NO_SUPPLY_GAME_SLUGS.includes(game)) assert.equal(entry, undefined);
+    else assert.match(entry.lastmod, /^\d{4}-\d{2}-\d{2}$/);
   });
 }
 
@@ -940,4 +946,16 @@ for (const [from, to] of REDIRECTS)
     const response = await fetch(new URL(from, base), { redirect: 'manual' });
     assert.equal(response.status, 301);
     assert.equal(new URL(response.headers.get('location'), base).pathname, to);
+  });
+
+// Games with no registered player keep their pages for visitors, marked
+// noindex, follow until a player for that game registers.
+for (const slug of NO_SUPPLY_GAME_SLUGS)
+  test(`no-supply game hub is reachable and noindex: /games/${slug}`, async () => {
+    const response = await fetch(new URL(`/games/${slug}`, base));
+    assert.equal(response.status, 200);
+    assert.match(
+      await response.text(),
+      /<meta name="robots" content="noindex, follow"/,
+    );
   });
