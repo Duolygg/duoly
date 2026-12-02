@@ -4,7 +4,10 @@ overrides:
   'esbuild@>=0.27.3 <0.28.1': 0.28.1
   '@astrojs/react>@vitejs/plugin-react': 6.1.0
   'minimatch@>=7.0.0 <11.0.1': 11.0.8
-  'glob@>=9.0.0 <=14.0.1': 14.0.5
+  'glob@>=9.0.0 <=14.0.5': 14.0.6
+  # build tooling only (@astrojs/vercel > @vercel/nft > @mapbox/node-pre-gyp): tar 7 has many
+  # advisories fixed in 8.0.2; nft only reads node-pre-gyp's binary paths, it never unpacks
+  'tar@<8.0.2': 8.0.2
   'cross-spawn@>=7.0.0 <7.1.0': ^7.1.0
 allowBuilds:
   # Binary is fetched by scripts/posthog-sourcemaps.mjs only when uploading.
@@ -20,6 +23,8 @@ minimumReleaseAgeExclude:
   - '@astrojs/prism@4.1.1'
   - '@astrojs/telemetry@3.4.1'
   - glob@14.0.5
+  - glob@14.0.6
+  - tar@8.0.2
   - minimatch@11.0.8
 onlyBuiltDependencies:
   - esbuild

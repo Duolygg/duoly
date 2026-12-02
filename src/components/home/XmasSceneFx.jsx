@@ -9,6 +9,7 @@
 // The snow runs on one canvas, only while the scene is on screen and the tab is visible. All of it
 // plays for everyone, whatever their system's reduce-motion setting (owner decision 2026-12-02).
 import React from 'react';
+import XmasSleigh from './XmasSleigh';
 
 const IMG_W = 1774;
 const IMG_H = 887;
@@ -230,14 +231,7 @@ export default function XmasSceneFx({ posX, posY, className = '' }) {
       {/* Santa's sleigh crosses the sky every 30 s, leaving a trail of sparkles; it flies across
           the whole scene, not tied to a spot in the picture */}
       <span className="xfx-sleigh">
-        <img
-          src="/assets/events/sleigh.svg"
-          alt=""
-          width="230"
-          height="70"
-          loading="lazy"
-          decoding="async"
-        />
+        <XmasSleigh />
       </span>
       <canvas ref={canvas} className="xfx-snow" />
     </div>

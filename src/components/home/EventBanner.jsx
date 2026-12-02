@@ -4,7 +4,7 @@
 // event. The code is typed in the checkout's code box; the server checks it again there.
 // It sticks under the header at full size while you scroll down the page.
 import React from 'react';
-import { xmasBurst, xmasHover } from './xmasBurst';
+import { xmasBurst } from './xmasBurst';
 import {
   EVENT_MAX_USES,
   EVENT_PERCENT,
@@ -63,12 +63,7 @@ export default function EventBanner() {
     // tells the inline ticker to stop: from here on React keeps the digits
     if (clock.current) clock.current.setAttribute('data-live', '1');
     const timer = setInterval(() => setNow(Date.now()), 1000);
-    // at Christmas, ice crystals drift off buttons and cards on hover, page-wide (xmasBurst.js)
-    const stopHover = xmasHover();
-    return () => {
-      clearInterval(timer);
-      stopHover();
-    };
+    return () => clearInterval(timer);
   }, [live]);
   if (!live || now >= live.endsAt) return null;
   const { event } = live;
