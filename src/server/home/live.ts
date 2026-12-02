@@ -181,18 +181,39 @@ export function mapHomeStats(raw: unknown): HomeStats | null {
       const value = count(n);
       if (GAMES.has(game) && value !== null) onlineByGame[game] = value;
     }
-  const regions = (r.onlineByRegion ?? {}) as Record<string, unknown>;
-  const onlineByRegion = {
-    eu: count(regions.eu) ?? 0,
-    na: count(regions.na) ?? 0,
-    ao: count(regions.ao) ?? 0,
-    sa: count(regions.sa) ?? 0,
+  const byGame = (value: unknown) => {
+    const out: Record<string, number> = {};
+    if (value && typeof value === 'object')
+      for (const [game, n] of Object.entries(
+        value as Record<string, unknown>,
+      )) {
+        const c = count(n);
+        if (GAMES.has(game) && c !== null) out[game] = c;
+      }
+    return out;
   };
+  const byRegion = (value: unknown) => {
+    const regions = (value ?? {}) as Record<string, unknown>;
+    return {
+      eu: count(regions.eu) ?? 0,
+      na: count(regions.na) ?? 0,
+      ao: count(regions.ao) ?? 0,
+      sa: count(regions.sa) ?? 0,
+    };
+  };
+  const onlineByRegion = byRegion(r.onlineByRegion);
+  // Absent until migration 20261202200000_home_on_call is applied: then 0, and the page keeps "online".
+  const onCall = count(r.onCall) ?? 0;
+  const onCallByGame = byGame(r.onCallByGame);
+  const onCallByRegion = byRegion(r.onCallByRegion);
   const rating = Number(r.rating);
   const matchSeconds = count(r.matchSeconds);
   return {
     onlineByGame,
     onlineByRegion,
+    onCall,
+    onCallByGame,
+    onCallByRegion,
     sessions,
     reviews,
     rating:

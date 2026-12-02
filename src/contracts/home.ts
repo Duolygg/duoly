@@ -15,6 +15,14 @@ export interface HomeStats {
   onlineByGame: Record<string, number>;
   /** The same teammates by profile country: eu, na, ao (Asia and Oceania), sa. */
   onlineByRegion: { eu: number; na: number; ao: number; sa: number };
+  /**
+   * On call (owner decision 2026-12-02): teammates who are not suspended and have at least one
+   * game approved and switched on. Orders reach them through the Discord order post. The homepage
+   * shows these while nobody is online, instead of a row of zeros.
+   */
+  onCall?: number;
+  onCallByGame?: Record<string, number>;
+  onCallByRegion?: { eu: number; na: number; ao: number; sa: number };
   /** Completed sessions, all time. */
   sessions: number;
   /** Number of reviews and their average star rating (null without reviews). */
