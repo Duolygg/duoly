@@ -15,6 +15,8 @@ import { sessionExamples } from '../../src/content/coaching-examples';
 import { comparisonRows } from '../../src/content/epal-comparison';
 import { metafyRows } from '../../src/content/metafy-comparison';
 import { queueupRows } from '../../src/content/queueup-comparison';
+import { tapinFaq, tapinRows } from '../../src/content/tapin-comparison';
+import { fiverrFaq, fiverrRows } from '../../src/content/fiverr-comparison';
 
 /** Every visible string in a copy registry entry, so a failure names it. */
 const strings = (value: unknown): string[] =>
@@ -42,6 +44,8 @@ const REGISTRIES: Record<string, unknown> = {
   'epal-comparison': comparisonRows,
   'metafy-comparison': metafyRows,
   'queueup-comparison': queueupRows,
+  'tapin-comparison': [tapinRows, tapinFaq],
+  'fiverr-comparison': [fiverrRows, fiverrFaq],
 };
 
 describe('no customer copy promises a rank', () => {

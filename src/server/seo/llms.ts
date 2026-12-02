@@ -74,6 +74,16 @@ const COMPARE_ENTRIES: [string, string, string][] = [
     '/compare/queueup',
     'QueueCoins, the Learn Or It’s Free refund and the four booking modes against one flat Duoly lesson price in euro.',
   ],
+  [
+    'Duoly vs Tapin',
+    '/compare/tapin',
+    'League of Legends duo prices side by side, checkout fees, credit bonuses, re-rolls and refunds, from dated tapin.gg pages.',
+  ],
+  [
+    'Duoly vs Fiverr',
+    '/compare/fiverr',
+    'Freelancer-set coaching Gigs and the Fiverr buyer service fee against one flat Duoly lesson price, from dated Fiverr pages.',
+  ],
 ];
 
 /** Build-time guide, using the same public catalog and page registry as the site. */

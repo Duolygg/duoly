@@ -93,6 +93,14 @@ export const CONTENT_SOURCES: Record<string, string[]> = {
     'src/pages/compare/queueup.astro',
     'src/content/queueup-comparison.ts',
   ],
+  '/compare/tapin': [
+    'src/pages/compare/tapin.astro',
+    'src/content/tapin-comparison.ts',
+  ],
+  '/compare/fiverr': [
+    'src/pages/compare/fiverr.astro',
+    'src/content/fiverr-comparison.ts',
+  ],
   '/games/social': ['src/content/hubs.ts'],
   '/reports/gaming-coaching-and-teammate-prices-2026': [
     'src/pages/reports/gaming-coaching-and-teammate-prices-2026.astro',
@@ -482,3 +490,20 @@ for (const path of [
   '/compare/queueup',
 ])
   CONTENT_UPDATED[path] = '2026-12-01';
+
+/**
+ * 2 December 2026: two new comparisons, /compare/tapin and /compare/fiverr,
+ * each read from the rival's own pages that day. The comparisons, /blog,
+ * /coaching and /blog/free-lfg-or-paid-teammate that link them changed too.
+ */
+for (const path of [
+  '/compare/tapin',
+  '/compare/fiverr',
+  '/compare/e-pal',
+  '/compare/metafy',
+  '/compare/queueup',
+  '/blog',
+  '/coaching',
+  '/blog/free-lfg-or-paid-teammate',
+])
+  CONTENT_UPDATED[path] = '2026-12-02';
