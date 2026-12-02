@@ -54,8 +54,9 @@ for (const path of pages) {
       path === '/get-paid-to-play-games' ? 450 : 600,
     );
     expect(text).not.toMatch(/[—–&]|not [^.]*, but/i);
+    // The owner's Language Practice mode opens with "Practise a language".
     expect(text).not.toMatch(
-      /catalog|illustrative|at the normal price|final quote|account-specific|practis|availability/i,
+      /catalog|illustrative|at the normal price|final quote|account-specific|practis(?!e a language)|availability/i,
     );
     const schemas = await page
       .locator('script[type="application/ld+json"]')
