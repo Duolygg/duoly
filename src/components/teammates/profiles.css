@@ -598,11 +598,6 @@
 .tp-rankline-stack img + img {
   margin-left: -6px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .tp-rankline-more {
-    transition: none;
-  }
-}
 /*
  * One colour per game for the game card's emblem and its wash. These are tints chosen to sit on
  * this page, not brand colours and not logos: every one of them is light enough to read on the

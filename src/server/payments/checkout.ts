@@ -5,6 +5,8 @@ import { eurToUsd, FALLBACK_EUR_TO_USD } from '../fx';
 import { mutation } from '../auth/handlers';
 import { accountContext } from '../auth/context';
 import { calculateQuote } from '../pricing';
+import { eventUnits, fixedEvent } from '../../contracts/pricing';
+import { eventCodeStatus } from '../events/code';
 import { checkoutRefCode } from '../referrals';
 import { selectCreatorCode } from '../creators/code';
 import { proEnabled } from '../pro/config';
@@ -137,6 +139,11 @@ export function buildCheckout(
     },
     { eurToUsd: rate, customerCurrency: 'EUR' },
   );
+  // A fixed event (a Clash bracket) is always booked whole, at one of its bracket sizes; quotes for
+  // one game stay valid for price displays, but checkout never sells part of the event.
+  const event = fixedEvent(request.gameId, request.serviceId);
+  if (event && (!eventUnits(event).includes(request.units) || request.bundle))
+    throw new Error('Invalid quantity');
   const service = (
     servicesFor(request.gameId) as { modes: CatalogMode[] }
   ).modes.find((mode) => mode.id === request.serviceId)!;
@@ -460,12 +467,21 @@ export const createCheckout: APIRoute = async (context) => {
         free_perk: true,
       });
     }
+    // A seasonal event code (src/contracts/events.ts) typed in the code box: checked again here,
+    // never trusted from the preview. A creator link from the cookie still records attribution.
+    const event = await eventCodeStatus(
+      rpc,
+      identity.viewer.id,
+      parsed.data.creatorCode,
+      !!streamer,
+    );
+    if (event && !event.ok) return account.json({ error: event.reason }, 400);
     // Explicit input wins, including an empty value to remove the link. No cookie is written.
     // The existing intent trigger and paid-order trigger resolve and record attribution once.
     const refCode = streamer
       ? null
       : selectCreatorCode(
-          parsed.data.creatorCode,
+          event ? undefined : parsed.data.creatorCode,
           checkoutRefCode(context.cookies, config.origin.startsWith('https:')),
         );
     // First order through an active creator's link: 10% off (decided in the database).
@@ -497,7 +513,11 @@ export const createCheckout: APIRoute = async (context) => {
     // One discount only, before the wallet split; docs/product/pro.md.
     const priced = applyOrderDiscounts(
       built,
-      { pro: proMember, creator: creatorEligible },
+      {
+        pro: proMember,
+        creator: creatorEligible,
+        event: event?.ok ? { code: event.code, percent: event.percent } : null,
+      },
       CREATOR_FIRST_ORDER_PERCENT,
     );
     // Every seat of a team must still cost the 0.99 EUR order minimum after the discount

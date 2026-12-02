@@ -32,7 +32,6 @@ const CSS = `
   background:linear-gradient(90deg,#e7d6ff,#D6BBFF,#f3c8ff);box-shadow:0 10px 28px -12px rgba(214,187,255,.75);
   transition:transform .15s}
 .sbk-cta:hover{transform:translateY(-1px)}
-@media (prefers-reduced-motion:reduce){.sbk,.sbk::before,.sbk-dot{animation:none}.sbk::before{display:none}}
 `;
 
 const eur = (minor) => '€' + (minor / 100).toFixed(2);

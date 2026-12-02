@@ -318,11 +318,6 @@
 .price-card details[open] summary::after {
   transform: rotate(180deg);
 }
-@media (prefers-reduced-motion: reduce) {
-  .price-card summary::after {
-    transition: none;
-  }
-}
 .price-card details[open] {
   padding-bottom: 8px;
 }

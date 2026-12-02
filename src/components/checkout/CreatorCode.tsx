@@ -108,7 +108,7 @@ export default function CreatorCode({
   return (
     <div className="creator-code" data-private-block="">
       <label htmlFor="creator-code-input">
-        Creator code <span>· optional</span>
+        Creator or event code <span>· optional</span>
       </label>
       <div className="creator-code-controls">
         <div className="creator-code-field">
@@ -117,7 +117,7 @@ export default function CreatorCode({
             aria-describedby="creator-code-result"
             value={code}
             readOnly={!!result?.valid}
-            placeholder="Enter a creator code"
+            placeholder="Enter a creator or event code"
             maxLength={40}
             autoComplete="off"
             spellCheck={false}
@@ -173,7 +173,9 @@ export default function CreatorCode({
             <span aria-hidden="true">✓ </span>
             {result.preview?.discountKind === 'pro'
               ? `${code} applied. Your PRO discount already saves ${savings}.`
-              : `Code applied. Thanks for supporting ${result.displayName}.`}
+              : result.preview?.discountKind === 'event'
+                ? `${code} applied. Happy ${result.displayName}! You save ${savings}.`
+                : `Code applied. Thanks for supporting ${result.displayName}.`}
           </>
         ) : (
           result?.reason

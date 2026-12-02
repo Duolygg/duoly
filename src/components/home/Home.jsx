@@ -28,6 +28,11 @@ import SupportChat from '../support/SupportChat';
 import AuthDialog from '../auth/AuthDialog';
 import SiteFooter from '../site/SiteFooter';
 import PaymentMethods from './PaymentMethods';
+import EventBanner from './EventBanner';
+import EventPromo from './EventPromo';
+import XmasSceneFx from './XmasSceneFx';
+import { xmasBurst } from './xmasBurst';
+import { liveEvent } from '../../contracts/events';
 import QueuePreview from './QueuePreview';
 import HeroTimer from './HeroTimer';
 import MoodPicker from './MoodPicker';
@@ -41,7 +46,9 @@ import {
   ranksOf,
   defaultRank,
   isRanked,
+  isTierPriced,
   rankPrice,
+  rankTitle,
 } from '../../design-reference/lib/ranks';
 // Servers differ per game (lib/servers.js, checked again on the server in lib/orders.js)
 import {
@@ -60,6 +67,8 @@ import { seatRule } from '../../contracts/seats';
 import {
   BUNDLE_UNITS,
   QUANTITIES,
+  eventUnits,
+  fixedEvent,
   quantityDiscountPercent,
 } from '../../contracts/pricing';
 import { characterLabel, rolesFor } from '../../contracts/roles';
@@ -204,7 +213,15 @@ export default class Home extends React.Component {
     )
       this.props.onAutoCurrency(auto);
   }
+  // the Christmas header is see-through at the top of the page and solid once it scrolls
+  fixHeader = () => {
+    const header = document.querySelector('header.hdr-xmas');
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+  };
   componentDidMount() {
+    this.fixQty();
+    this.fixHeader();
+    window.addEventListener('scroll', this.fixHeader, { passive: true });
     this.detectCurrency();
     this.loadFx();
     this.loadWallet();
@@ -376,7 +393,18 @@ export default class Home extends React.Component {
       this.setState({ perks });
     } catch (e) {}
   }
+  // A fixed event (a Clash bracket, src/contracts/pricing.ts) is booked whole: whichever way the
+  // service got picked (tab, link, rebook, saved pick), a quantity that isn't one of its bracket
+  // sizes snaps to the first (the regular bracket).
+  fixQty() {
+    if (this.state.bundle) return;
+    const { g, sel } = this.selection();
+    const event = fixedEvent(g.id, sel.id);
+    if (event && !eventUnits(event).includes(this.state.qty))
+      this.setState({ qty: event.options[0].units });
+  }
   componentDidUpdate(prevProps) {
+    this.fixQty();
     const had = prevProps.session && prevProps.session.user;
     const user = this.props.session && this.props.session.user;
     if (prevProps.walletEur !== this.props.walletEur) this.loadWallet();
@@ -505,6 +533,7 @@ export default class Home extends React.Component {
     });
   }
   componentWillUnmount() {
+    window.removeEventListener('scroll', this.fixHeader);
     clearTimeout(this._chatT);
   }
   // game cards: a soft light follows the cursor (styles: globals.css dl-gcard). Set straight on
@@ -1469,12 +1498,46 @@ export default class Home extends React.Component {
         if (e.key === 'Escape') this.setState({ rankOpen: false });
       },
       rankShown: rankLabel(rank),
-      rankLine: sel.tier + (ranked ? ' · from ' + rankLabel(rank) : ''),
+      rankTitle: rankTitle(g.id, sel.id),
+      // "from Platinum" for a rank; a Clash tier is the bracket itself ("Tier II")
+      rankLine:
+        sel.tier +
+        (ranked
+          ? (isTierPriced(g.id, sel.id) ? ' · ' : ' · from ') + rankLabel(rank)
+          : ''),
       qty: s.qty,
       qtyUnit: s.qty === 1 ? unit : unit + 's',
       qtyLabel: 'How many ' + unit + 's',
-      // a bundle fixes the number of games/hours, so there's nothing to choose
-      showQty: !s.bundle && curTab !== 'bundles',
+      // a bundle fixes the number of games/hours, so there's nothing to choose; nor does a
+      // fixed event (a Clash bracket), which shows what the booking is instead
+      showQty: !s.bundle && curTab !== 'bundles' && !fixedEvent(g.id, sel.id),
+      fixedEvent: s.bundle ? null : fixedEvent(g.id, sel.id) || null,
+      // the bracket picker of a fixed event: one button per bracket size
+      eventOpts: (s.bundle ? null : fixedEvent(g.id, sel.id))?.options.map(
+        (o) => ({
+          units: o.units,
+          label: o.label,
+          detail: o.detail,
+          pressed: s.qty === o.units ? 'true' : 'false',
+          style:
+            'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; border-radius: 10px; border: none; cursor: pointer; font-family: inherit; ' +
+            (s.qty === o.units
+              ? 'background: #F3EEFF; color: #17092E;'
+              : 'background: transparent; color: #CFC4EA;'),
+          pick: () => {
+            this.setState({ qty: o.units, bundle: null });
+            track('booking_option_changed', {
+              option: 'quantity',
+              value: String(o.units),
+            });
+          },
+        }),
+      ),
+      eventNote: (
+        (s.bundle ? null : fixedEvent(g.id, sel.id))?.options.find(
+          (o) => o.units === s.qty,
+        ) || { note: '' }
+      ).note,
       // the role picker and, for coaching, the character field
       showRoles: roles.length > 0,
       roleOpts,
@@ -1597,7 +1660,11 @@ export default class Home extends React.Component {
         payLabel,
         freeOn,
       }),
-      queue: this.startQueue,
+      // Christmas: a puff of snowflakes from the button as it queues (xmasBurst.js)
+      queue: (e) => {
+        xmasBurst(e && e.currentTarget);
+        this.startQueue();
+      },
     };
   }
   // The "are you sure?" step before we charge and put the order in the queue.
@@ -1855,7 +1922,7 @@ export default class Home extends React.Component {
         s.qty +
         ' ' +
         (s.qty === 1 ? unit : unit + 's') +
-        (rank ? ' · from ' + rank : '') +
+        (rank ? (isTierPriced(g.id, sel.id) ? ' · ' : ' · from ') + rank : '') +
         ' · ' +
         (s.voice || g.id === 'social' ? 'voice on Discord' : 'text chat'),
       ignLabel,
@@ -1951,6 +2018,11 @@ export default class Home extends React.Component {
         }}
       >
         <header
+          // Christmas: see-through over the winter scene at the top of the page, solid again once
+          // the page scrolls (event-banner.css .hdr-xmas, Home.jsx fixHeader)
+          className={
+            liveEvent()?.event.id === 'christmas' ? 'hdr-xmas' : undefined
+          }
           style={{
             position: 'sticky',
             top: '0',
@@ -1976,6 +2048,10 @@ export default class Home extends React.Component {
             <a
               href="#top"
               aria-label="Duoly home"
+              // Christmas: the logo wears a Santa hat (globals.css .santa-hat)
+              className={
+                liveEvent()?.event.id === 'christmas' ? 'santa-hat' : undefined
+              }
               style={{ display: 'flex', alignItems: 'center' }}
             >
               <BundledImage
@@ -2557,8 +2633,14 @@ export default class Home extends React.Component {
           </div>
         </header>
         <main id="top">
+          {/* the seasonal offer, while an event is on (src/contracts/events.ts) */}
+          <EventBanner />
           <section
             aria-labelledby="hero-h"
+            // Christmas: the hero sits on the winter scene (event-banner.css .hero-xmas)
+            className={
+              liveEvent()?.event.id === 'christmas' ? 'hero-xmas' : undefined
+            }
             style={{
               maxWidth: 'var(--page-max, 1240px)',
               margin: '0 auto',
@@ -2569,6 +2651,12 @@ export default class Home extends React.Component {
               gap: '40px',
             }}
           >
+            {liveEvent()?.event.id === 'christmas' ? (
+              // snow, aurora, twinkling lights over the winter scene (XmasSceneFx.jsx)
+              <div className="hero-xmas-fx" aria-hidden="true">
+                <XmasSceneFx posX={0.62} posY={1} />
+              </div>
+            ) : null}
             <div style={{ flex: '1 1 480px', minWidth: '0' }}>
               {/* Reassurance for first-time visitors: who you'll play with, and what happens if it doesn't work out */}
               <a
@@ -2666,7 +2754,7 @@ export default class Home extends React.Component {
                 <br />
                 <span style={{ color: '#D6BBFF' }}>under 2 minutes.</span>
               </h1>
-              <HeroTimer />
+              <HeroTimer xmas={liveEvent()?.event.id === 'christmas'} />
               <p
                 style={{
                   margin: '22px 0 0',
@@ -2913,29 +3001,44 @@ export default class Home extends React.Component {
                 justifyContent: 'center',
               }}
             >
-              <div
-                className="dl-hero-art"
-                style={{
-                  position: 'relative',
-                  width: '100%',
-                  maxWidth: '560px',
-                }}
-              >
-                <BundledImage
-                  src="/assets/brand/logo-full.webp"
-                  alt="Duoly mascots: two smiling gamers with headsets"
-                  width="560"
-                  height="456"
+              {liveEvent()?.event.id === 'christmas' ? (
+                // Christmas: the winter scene's mascots fill this side, so the logo steps aside;
+                // on a phone this is the scene itself, as a card
+                <div
+                  className="hero-xmas-art"
+                  role="img"
+                  aria-label="The Duoly mascots in Santa hats in a snowy winter night"
+                >
+                  {/* on a phone the scene comes alive inside the card (XmasSceneFx.jsx) */}
+                  <XmasSceneFx posX={0.76} posY={0.5} className="xfx-card" />
+                  {/* the review quotes keep drifting across, over the scene's mascots */}
+                  <HeroQuotes items={this.props.testimonials} />
+                </div>
+              ) : (
+                <div
+                  className="dl-hero-art"
                   style={{
+                    position: 'relative',
                     width: '100%',
                     maxWidth: '560px',
-                    height: 'auto',
-                    display: 'block',
                   }}
-                />
-                {/* short quotes drifting in around the logo; real ones come in through props.testimonials */}
-                <HeroQuotes items={this.props.testimonials} />
-              </div>
+                >
+                  <BundledImage
+                    src="/assets/brand/logo-full.webp"
+                    alt="Duoly mascots: two smiling gamers with headsets"
+                    width="560"
+                    height="456"
+                    style={{
+                      width: '100%',
+                      maxWidth: '560px',
+                      height: 'auto',
+                      display: 'block',
+                    }}
+                  />
+                  {/* short quotes drifting in around the logo; real ones come in through props.testimonials */}
+                  <HeroQuotes items={this.props.testimonials} />
+                </div>
+              )}
             </div>
           </section>
           {v.ticker.length ? (
@@ -3064,7 +3167,8 @@ export default class Home extends React.Component {
                 onPointerMove={this.cardGlow}
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(218px, 1fr))',
+                  // Five games to a row on every desktop width; globals.css steps down to three, then two.
+                  gridTemplateColumns: 'repeat(5, minmax(0, 1fr))',
                   gap: '10px',
                 }}
               >
@@ -3181,6 +3285,8 @@ export default class Home extends React.Component {
                   </React.Fragment>
                 ))}
               </div>
+              {/* the seasonal sale strip, while an event is on (src/contracts/events.ts) */}
+              <EventPromo />
             </section>
             <section aria-labelledby="modes-h" style={{ marginTop: '64px' }}>
               <div
@@ -3448,6 +3554,12 @@ export default class Home extends React.Component {
                 }}
               >
                 <div
+                  // during an event the panel gets its festive top edge (event-banner.css ev-panel)
+                  className={
+                    liveEvent()
+                      ? 'ev-panel ev-' + liveEvent().event.id
+                      : undefined
+                  }
                   style={{
                     flex: '999 1 520px',
                     minWidth: '0',
@@ -3460,6 +3572,15 @@ export default class Home extends React.Component {
                     gap: '24px',
                   }}
                 >
+                  {liveEvent()?.event.id === 'christmas' ? (
+                    // the string of lights along the top, chasing (event-banner.css ev-lights)
+                    <span className="ev-lights" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                  ) : null}
                   <div
                     style={{ display: 'flex', flexWrap: 'wrap', gap: '18px' }}
                   >
@@ -3482,7 +3603,7 @@ export default class Home extends React.Component {
                             color: '#CFC4EA',
                           }}
                         >
-                          Your current rank{' '}
+                          {v.rankTitle}{' '}
                           <span style={{ fontWeight: '500', color: '#80759C' }}>
                             · sets the price
                           </span>
@@ -3800,6 +3921,64 @@ export default class Home extends React.Component {
                             </React.Fragment>
                           ))}
                         </div>
+                      </div>
+                    ) : null}
+                    {v.fixedEvent ? (
+                      <div
+                        style={{
+                          flex: '1 1 280px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '8px',
+                        }}
+                      >
+                        <span
+                          id="dl-event"
+                          style={{
+                            fontSize: '13px',
+                            fontWeight: '600',
+                            color: '#CFC4EA',
+                          }}
+                        >
+                          {v.fixedEvent.label}
+                        </span>
+                        <div
+                          role="group"
+                          aria-labelledby="dl-event"
+                          style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                            gap: '4px',
+                            padding: '4px',
+                            borderRadius: '14px',
+                            background: '#090414',
+                            border: '1px solid rgba(196, 170, 255, .14)',
+                          }}
+                        >
+                          {v.eventOpts.map((o) => (
+                            <button
+                              key={o.units}
+                              type="button"
+                              aria-pressed={o.pressed}
+                              onClick={o.pick}
+                              style={css(o.style)}
+                            >
+                              <span
+                                style={{ fontSize: '14px', fontWeight: '600' }}
+                              >
+                                {o.label}
+                              </span>
+                              <span
+                                style={{ fontSize: '11px', opacity: '.75' }}
+                              >
+                                {o.detail}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                        <span style={{ fontSize: '12px', color: '#80759C' }}>
+                          {v.eventNote}
+                        </span>
                       </div>
                     ) : null}
                     {v.showSeats ? (
@@ -5965,7 +6144,9 @@ export default class Home extends React.Component {
                   >
                     {v.creatorDiscountKind === 'pro'
                       ? 'PRO discount'
-                      : `Creator code ${v.appliedCreatorCode}`}{' '}
+                      : v.creatorDiscountKind === 'event'
+                        ? `Event code ${v.appliedCreatorCode}`
+                        : `Creator code ${v.appliedCreatorCode}`}{' '}
                     saves you {v.creatorSaving}
                   </p>
                 )}

@@ -1043,10 +1043,11 @@ export default class Dashboard extends React.Component {
                 style={{
                   width: '72px',
                   height: '72px',
-                  borderRadius: '22px',
+                  // Round like the avatar art, no outline, just a soft purple glow.
+                  borderRadius: '50%',
                   objectFit: 'cover',
                   boxShadow:
-                    '0 0 0 1px rgba(214, 187, 255, .25), 0 18px 40px rgba(0, 0, 0, .5)',
+                    '0 0 24px rgba(160, 90, 255, .55), 0 0 60px rgba(160, 90, 255, .25)',
                 }}
               />
               <div style={{ minWidth: '0' }}>

@@ -7,7 +7,7 @@ import { color, font, loyaltyTiers } from './theme.ts';
  *
  * Rules: table layout, inline styles for every client, one <style> block for progressive
  * enhancement (fonts, motion, responsive tweaks). Clients that ignore <style> still get the
- * full static design. Motion respects prefers-reduced-motion.
+ * full static design.
  *
  * The tag is deliberately not named `html`: Prettier would reformat the markup and split
  * Outlook conditional comments across lines.
@@ -91,7 +91,6 @@ a{color:${color.link}}
 .dl-pop{animation:dlpop .6s ease-out both}
 .dl-bg{background-image:radial-gradient(70% 340px at 50% 0%,rgba(214,187,255,.13),rgba(9,4,20,0)),linear-gradient(${color.page},${color.page})!important}
 @supports (-webkit-background-clip:text){.dl-grad{background:linear-gradient(90deg,${color.lavender},${color.pink} 55%,${color.gold});-webkit-background-clip:text;background-clip:text;color:transparent!important}}
-@media (prefers-reduced-motion:reduce){.dl-online,.dl-ping,.dl-twinkle,.dl-shine,.dl-scan,.dl-pop{animation:none!important}}
 @media only screen and (max-width:620px){
 .dl-shell{width:100%!important}
 .dl-pad{padding-left:22px!important;padding-right:22px!important}

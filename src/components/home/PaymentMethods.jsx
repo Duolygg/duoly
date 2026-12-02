@@ -4,6 +4,7 @@
 // Badges: public/assets/payments/badges (sources and licences in CREDITS.md there).
 // Styles: globals.css (pm-*).
 import React from 'react';
+import { useWarmImages } from './useWarmImages';
 
 const BADGES = '/assets/payments/badges/';
 
@@ -36,7 +37,7 @@ const LOCAL = [
   ['SEPA Direct Debit', 'sepa.svg'],
 ];
 
-function Tile({ method }) {
+function Tile({ method, loading }) {
   const [name, file] = method;
   return (
     <span className="pm-tile" title={name}>
@@ -45,7 +46,7 @@ function Tile({ method }) {
         alt={name}
         width="120"
         height="80"
-        loading="lazy"
+        loading={loading}
         decoding="async"
       />
     </span>
@@ -56,7 +57,7 @@ function Tile({ method }) {
 // row never shows a gap; the track holds two loops and slides by one.
 const LOOP_TILES = 19;
 
-function Row({ methods, label, reverse }) {
+function Row({ methods, label, reverse, loading }) {
   const perLoop = Math.max(1, Math.ceil(LOOP_TILES / methods.length));
   return (
     <div className="pm-row">
@@ -64,7 +65,7 @@ function Row({ methods, label, reverse }) {
         <ul className="pm-set" aria-label={label}>
           {methods.map((m) => (
             <li key={m[0]}>
-              <Tile method={m} />
+              <Tile method={m} loading={loading} />
             </li>
           ))}
         </ul>
@@ -73,7 +74,7 @@ function Row({ methods, label, reverse }) {
           <ul key={i} className="pm-set" aria-hidden="true">
             {methods.map((m) => (
               <li key={m[0]}>
-                <Tile method={m} />
+                <Tile method={m} loading={loading} />
               </li>
             ))}
           </ul>
@@ -84,8 +85,10 @@ function Row({ methods, label, reverse }) {
 }
 
 export default function PaymentMethods() {
+  // the badges start loading a screen and a half early, so they never pop in (useWarmImages.js)
+  const [ref, loading] = useWarmImages();
   return (
-    <div className="pm" role="region" aria-labelledby="pm-h">
+    <div ref={ref} className="pm" role="region" aria-labelledby="pm-h">
       <div className="pm-head">
         <div id="pm-h" className="pm-title">
           Pay your way
@@ -95,8 +98,13 @@ export default function PaymentMethods() {
           the checkout page.
         </p>
       </div>
-      <Row methods={MAIN} label="Cards and wallets" />
-      <Row methods={LOCAL} label="Local payment methods" reverse />
+      <Row methods={MAIN} label="Cards and wallets" loading={loading} />
+      <Row
+        methods={LOCAL}
+        label="Local payment methods"
+        reverse
+        loading={loading}
+      />
     </div>
   );
 }

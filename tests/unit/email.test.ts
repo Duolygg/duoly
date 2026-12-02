@@ -83,7 +83,8 @@ describe('email templates', () => {
       expect(markup).toMatch(/^<!doctype html>/);
       expect(markup).toContain('<meta name="color-scheme" content="dark">');
       expect(markup).toContain('https://duoly.gg/email/wordmark.png');
-      expect(markup).toContain('prefers-reduced-motion');
+      // animations play for everyone, whatever the reduce-motion setting (owner 2026-12-02)
+      expect(markup).not.toContain('prefers-reduced-motion');
       expect(markup).not.toMatch(/undefined|NaN|\[object Object\]/);
       expect(markup).not.toContain('fonts.googleapis.com');
       expect(text).not.toMatch(/undefined|NaN|\[object Object\]/);

@@ -307,19 +307,6 @@
   gap: 10px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dc-crop,
-  .dc-crop *,
-  .dc-crop *::before,
-  .dc-crop *::after {
-    transition: none;
-    animation: none;
-  }
-  .dc-crop button:active {
-    transform: none;
-  }
-}
-
 /* ---------- the same frame, outside the panel ---------- */
 /* The profile preview card follows the crop while it is being dragged. One box, overflow
    hidden, with framedImageStyle placing the picture inside it. */

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { FOOTER_COLUMNS } from '../../site/nav';
 import { GAME_OWNERS_TEXT } from '../../design-reference/lib/games';
 import BundledImage from '../shared/BundledImage';
+import { liveEvent } from '../../contracts/events';
 
 // The one footer for every page (Fabian 2026-10-30): the homepage design with "Made in Vienna",
 // the live Vienna clock and the link columns. Home.jsx and SiteLayout.astro both render this, so
@@ -246,15 +247,23 @@ export default function SiteFooter({ bottomSpace = 64, topSpace = 0 }) {
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <BundledImage
-            src="/assets/brand/logo-wordmark.webp"
-            alt="Duoly"
-            width="144"
-            height="54"
-            loading="lazy"
-            decoding="async"
-            style={{ width: '144px', height: '54px' }}
-          />
+          <span
+            // Christmas: the logo wears a Santa hat (globals.css .santa-hat)
+            className={
+              liveEvent()?.event.id === 'christmas' ? 'santa-hat' : undefined
+            }
+            style={{ display: 'flex', alignSelf: 'flex-start' }}
+          >
+            <BundledImage
+              src="/assets/brand/logo-wordmark.webp"
+              alt="Duoly"
+              width="144"
+              height="54"
+              loading="lazy"
+              decoding="async"
+              style={{ width: '144px', height: '54px' }}
+            />
+          </span>
           <span
             style={{ fontSize: '13px', color: '#7C7199', maxWidth: '360px' }}
           >

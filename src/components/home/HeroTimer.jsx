@@ -1,9 +1,11 @@
 // Hero "match timer" under the headline: once, shortly after the page loads, a bar fills toward the
 // 2:00 mark and flips from "Finding your duo…" to "Duo found". It shows the promise ("usually under
 // 2 minutes", same as the FAQ) and no made-up match time. Pure CSS; styles: globals.css (ht-*).
+// At Christmas (`xmas`) a gift pops out of the bar as it fills, wiggles and bursts open into
+// sparkles (event-banner.css ht-gift).
 import React from 'react';
 
-export default function HeroTimer() {
+export default function HeroTimer({ xmas = false }) {
   return (
     <div
       className="ht"
@@ -37,7 +39,18 @@ export default function HeroTimer() {
         </span>
       </div>
       <div className="ht-track">
-        <span className="ht-fill" />
+        <span className="ht-fill">
+          {xmas ? (
+            <span className="ht-gift" aria-hidden="true">
+              <span className="ht-gift-box">🎁</span>
+              {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+                <span key={i} className={'ht-spark ht-spark-' + i}>
+                  {i % 2 ? '✦' : '❄'}
+                </span>
+              ))}
+            </span>
+          ) : null}
+        </span>
       </div>
     </div>
   );

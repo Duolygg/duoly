@@ -172,9 +172,19 @@ export default class QueuePreview extends React.Component {
     if (this.props.frozen) return;
     const el = this._root.current;
     if (!el || typeof IntersectionObserver === 'undefined') return this.play();
+    // Plays while it is on screen, from the start each time it comes into view. Only coming into
+    // and going out of view count (threshold 0; the bottom 15% of the screen doesn't count yet, so
+    // it starts once it is properly in view). It used to watch for 25% of the preview being
+    // visible, but the preview grows when the review form appears, a lot on a phone where it is
+    // already taller than the screen, and that growth alone dropped it under 25%: the timers
+    // stopped and the review was never filled in. A change while it is already playing must never
+    // stop or restart it.
     this._io = new IntersectionObserver(
-      ([e]) => (e.isIntersecting ? this.play() : this.stop()),
-      { threshold: 0.25 },
+      ([e]) => {
+        if (!e.isIntersecting) this.stop();
+        else if (!this._playing) this.play();
+      },
+      { threshold: 0, rootMargin: '0px 0px -15% 0px' },
     );
     this._io.observe(el);
   }
@@ -184,6 +194,7 @@ export default class QueuePreview extends React.Component {
   }
   play() {
     this.stop();
+    this._playing = true;
     this.setState(this.fresh());
     let ticks = 0;
     this._cycle = setInterval(
@@ -229,6 +240,7 @@ export default class QueuePreview extends React.Component {
       );
   }
   stop() {
+    this._playing = false;
     clearInterval(this._tick);
     clearInterval(this._cycle);
     clearInterval(this._now);

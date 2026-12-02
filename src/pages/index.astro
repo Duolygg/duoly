@@ -1,5 +1,8 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+// The seasonal event banner's looks (EventBanner.jsx): linked in the page head with the rest of
+// the styles, so the banner never shows unstyled for a moment before the homepage script loads.
+import '../components/home/event-banner.css';
 import { homeSchema, serializeJsonLd } from '../site/seo';
 // The order preview's proof list (QueuePreview uses the stylesheet-free ProofView).
 import '../components/proofs/proofs.css';
@@ -87,4 +90,57 @@ const authMode =
     initialLink={Astro.url.search}
     client:load
   />
+  <!--
+    Christmas and other events, run as soon as the homepage HTML above is parsed, before the first
+    paint (they live here because React warns about scripts inside components):
+    1. the event banner's countdown ticks right away (EventBanner.jsx takes over once loaded and
+       sets data-live, which stops this one);
+    2. the hero's winter scene reaches up behind the header and the banner: --hero-xmas-top is how
+       far down the page the hero starts (event-banner.css .hero-xmas), kept current as anything
+       above it changes size.
+  -->
+  <script is:inline>
+    (function () {
+      const c = document.querySelector('.eb-clock[data-ends]');
+      if (c) {
+        const e = +c.getAttribute('data-ends'),
+          b = c.querySelectorAll('b');
+        const p = function (n) {
+          return n < 10 ? '0' + n : '' + n;
+        };
+        const t = function () {
+          if (c.getAttribute('data-live')) return clearInterval(i);
+          const l = Math.max(0, e - Date.now()),
+            v = [
+              Math.floor(l / 864e5),
+              Math.floor(l / 36e5) % 24,
+              Math.floor(l / 6e4) % 60,
+              Math.floor(l / 1e3) % 60,
+            ];
+          for (let k = 0; k < 4; k++)
+            if (b[k] && b[k].firstChild) b[k].firstChild.nodeValue = p(v[k]);
+        };
+        const i = setInterval(t, 1000);
+        t();
+      }
+      const h = document.querySelector('.hero-xmas');
+      if (h) {
+        const m = function () {
+          document.documentElement.style.setProperty(
+            '--hero-xmas-top',
+            Math.round(h.getBoundingClientRect().top + window.scrollY) + 'px',
+          );
+        };
+        m();
+        window.addEventListener('resize', m);
+        window.addEventListener('load', m);
+        if (window.ResizeObserver) {
+          const r = new ResizeObserver(m);
+          r.observe(document.body);
+        }
+        if (document.fonts && document.fonts.ready)
+          document.fonts.ready.then(m);
+      }
+    })();
+  </script>
 </SiteLayout>

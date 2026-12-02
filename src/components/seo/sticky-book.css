@@ -82,9 +82,3 @@
 
 /* A reader who asks the system for less motion gets the bar without the slide:
    it is there or it is not. */
-@media (prefers-reduced-motion: reduce) {
-  .sticky-book-bar {
-    transition: none;
-    transform: none;
-  }
-}

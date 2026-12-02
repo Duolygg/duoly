@@ -7,6 +7,7 @@ import { creatorPricePreview } from './preview';
 import { eurToUsd } from '../fx';
 import { proEnabled } from '../pro/config';
 import { isProMember } from '../pro/status';
+import { eventCodeStatus } from '../events/code';
 
 // Bounded, per-account burst protection, in addition to authenticated CSRF and body limits.
 // Like other application limits this is not a replacement for edge abuse protection.
@@ -51,6 +52,32 @@ export const check: APIRoute = async (context) => {
     };
     const selection = CheckoutRequestSchema.safeParse(body.selection);
     if (!selection.success) return result('Check your booking details.', 400);
+    // A seasonal event code (XMAS10…) goes in the same box as a creator code.
+    const event = await eventCodeStatus(
+      reader.rpc,
+      identity.viewer.id,
+      body.creatorCode,
+      selection.data.serviceId === 'stream' || selection.data.freePerk === true,
+    );
+    if (event && !event.ok) return result(event.reason, 200);
+    if (event?.ok) {
+      const pro =
+        proEnabled() && (await isProMember(admin, identity.viewer.id));
+      const preview = creatorPricePreview(
+        selection.data,
+        pro,
+        (await eurToUsd()).rate,
+        body.currency === 'USD' ? 'USD' : 'EUR',
+        { code: event.code, percent: event.percent },
+      );
+      return account.json({
+        valid: true,
+        displayName: event.live.event.name,
+        discountPercent: event.percent,
+        reason: null,
+        preview,
+      });
+    }
     const checked = await checkCreatorCode(
       reader,
       identity.viewer.id,

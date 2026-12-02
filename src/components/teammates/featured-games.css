@@ -72,11 +72,6 @@
   outline: 2px solid #d6bbff;
   outline-offset: 2px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .tp-game-switcher button {
-    transition: none;
-  }
-}
 .tp-hero-body {
   min-width: 0;
 }

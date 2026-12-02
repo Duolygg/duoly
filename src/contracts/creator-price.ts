@@ -4,5 +4,5 @@ export interface CreatorPricePreview {
   amountMinor: number;
   discountMinor: number;
   amountEurMinor: number;
-  discountKind: 'none' | 'creator' | 'pro';
+  discountKind: 'none' | 'creator' | 'pro' | 'event';
 }

@@ -6,6 +6,7 @@
 // score and the review count above the rows are always the whole set. Styles: globals.css (rv-*).
 import BundledImage from '../shared/BundledImage';
 import React from 'react';
+import { useWarmImages } from './useWarmImages';
 import { GAME } from '../../design-reference/lib/games';
 import { COUNTRY_NAME, flagSrc } from '../../design-reference/lib/countries';
 import { SAMPLE_TESTIMONIALS } from './sampleTestimonials';
@@ -86,7 +87,7 @@ function Stars({ n }) {
   );
 }
 
-function Card({ t }) {
+function Card({ t, loading }) {
   const game = GAME[t.game];
   const country = COUNTRY_NAME[t.country] || '';
   return (
@@ -101,7 +102,7 @@ function Card({ t }) {
             title={game.name}
             width="26"
             height="26"
-            loading="lazy"
+            loading={loading}
             decoding="async"
           />
         ) : null}
@@ -114,7 +115,7 @@ function Card({ t }) {
           alt=""
           width="42"
           height="42"
-          loading="lazy"
+          loading={loading}
           decoding="async"
         />
         <span className="rv-who">
@@ -126,7 +127,7 @@ function Card({ t }) {
                 alt=""
                 width="18"
                 height="13"
-                loading="lazy"
+                loading={loading}
                 decoding="async"
               />
               {country}
@@ -145,7 +146,7 @@ function Card({ t }) {
   );
 }
 
-function Row({ cards, label, reverse }) {
+function Row({ cards, label, reverse, loading }) {
   const perLoop = Math.max(1, Math.ceil(LOOP_CARDS / cards.length));
   const duration = Math.round((cards.length * perLoop * CARD_PX) / SPEED) + 's';
   return (
@@ -157,7 +158,7 @@ function Row({ cards, label, reverse }) {
         <div className="rv-set" role="list" aria-label={label}>
           {cards.map((t, i) => (
             <div role="listitem" key={i}>
-              <Card t={t} />
+              <Card t={t} loading={loading} />
             </div>
           ))}
         </div>
@@ -165,7 +166,7 @@ function Row({ cards, label, reverse }) {
         {Array.from({ length: perLoop * 2 - 1 }, (_, n) => (
           <div className="rv-set" aria-hidden="true" key={n}>
             {cards.map((t, i) => (
-              <Card t={t} key={i} />
+              <Card t={t} key={i} loading={loading} />
             ))}
           </div>
         ))}
@@ -177,6 +178,8 @@ function Row({ cards, label, reverse }) {
 export default function Testimonials({ items: real = [] }) {
   const items = real.length ? real : SAMPLE_TESTIMONIALS;
   const phone = usePhoneSample();
+  // avatars, flags and game icons start loading a screen and a half early (useWarmImages.js)
+  const [ref, loading] = useWarmImages();
   // The score and the count stay the whole truth: every review still counts towards both, on
   // every screen. A phone drifts through a sample of them, never a flattering pick of them.
   const avg = items.reduce((sum, t) => sum + t.stars, 0) / items.length;
@@ -187,7 +190,7 @@ export default function Testimonials({ items: real = [] }) {
   // the same sample on every phone and every visit, and no review is picked for its stars
   const shown = (cards) => (phone ? cards.slice(0, PHONE_ROW_CARDS) : cards);
   return (
-    <section className="rv" aria-labelledby="rv-h">
+    <section ref={ref} className="rv" aria-labelledby="rv-h">
       <div className="rv-inner">
         <div className="rv-head">
           <div>
@@ -207,9 +210,14 @@ export default function Testimonials({ items: real = [] }) {
           </div>
         </div>
       </div>
-      <Row cards={shown(rowA)} label="Reviews" />
+      <Row cards={shown(rowA)} label="Reviews" loading={loading} />
       {rowB.length ? (
-        <Row cards={shown(rowB)} label="More reviews" reverse />
+        <Row
+          cards={shown(rowB)}
+          label="More reviews"
+          reverse
+          loading={loading}
+        />
       ) : null}
     </section>
   );

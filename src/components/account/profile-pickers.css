@@ -1576,22 +1576,6 @@
   outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pk-scope *,
-  .pk-scope *::before,
-  .pk-scope *::after,
-  .pk-sheet,
-  .pk-sheet *,
-  .pk-scrim {
-    transition: none !important;
-    animation: none !important;
-  }
-  .pk-scope button:active,
-  .pk-sheet button:active {
-    transform: none;
-  }
-}
-
 /* A label a screen reader reads and the eye does not need, next to a glyph that already says it. */
 .pk-sr {
   position: absolute;

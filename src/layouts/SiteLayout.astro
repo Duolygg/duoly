@@ -7,6 +7,7 @@ import { CONSENT_COOKIE } from '../contracts/consent';
 import { UPLOADED_AVATAR, type Viewer } from '../contracts/account';
 import SiteFooter from '../components/site/SiteFooter.jsx';
 import { MAIN_NAV, ROLE_HOME } from '../site/nav';
+import { liveEvent } from '../contracts/events';
 
 interface Props {
   title: string;
@@ -34,6 +35,8 @@ const home = viewer ? ROLE_HOME[viewer.role] : null;
 const initial = (viewer?.name || 'P').trim().charAt(0).toUpperCase();
 // Signed out: "Sign in" (and any other sign-in link) opens the sign-in popup in place.
 // Without JavaScript, or without a token, the link opens it on the homepage instead.
+// Christmas: the logo wears a Santa hat (globals.css .santa-hat)
+const santa = liveEvent()?.event.id === 'christmas';
 const signInPopup = !viewer && !bare && !!csrf;
 // Link previews (Discord, X, WhatsApp, iMessage, …). Crawlers need absolute URLs; like the
 // canonical URL, never take the origin from the request (SITE_URL, else the live domain).
@@ -125,7 +128,11 @@ const avatar =
     {!bare && (
       <header class="site-header">
         <div class="site-header-in">
-          <a class="brand" href="/" aria-label="Duoly home">
+          <a
+            class:list={['brand', { 'santa-hat': santa }]}
+            href="/"
+            aria-label="Duoly home"
+          >
             <img
               src="/assets/brand/logo-wordmark.webp"
               alt="Duoly"

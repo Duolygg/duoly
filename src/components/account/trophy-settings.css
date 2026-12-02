@@ -376,13 +376,3 @@
     grid-row: 2;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ts-emblem-shine {
-    animation: none;
-    display: none;
-  }
-  .ts-tier,
-  .ts-tier img {
-    transition: none;
-  }
-}

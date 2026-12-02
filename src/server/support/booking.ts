@@ -6,6 +6,7 @@
 import { GAMES } from '../../design-reference/lib/games.js';
 import { seatRule } from '../../contracts/seats';
 import { calculateQuote } from '../pricing';
+import { eventUnits, fixedEvent } from '../../contracts/pricing';
 import { homeLive } from '../home/live';
 import {
   resolveGame,
@@ -190,7 +191,10 @@ export async function offerBooking(
     const voice = args.voice ?? null;
     const seats = seatRule(game.id, service.id).default;
 
-    const options = tilesFor(args.quantity).map((quantity) => {
+    // A Clash bracket is booked whole, so Sparky offers its bracket sizes (src/contracts/pricing.ts).
+    const event = fixedEvent(game.id, service.id);
+    const tiles = event ? eventUnits(event) : tilesFor(args.quantity);
+    const options = tiles.map((quantity) => {
       const quote = calculateQuote(
         {
           gameId: game.id,

@@ -24,6 +24,9 @@ it('shows the games we cover in the hero instead of live counters', () => {
 });
 
 describe('teammate carousel', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
   const mate = {
     name: 'Mira',
     image: '/assets/avatars/avatar-2.png',
@@ -45,6 +48,10 @@ describe('teammate carousel', () => {
   });
 
   it('keeps the hero as the logo and glides the teammates in their own section', () => {
+    // a day with no seasonal event (src/contracts/events.ts): at Christmas the hero is the winter
+    // scene instead, covered below
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-07-01T12:00:00Z'));
     const html = renderToStaticMarkup(
       React.createElement(Home, {
         teammates: [
@@ -201,5 +208,37 @@ describe('teammate carousel: profile links', () => {
     expect(render([])).toContain(
       '<h2 id="tc-h" class="tc-title">Meet your teammates</h2>',
     );
+  });
+});
+
+describe('Christmas hero', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('swaps the logo for the winter scene, keeps the quotes and adds the gift, only at Christmas', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-10T12:00:00Z'));
+    const xmas = renderToStaticMarkup(
+      React.createElement(Home, { recentMatches: [] }),
+    );
+    expect(xmas).toContain('class="hero-xmas"');
+    expect(xmas).toContain('class="hero-xmas-art"');
+    expect(xmas).not.toContain('logo-full.webp');
+    // the drifting review quotes still show, over the scene
+    expect(xmas).toContain('class="hq"');
+    // the hero timer's gift and the checkout panel's lights
+    expect(xmas).toContain('class="ht-gift"');
+    expect(xmas).toContain('class="ev-lights"');
+    expect(xmas).toContain('XMAS10');
+
+    vi.setSystemTime(new Date('2027-01-10T12:00:00Z'));
+    const plain = renderToStaticMarkup(
+      React.createElement(Home, { recentMatches: [] }),
+    );
+    expect(plain).toContain('logo-full.webp');
+    expect(plain).not.toContain('hero-xmas');
+    expect(plain).not.toContain('ht-gift');
+    expect(plain).not.toContain('class="eb ');
   });
 });

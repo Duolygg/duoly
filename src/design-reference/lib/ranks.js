@@ -14,7 +14,11 @@ import { CATALOG } from './catalog';
 // RANKED[game] = the services (catalog ids) that ask for the rank and use these prices: ranked duos,
 // ranked team fills and the ranked side modes above. Everything else is a flat price, because the rank
 // doesn't change the work: coaching, Gamer Girls, social / casual modes, unranked side modes,
-// tournaments and Clash/Premier rosters.
+// tournaments and Premier rosters.
+//
+// TOURNAMENT_TIERS[game][service] = a bracket the customer's team plays in, not a player rank (League
+// Clash Tier IV → Tier I). It prices the service like a ladder, but the picker asks for the tier
+// (rankTitle) and it never becomes a teammate's rank on a public profile (contracts/public-profile-admin.ts).
 // Any rank can book any service: someone on a budget can pick a cheaper tier than their rank.
 export const RANKS = {
   // launch pricing: gentle steps, lowest rank ×0.8, top rank at most ×1.6
@@ -61,8 +65,16 @@ export const SERVICE_RANKS = {
   wow: { duo1: MYTHIC_PLUS, duo2: MYTHIC_PLUS, keys: MYTHIC_PLUS, arena: ARENA_RATING, arena3: ARENA_RATING }
 };
 
+// Clash tiers, lowest bracket first. Tier IV is roughly Iron–Gold, Tier III Platinum–Emerald (the listed
+// price), Tier II Diamond, Tier I Master and up: a higher tier needs stronger players on every seat.
+const CLASH_TIERS = [['Tier IV', 0.9], ['Tier III', 1], ['Tier II', 1.15], ['Tier I', 1.35]];
+
+export const TOURNAMENT_TIERS = {
+  lol: { clash: CLASH_TIERS }
+};
+
 export const RANKED = {
-  lol: ['duo1', 'duo2', 'duo3', 'arena', 'ranked5', 'flex'],
+  lol: ['duo1', 'duo2', 'duo3', 'arena', 'ranked5', 'flex', 'clash'],
   tft: ['duo1'],
   val: ['duo1', 'duo2', 'duo3', 'stack'],
   cs2: ['duo1', 'duo2', 'duo3', 'wing', 'five', 'faceit5'],
@@ -86,9 +98,13 @@ export const RANKED = {
 // The ladder a service uses: its own (SERVICE_RANKS) or the game's. [] when it isn't rank-priced.
 function ladder(game, service) {
   if (!(RANKED[game] || []).includes(service)) return [];
-  return (SERVICE_RANKS[game] || {})[service] || RANKS[game] || [];
+  return (TOURNAMENT_TIERS[game] || {})[service] || (SERVICE_RANKS[game] || {})[service] || RANKS[game] || [];
 }
 export const isRanked = (game, service) => ladder(game, service).length > 0;
+// True when the service is priced by a tournament tier (Clash) rather than the customer's rank.
+export const isTierPriced = (game, service) => !!(TOURNAMENT_TIERS[game] || {})[service] && isRanked(game, service);
+// What the picker asks for: the Clash tier, or the customer's current rank.
+export const rankTitle = (game, service) => (isTierPriced(game, service) ? 'Your Clash tier' : 'Your current rank');
 // The rank names for a service and the one preselected (the listed-price rank).
 export const ranksOf = (game, service) => ladder(game, service).map((r) => r[0]);
 export const defaultRank = (game, service) => { const r = ladder(game, service).find((x) => x[1] === 1); return r ? r[0] : ''; };

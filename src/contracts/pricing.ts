@@ -30,6 +30,65 @@ export function quantityDiscountPercent(
   );
 }
 
+/**
+ * Services booked as one whole event instead of a number of games the customer picks (owner
+ * 2026-12-02). League Clash: a team is locked in for its whole bracket, win or lose, so it plays
+ * every round of it on that Clash day: 3 games in the usual 8-team bracket (quarterfinal, then the
+ * winners' or the consolation side), 4 in a 16-team bracket like Worlds Clash. The customer picks
+ * the bracket; a second Clash day is a second booking. The catalog price stays per game (pricing
+ * pages show it that way) and checkout charges the bracket's games of it.
+ */
+export interface EventOption {
+  readonly units: number;
+  readonly label: string;
+  /** Short line under the label, e.g. "8 teams · 3 games". */
+  readonly detail: string;
+  /** What booking this option means, shown under the picker. */
+  readonly note: string;
+}
+export interface FixedEvent {
+  /** Heading where the quantity picker would be. */
+  readonly label: string;
+  /** The first option is preselected. */
+  readonly options: readonly EventOption[];
+}
+export const FIXED_EVENTS: Readonly<
+  Record<string, Readonly<Record<string, FixedEvent>>>
+> = {
+  lol: {
+    clash: {
+      label: 'Clash bracket',
+      options: [
+        {
+          units: 3,
+          label: 'Regular',
+          detail: '8 teams · 3 games',
+          note: 'Your team is locked in for the whole bracket: 3 games on one Clash day, win or lose.',
+        },
+        {
+          units: 4,
+          label: 'Worlds Clash',
+          detail: '16 teams · 4 games',
+          note: 'Bigger brackets like Worlds Clash run four rounds: 4 games on one Clash day, win or lose.',
+        },
+      ],
+    },
+  },
+};
+
+/** The event a service is booked as, or undefined when the customer picks the quantity. */
+export function fixedEvent(
+  gameId: string,
+  serviceId: string,
+): FixedEvent | undefined {
+  return FIXED_EVENTS[gameId]?.[serviceId];
+}
+
+/** The game counts a fixed event can be booked at. */
+export function eventUnits(event: FixedEvent): number[] {
+  return event.options.map((option) => option.units);
+}
+
 /** Selection only: no client-supplied prices, currencies, FX or eligibility. */
 export interface QuoteInput {
   readonly gameId: string;
