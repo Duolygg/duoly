@@ -33,6 +33,7 @@ import EventPromo from './EventPromo';
 import XmasSceneFx from './XmasSceneFx';
 import XmasSanta from './XmasSanta';
 import XmasWear from './XmasWear';
+import SantaFlyby from './SantaFlyby';
 import { xmasBurst } from './xmasBurst';
 import { liveEvent } from '../../contracts/events';
 import QueuePreview from './QueuePreview';
@@ -2655,9 +2656,13 @@ export default class Home extends React.Component {
           >
             {liveEvent()?.event.id === 'christmas' ? (
               // snow, aurora, twinkling lights over the winter scene (XmasSceneFx.jsx)
-              <div className="hero-xmas-fx" aria-hidden="true">
-                <XmasSceneFx posX={0.62} posY={1} />
-              </div>
+              <>
+                <div className="hero-xmas-fx" aria-hidden="true">
+                  <XmasSceneFx posX={0.62} posY={1} />
+                </div>
+                {/* the easter egg: a rare sleigh to catch for SANTA15 (SantaFlyby.jsx) */}
+                <SantaFlyby />
+              </>
             ) : null}
             <div style={{ flex: '1 1 480px', minWidth: '0' }}>
               {/* Reassurance for first-time visitors: who you'll play with, and what happens if it doesn't work out */}

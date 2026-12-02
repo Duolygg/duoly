@@ -904,19 +904,53 @@ header.hdr-xmas {
 .xfx-card {
   display: none;
 }
-/* Santa's sleigh (XmasSleigh.jsx): a flyby across the sky every 30 s. It glides in from the left,
-   climbs in a gentle arc, levels out and leaves to the right (about 10 s), then is gone until the
-   next round. On the way the reindeer gallop, each on its own beat, the whole team rises and
-   falls a little, and a golden trail of glitter follows the sleigh. */
-.xfx-sleigh {
+/* Santa's sleigh, the easter egg (SantaFlyby.jsx): on about one visit in eight it flies once
+   across the hero's sky, in its own layer above the page so it can be caught. It glides in from
+   the left, climbs in a gentle arc, levels out and leaves to the right in 10 s. The reindeer
+   gallop, each on its own beat, the team rises and falls a little, and a golden trail of glitter
+   follows the sleigh. */
+.xsf {
   position: absolute;
-  z-index: 1;
+  z-index: 4;
   left: 0;
-  top: var(--xfx-sleigh-top, 23%);
+  right: 0;
+  top: calc(-1 * var(--hero-xmas-top, 165px));
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* the strip of sky the sleigh crosses: the flight waits until this is on screen */
+.xsf-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--xsf-top, 23%);
+  height: 70px;
+}
+.xsf-sleigh {
+  position: absolute;
+  left: 0;
+  top: var(--xsf-top, 23%);
   width: 250px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
   opacity: 0;
   will-change: transform;
-  animation: xfx-fly 30s linear 4s infinite;
+  animation: xsf-fly 10s linear forwards;
+  -webkit-tap-highlight-color: transparent;
+}
+.xsf-sleigh:hover .xsl,
+.xsf-sleigh:focus-visible .xsl {
+  filter: drop-shadow(0 0 14px rgba(255, 210, 120, 0.85));
+}
+.xsf-sleigh:focus-visible {
+  outline: 2px solid #ffd24a;
+  outline-offset: 4px;
+  border-radius: 12px;
 }
 .xsl {
   display: block;
@@ -986,7 +1020,7 @@ header.hdr-xmas {
   }
 }
 /* the trail: a fading golden streak with glitter, behind the sleigh */
-.xfx-sleigh::before {
+.xsf-sleigh::before {
   content: '';
   position: absolute;
   right: 92%;
@@ -1008,25 +1042,23 @@ header.hdr-xmas {
   mask-image: linear-gradient(90deg, transparent, #000 75%);
   animation: xfx-glitter 0.6s steps(3) infinite;
 }
-/* the flight: in from the left low, an easy climb, level out, away to the right; then hidden */
-@keyframes xfx-fly {
+/* the flight: in from the left low, an easy climb, level out, away to the right */
+@keyframes xsf-fly {
   0% {
     opacity: 0;
     transform: translate(-300px, 46px) rotate(-5deg) scale(0.85);
     animation-timing-function: ease-out;
   }
-  2% {
+  6% {
     opacity: 1;
   }
-  14% {
+  45% {
     transform: translate(calc(50vw - 125px), -6px) rotate(-3deg) scale(0.95);
     animation-timing-function: ease-in-out;
   }
-  31% {
+  94% {
     opacity: 1;
-    transform: translate(calc(100vw + 300px), -36px) rotate(-1deg) scale(1);
   }
-  33%,
   100% {
     opacity: 0;
     transform: translate(calc(100vw + 300px), -36px) rotate(-1deg) scale(1);
@@ -1052,8 +1084,10 @@ header.hdr-xmas {
 @media (max-width: 900px) {
   /* snow over the whole hero; the lights line up with the mascots' part of the picture above
      (XmasSceneFx reads --xfx-h / --xfx-x / --xfx-y / --xfx-dy) */
+  .xsf {
+    --xsf-top: calc(100% - 445px);
+  }
   .hero-xmas-fx {
-    --xfx-sleigh-top: calc(100% - 445px);
     --xfx-h: 500px;
     --xfx-x: 0.9;
     --xfx-y: 1;
@@ -1627,7 +1661,7 @@ header.hdr-xmas {
   }
 }
 @media (max-width: 720px) {
-  .xfx-sleigh {
+  .xsf-sleigh {
     width: 180px;
   }
 }
@@ -1701,4 +1735,272 @@ header.hdr-xmas {
   position: relative;
   display: block;
   flex: 0 0 auto;
+}
+
+/* "You caught Santa!" (SantaFlyby.jsx): the dialog with the SANTA15 code */
+.xsf-backdrop {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(9, 4, 20, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: xsf-fade 0.25s ease-out;
+}
+@keyframes xsf-fade {
+  from {
+    opacity: 0;
+  }
+}
+.xsf-dialog {
+  position: relative;
+  box-sizing: border-box;
+  width: min(420px, calc(100vw - 40px));
+  padding: 24px 22px 22px;
+  border-radius: 26px;
+  text-align: center;
+  color: #ffffff;
+  background:
+    radial-gradient(
+      120% 80% at 50% 0%,
+      rgba(255, 210, 74, 0.16),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #24104f, #160a33);
+  border: 1px solid rgba(255, 220, 150, 0.28);
+  box-shadow:
+    0 30px 80px -20px rgba(0, 0, 0, 0.8),
+    0 0 60px -10px rgba(255, 190, 120, 0.35);
+  animation: xsf-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+@keyframes xsf-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(12px);
+  }
+}
+/* a golden "Rare find" badge, sparkles drifting around the card, and the code as a golden ticket:
+   it should feel like a lucky drop */
+.xsf-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2b1a05;
+  background: linear-gradient(
+      110deg,
+      #ffe7a0 0%,
+      #ffcf4a 40%,
+      #fff6d6 50%,
+      #ffcf4a 60%,
+      #e8a010 100%
+    )
+    0 0 / 250% 100%;
+  box-shadow: 0 6px 20px -6px rgba(255, 200, 80, 0.7);
+  animation: xsf-shine 2.6s linear infinite;
+}
+@keyframes xsf-shine {
+  to {
+    background-position: -250% 0;
+  }
+}
+.xsf-sparkles i {
+  position: absolute;
+  font-style: normal;
+  line-height: 1;
+  color: #ffe3a3;
+  text-shadow: 0 0 10px rgba(255, 210, 120, 0.9);
+  pointer-events: none;
+  animation: xsf-twinkle 2.4s ease-in-out infinite;
+}
+.xsf-sparkles i:nth-child(1) {
+  left: 8%;
+  top: 9%;
+  font-size: 18px;
+}
+.xsf-sparkles i:nth-child(2) {
+  right: 9%;
+  top: 14%;
+  font-size: 14px;
+  animation-delay: -0.6s;
+}
+.xsf-sparkles i:nth-child(3) {
+  left: 5%;
+  top: 46%;
+  font-size: 12px;
+  color: #fff;
+  animation-delay: -1.2s;
+}
+.xsf-sparkles i:nth-child(4) {
+  right: 5%;
+  top: 50%;
+  font-size: 16px;
+  animation-delay: -1.8s;
+}
+.xsf-sparkles i:nth-child(5) {
+  left: 12%;
+  bottom: 12%;
+  font-size: 13px;
+  animation-delay: -0.9s;
+}
+.xsf-sparkles i:nth-child(6) {
+  right: 13%;
+  bottom: 16%;
+  font-size: 12px;
+  color: #fff;
+  animation-delay: -1.5s;
+}
+@keyframes xsf-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7) rotate(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(20deg);
+  }
+}
+.xsf-art {
+  width: 250px;
+  max-width: 80%;
+  margin: 8px auto 4px;
+}
+.xsf-title {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', 'Bricolage Fallback', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #ffffff 30%, #ffe3a3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.xsf-text {
+  margin: 8px auto 18px;
+  max-width: 330px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+.xsf-text b {
+  color: #ffffff;
+}
+/* the ticket: a gold-edged card with notches on both sides, like a real golden ticket */
+.xsf-ticket {
+  position: relative;
+  display: block;
+  padding: 12px 14px 12px;
+  border-radius: 16px;
+  background:
+    linear-gradient(#1a0b38, #1a0b38) padding-box,
+    linear-gradient(120deg, #fff1b8, #ffcf4a 40%, #e8a010 70%, #fff1b8)
+      border-box;
+  border: 2px solid transparent;
+  box-shadow: 0 0 34px -10px rgba(255, 200, 80, 0.6);
+}
+.xsf-ticket::before,
+.xsf-ticket::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #1c0c3e;
+  border: 2px solid #e8b030;
+}
+.xsf-ticket::before {
+  left: -10px;
+  clip-path: inset(0 0 0 50%);
+}
+.xsf-ticket::after {
+  right: -10px;
+  clip-path: inset(0 50% 0 0);
+}
+.xsf-ticket-label,
+.xsf-ticket-terms {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 226, 160, 0.75);
+}
+.xsf-ticket-terms {
+  margin-top: 8px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+}
+.xsf-code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 4px 4px 4px 14px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(255, 210, 74, 0.55);
+  background: rgba(0, 0, 0, 0.3);
+}
+.xsf-code-value {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #ffd24a;
+  text-shadow: 0 0 14px rgba(255, 200, 80, 0.45);
+}
+.xsf-copy {
+  min-width: 82px;
+  height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #ffd24a;
+  color: #1a0f2e;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.xsf-hint {
+  margin: 12px 0 18px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.xsf-actions {
+  display: flex;
+  gap: 10px;
+}
+.xsf-primary,
+.xsf-close {
+  flex: 1;
+  height: 46px;
+  border-radius: 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.xsf-primary {
+  border: 0;
+  background: #d6bbff;
+  color: #1a0f2e;
+}
+.xsf-close {
+  border: 1px solid rgba(214, 187, 255, 0.3);
+  background: transparent;
+  color: #ffffff;
 }

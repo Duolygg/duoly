@@ -204,22 +204,66 @@ export function liveEvent(now: number = Date.now()): LiveEvent | null {
   return null;
 }
 
+/**
+ * Secret codes that ride on an event (owner decisions 2026-12-02): SANTA15 is given to whoever
+ * catches Santa's sleigh in the homepage hero (src/components/home/XmasSceneFx.jsx), which flies
+ * on about one visit in eight. 15% off, once per customer, only while Christmas is live (so it
+ * ends with the event on Dec 26). It is one shared code; the once-per-customer limit is what
+ * keeps it fair when it gets passed around. Same rules otherwise: one discount per order, the
+ * larger wins, and Duoly pays for it.
+ */
+export interface SecretCode {
+  readonly code: string;
+  readonly event: EventTheme;
+  readonly percent: number;
+  readonly maxUses: number;
+}
+
+export const SECRET_CODES: readonly SecretCode[] = [
+  { code: 'SANTA15', event: 'christmas', percent: 15, maxUses: 1 },
+];
+
 /** Upper case, no spaces: how codes are compared. */
 export function normalizeEventCode(raw: unknown): string {
   return typeof raw === 'string' ? raw.replace(/\s+/g, '').toUpperCase() : '';
 }
 
-/** True when `raw` is any event's code, live or not (so checkout can say it has ended). */
+/**
+ * True when `raw` is any event's code or secret code, live or not (so checkout can say it has
+ * ended).
+ */
 export function isEventCode(raw: unknown): boolean {
   const code = normalizeEventCode(raw);
-  return EVENTS.some((event) => event.code === code);
+  return (
+    EVENTS.some((event) => event.code === code) ||
+    SECRET_CODES.some((secret) => secret.code === code)
+  );
 }
 
-/** The live event `raw` is the code of, or null when it is no code or its event isn't on now. */
+/** What a code is worth: the event's 10% for 5 orders, or a secret code's own terms. */
+export function eventCodeTerms(raw: unknown): {
+  percent: number;
+  maxUses: number;
+} {
+  const secret = SECRET_CODES.find((s) => s.code === normalizeEventCode(raw));
+  return secret
+    ? { percent: secret.percent, maxUses: secret.maxUses }
+    : { percent: EVENT_PERCENT, maxUses: EVENT_MAX_USES };
+}
+
+/**
+ * The live event `raw` is the code (or a secret code) of, or null when it is no code or its event
+ * isn't on now.
+ */
 export function liveEventForCode(
   raw: unknown,
   now: number = Date.now(),
 ): LiveEvent | null {
   const live = liveEvent(now);
-  return live && live.event.code === normalizeEventCode(raw) ? live : null;
+  if (!live) return null;
+  const code = normalizeEventCode(raw);
+  if (live.event.code === code) return live;
+  return SECRET_CODES.some((s) => s.code === code && s.event === live.event.id)
+    ? live
+    : null;
 }

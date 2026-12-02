@@ -1,6 +1,5 @@
 import {
-  EVENT_MAX_USES,
-  EVENT_PERCENT,
+  eventCodeTerms,
   isEventCode,
   liveEventForCode,
   normalizeEventCode,
@@ -18,7 +17,7 @@ export type EventCodeStatus =
 
 /**
  * Whether `raw`, typed in the checkout code box, gets this customer the live event's discount
- * (src/contracts/events.ts). Null when it isn't an event code at all, so the caller treats it as
+ * (src/contracts/events.ts), or a secret code's (SANTA15: 15%, once). Null when it isn't an event code at all, so the caller treats it as
  * a creator code. Uses are counted in the database (event_code_uses): paid orders plus checkouts
  * still open, since the event started, so two tabs can't take a sixth use.
  */
@@ -45,10 +44,15 @@ export async function eventCodeStatus(
   });
   if (uses.error || typeof uses.data !== 'number')
     return { ok: false, reason: 'Could not check the code. Try again.' };
-  if (uses.data >= EVENT_MAX_USES)
+  // the event's code: 10% for 5 orders; a secret code (SANTA15) has its own terms
+  const { percent, maxUses } = eventCodeTerms(code);
+  if (uses.data >= maxUses)
     return {
       ok: false,
-      reason: `You’ve used ${code} on ${EVENT_MAX_USES} orders already. Thanks for playing!`,
+      reason:
+        maxUses === 1
+          ? `You’ve already used ${code}. Thanks for playing!`
+          : `You’ve used ${code} on ${maxUses} orders already. Thanks for playing!`,
     };
-  return { ok: true, live, code, percent: EVENT_PERCENT };
+  return { ok: true, live, code, percent };
 }

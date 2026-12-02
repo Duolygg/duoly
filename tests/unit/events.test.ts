@@ -3,12 +3,14 @@ import {
   EVENTS,
   blackFriday,
   easterSunday,
+  eventCodeTerms,
   isEventCode,
   liveEvent,
   liveEventForCode,
   windowOf,
 } from '../../src/contracts/events';
 import { applyOrderDiscounts } from '../../src/server/pro/discounts';
+import { eventCodeStatus } from '../../src/server/events/code';
 
 const vienna = (ms: number) =>
   new Date(ms).toLocaleString('en-GB', { timeZone: 'Europe/Vienna' });
@@ -88,5 +90,37 @@ describe('seasonal events', () => {
       applyOrderDiscounts(built, { pro: false, creator: true, event }, 10)
         .discountKind,
     ).toBe('creator');
+  });
+
+  it('SANTA15: 15% once, only while Christmas is on', async () => {
+    const dec = at('2026-12-10T12:00:00Z');
+    expect(isEventCode('santa15')).toBe(true);
+    expect(eventCodeTerms('SANTA15')).toEqual({ percent: 15, maxUses: 1 });
+    expect(eventCodeTerms('XMAS10')).toEqual({ percent: 10, maxUses: 5 });
+    expect(liveEventForCode('SANTA15', dec)?.event.id).toBe('christmas');
+    expect(liveEventForCode('SANTA15', at('2027-01-03T12:00:00Z'))).toBeNull();
+    const rpc = (count: number) => () =>
+      Promise.resolve({ data: count, error: null });
+    const fresh = await eventCodeStatus(rpc(0), 'u1', 'santa15', false, dec);
+    expect(fresh).toMatchObject({ ok: true, code: 'SANTA15', percent: 15 });
+    const used = await eventCodeStatus(rpc(1), 'u1', 'SANTA15', false, dec);
+    expect(used).toMatchObject({ ok: false });
+    const late = await eventCodeStatus(
+      rpc(0),
+      'u1',
+      'SANTA15',
+      false,
+      at('2027-01-03T12:00:00Z'),
+    );
+    expect(late).toMatchObject({ ok: false });
+    // 15% beats PRO's 10%, and still never stacks with it
+    const santa = applyOrderDiscounts(
+      { row: { amount_eur_cents: 2000 } },
+      { pro: true, creator: false, event: { code: 'SANTA15', percent: 15 } },
+      10,
+    );
+    expect(santa.discountKind).toBe('event');
+    expect(santa.row.amount_eur_cents).toBe(1700);
+    expect(santa.row.pro_discount_cents).toBeUndefined();
   });
 });
