@@ -713,6 +713,12 @@ export default class Home extends React.Component {
           online: this.props.stats
             ? String(this.props.stats.onlineByGame[x.id] || 0)
             : '',
+          // On call (owner decision 2026-12-02): real teammates for this game who get the Discord
+          // order post. Shown on the card only while nobody is online for it.
+          onCall:
+            this.props.stats && this.props.stats.onCallByGame
+              ? Number(this.props.stats.onCallByGame[x.id] || 0)
+              : 0,
           // services, bundles and units per game come from lib/catalog.js, ranks and rank prices from lib/ranks.js
           ...servicesFor(x.id),
         }))
@@ -720,7 +726,8 @@ export default class Home extends React.Component {
         .sort(
           (a, b) =>
             Number(String(b.online).replace(/\D/g, '')) -
-            Number(String(a.online).replace(/\D/g, '')),
+              Number(String(a.online).replace(/\D/g, '')) ||
+            b.onCall - a.onCall,
         )
         // Social is not a game: always last, as a full-width card under the games
         .sort((a, b) => Number(a.id === 'social') - Number(b.id === 'social'))
@@ -801,6 +808,7 @@ export default class Home extends React.Component {
         name: x.name,
         img: x.img,
         online: x.online,
+        onCall: x.onCall,
         tagline: social
           ? 'Chat, watch, game, study or sing along with a Gamer Girl'
           : '',
@@ -1026,13 +1034,29 @@ export default class Home extends React.Component {
           ? st.rating.toFixed(1)
           : null,
       sessions: st && st.sessions > 0 ? compact(st.sessions) : null,
+      // While nobody is online the globe shows who is on call instead of four zeros.
+      onCallMode: Boolean(
+        st &&
+        st.onCallByRegion &&
+        Number(this.props.onlineNow || 0) === 0 &&
+        st.onCall > 0,
+      ),
+      onCall: st && st.onCall ? st.onCall : 0,
       regions: st
-        ? [
-            ['Europe', st.onlineByRegion.eu],
-            ['North America', st.onlineByRegion.na],
-            ['Asia and Oceania', st.onlineByRegion.ao],
-            ['South America', st.onlineByRegion.sa],
-          ]
+        ? (() => {
+            const r =
+              Number(this.props.onlineNow || 0) === 0 &&
+              st.onCall > 0 &&
+              st.onCallByRegion
+                ? st.onCallByRegion
+                : st.onlineByRegion;
+            return [
+              ['Europe', r.eu],
+              ['North America', r.na],
+              ['Asia and Oceania', r.ao],
+              ['South America', r.sa],
+            ];
+          })()
         : [],
     };
     const gameOnline = Number(g.online || 0);
@@ -1044,9 +1068,15 @@ export default class Home extends React.Component {
           ' online for ' +
           g.name +
           ' right now. Book now and the first free teammate takes your order.'
-        : 'Nobody is online for ' +
-          g.name +
-          ' right now. You can still book: if nobody takes it within 5 minutes, you pay nothing.';
+        : g.onCall
+          ? g.onCall +
+            (g.onCall === 1 ? ' teammate is' : ' teammates are') +
+            ' on call for ' +
+            g.name +
+            '. Book now and one of them picks up your order. If nobody takes it within 5 minutes, you pay nothing.'
+          : 'Nobody is online for ' +
+            g.name +
+            ' right now. You can still book: if nobody takes it within 5 minutes, you pay nothing.';
 
     const imgOf = (id) => all.find((x) => x.id === id).img;
     const nameOf = (id) => all.find((x) => x.id === id).name;
@@ -1488,7 +1518,13 @@ export default class Home extends React.Component {
       qtys,
       toggles,
       pays,
-      game: { id: g.id, name: g.name, img: g.img, online: g.online },
+      game: {
+        id: g.id,
+        name: g.name,
+        img: g.img,
+        online: g.online,
+        onCall: g.onCall,
+      },
       sel: { title: s.bundle || sel.title, tier: sel.tier },
       rank,
       ranked,
@@ -3287,11 +3323,19 @@ export default class Home extends React.Component {
                             color: '#8E84AB',
                           }}
                         >
-                          <span
-                            className="dl-online"
-                            style={{ animationDelay: g.dotDelay }}
-                          />
-                          {g.online !== '' ? g.online + ' online' : ''}
+                          {g.online === '' ||
+                          (Number(g.online) === 0 && !g.onCall) ? null : (
+                            <span
+                              className="dl-online"
+                              style={{ animationDelay: g.dotDelay }}
+                            />
+                          )}
+                          {g.online === '' ||
+                          (Number(g.online) === 0 && !g.onCall)
+                            ? ''
+                            : Number(g.online) > 0
+                              ? g.online + ' online'
+                              : g.onCall + ' on call'}
                           {g.tagline ? (
                             <span className="dl-tagline">· {g.tagline}</span>
                           ) : null}
@@ -4856,7 +4900,7 @@ export default class Home extends React.Component {
                         animation: 'dlpulse 1.6s ease-in-out infinite',
                       }}
                     />
-                    Live right now
+                    {v.stat.onCallMode ? 'On call now' : 'Live right now'}
                   </div>
                   <h2
                     id="globe-h"
@@ -4871,11 +4915,17 @@ export default class Home extends React.Component {
                       color: '#FFFFFF',
                     }}
                   >
-                    {Number(this.props.onlineNow || 0).toLocaleString('en-US')}{' '}
-                    {Number(this.props.onlineNow || 0) === 1
-                      ? 'teammate'
-                      : 'teammates'}{' '}
-                    online, all over the world.
+                    {v.stat.onCallMode
+                      ? v.stat.onCall.toLocaleString('en-US') +
+                        (v.stat.onCall === 1 ? ' teammate' : ' teammates') +
+                        ' on call, all over the world.'
+                      : Number(this.props.onlineNow || 0).toLocaleString(
+                          'en-US',
+                        ) +
+                        (Number(this.props.onlineNow || 0) === 1
+                          ? ' teammate'
+                          : ' teammates') +
+                        ' online, all over the world.'}
                   </h2>
                   <p
                     style={{

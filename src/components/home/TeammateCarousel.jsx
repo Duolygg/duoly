@@ -108,7 +108,9 @@ export default function TeammateCarousel({ crew, game, onlineText }) {
             <span className="tc-live-dot" />
             {online
               ? online + ' online for ' + game.name
-              : 'Nobody online for ' + game.name + ' right now'}
+              : game.onCall
+                ? game.onCall + ' on call for ' + game.name
+                : 'Nobody online for ' + game.name + ' right now'}
           </span>
         ) : null}
       </div>

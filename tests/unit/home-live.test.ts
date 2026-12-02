@@ -153,10 +153,26 @@ describe('home live: real figures (ledger #43)', () => {
     ).toEqual({
       onlineByGame: { lol: 2, val: 0 },
       onlineByRegion: { eu: 2, na: 0, ao: 0, sa: 0 },
+      onCall: 0,
+      onCallByGame: {},
+      onCallByRegion: { eu: 0, na: 0, ao: 0, sa: 0 },
       sessions: 1500,
       reviews: 3,
       rating: 4.7,
       matchSeconds: 84,
+    });
+    expect(
+      mapHomeStats({
+        sessions: 0,
+        reviews: 0,
+        onCall: 25,
+        onCallByGame: { lol: 24, val: 2, xx: 4, cs2: -1 },
+        onCallByRegion: { eu: 14, na: 1, ao: 3, sa: 'x' },
+      }),
+    ).toMatchObject({
+      onCall: 25,
+      onCallByGame: { lol: 24, val: 2 },
+      onCallByRegion: { eu: 14, na: 1, ao: 3, sa: 0 },
     });
     expect(mapHomeStats(null)).toBeNull();
     expect(mapHomeStats({ sessions: 'a', reviews: 0 })).toBeNull();
@@ -244,6 +260,46 @@ describe('home live: Home.jsx ticker render', () => {
     expect(html).toContain('4.8 / 5');
     expect(html).toContain('1.2k');
     expect(html).toContain('3 online');
+  });
+
+  it('shows real on call figures instead of zeros while nobody is online', () => {
+    const stats = {
+      onlineByGame: { lol: 0, val: 0 },
+      onlineByRegion: { eu: 0, na: 0, ao: 0, sa: 0 },
+      onCall: 25,
+      onCallByGame: { lol: 24, val: 2 },
+      onCallByRegion: { eu: 14, na: 1, ao: 3, sa: 2 },
+      sessions: 0,
+      reviews: 0,
+      rating: null,
+      matchSeconds: null,
+    };
+    const html = renderToStaticMarkup(
+      React.createElement(Home, { onlineNow: 0, recentMatches: [], stats }),
+    );
+    expect(html).toContain('24 on call');
+    expect(html).toContain('2 on call');
+    expect(html).toContain('25 teammates on call, all over the world.');
+    expect(html).toContain('On call now');
+    expect(html).toContain('24 on call for League of Legends');
+    expect(html).not.toContain('0 teammates online');
+    expect(html).not.toMatch(/>0 online/);
+    // As soon as someone is online, the live figures come back.
+    const live = renderToStaticMarkup(
+      React.createElement(Home, {
+        onlineNow: 1,
+        recentMatches: [],
+        stats: {
+          ...stats,
+          onlineByGame: { lol: 1, val: 0 },
+          onlineByRegion: { eu: 1, na: 0, ao: 0, sa: 0 },
+        },
+      }),
+    );
+    expect(live).toContain('1 online');
+    expect(live).toContain('1 teammate online, all over the world.');
+    expect(live).toContain('Live right now');
+    expect(live).toContain('2 on call');
   });
 
   it('replaces the samples with real matches, repeated to fill the strip, with the rating', () => {
