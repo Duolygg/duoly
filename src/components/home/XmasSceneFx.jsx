@@ -227,6 +227,18 @@ export default function XmasSceneFx({ posX, posY, className = '' }) {
           />
         ))}
       </div>
+      {/* Santa's sleigh crosses the sky every 30 s, leaving a trail of sparkles; it flies across
+          the whole scene, not tied to a spot in the picture */}
+      <span className="xfx-sleigh">
+        <img
+          src="/assets/events/sleigh.svg"
+          alt=""
+          width="230"
+          height="70"
+          loading="lazy"
+          decoding="async"
+        />
+      </span>
       <canvas ref={canvas} className="xfx-snow" />
     </div>
   );

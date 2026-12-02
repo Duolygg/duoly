@@ -8,6 +8,7 @@ import React from 'react';
 import { GAME } from '../../design-reference/lib/games';
 import { flagSrc } from '../../design-reference/lib/countries';
 import { maskName } from './Testimonials';
+import XmasWear from './XmasWear';
 
 // Placeholder quotes (2026-11-03), shown until real reviews are passed in. Not real customers.
 // Every one names Duoly, and neighbouring quotes are different games.
@@ -206,15 +207,21 @@ export default function HeroQuotes({ items }) {
             onAnimationEnd={next(i)}
           >
             {t.avatar ? (
-              <BundledImage
-                className="hq-avatar"
-                src={t.avatar}
-                alt=""
-                width="40"
-                height="40"
-                loading="lazy"
-                decoding="async"
-              />
+              // our mascot avatars dress up for Christmas (XmasWear.jsx); real photos stay as they are
+              <span className="xw-wrap">
+                <BundledImage
+                  className="hq-avatar"
+                  src={t.avatar}
+                  alt=""
+                  width="40"
+                  height="40"
+                  loading="lazy"
+                  decoding="async"
+                />
+                {t.avatar.includes('/assets/avatars/avatar-') ? (
+                  <XmasWear />
+                ) : null}
+              </span>
             ) : null}
             <div className="hq-body">
               <span className="hq-stars">

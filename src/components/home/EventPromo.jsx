@@ -3,6 +3,7 @@
 // itself on the right. Same idea as the bar at the top (EventBanner.jsx), placed where people
 // are deciding what to book. Styles: event-banner.css (ep-*), linked by pages/index.astro.
 import React from 'react';
+import { xmasBurst } from './xmasBurst';
 import {
   EVENT_MAX_USES,
   EVENT_PERCENT,
@@ -25,12 +26,14 @@ export default function EventPromo() {
   if (!live) return null;
   const { event } = live;
   const [small, big] = TITLE[event.id];
-  const copy = async () => {
+  const copy = async (e) => {
+    // at Christmas the button bursts into snowflakes
+    xmasBurst(e && e.currentTarget);
     try {
       await navigator.clipboard.writeText(event.code);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
-    } catch (e) {}
+    } catch (err) {}
   };
   return (
     <aside

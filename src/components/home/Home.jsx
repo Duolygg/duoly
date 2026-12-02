@@ -31,6 +31,8 @@ import PaymentMethods from './PaymentMethods';
 import EventBanner from './EventBanner';
 import EventPromo from './EventPromo';
 import XmasSceneFx from './XmasSceneFx';
+import XmasSanta from './XmasSanta';
+import XmasWear from './XmasWear';
 import { xmasBurst } from './xmasBurst';
 import { liveEvent } from '../../contracts/events';
 import QueuePreview from './QueuePreview';
@@ -2683,20 +2685,25 @@ export default class Home extends React.Component {
                 >
                   {['avatar-1', 'avatar-2', 'avatar-3', 'avatar-5'].map(
                     (av, i) => (
-                      <BundledImage
+                      <span
                         key={av}
-                        src={'/assets/avatars/' + av + '.png'}
-                        alt=""
-                        width="28"
-                        height="28"
-                        style={{
-                          width: '28px',
-                          height: '28px',
-                          marginLeft: i ? '-8px' : '0',
-                          borderRadius: '50%',
-                          display: 'block',
-                        }}
-                      />
+                        className="xw-wrap"
+                        style={{ marginLeft: i ? '-8px' : '0' }}
+                      >
+                        <BundledImage
+                          src={'/assets/avatars/' + av + '.png'}
+                          alt=""
+                          width="28"
+                          height="28"
+                          style={{
+                            width: '28px',
+                            height: '28px',
+                            borderRadius: '50%',
+                            display: 'block',
+                          }}
+                        />
+                        <XmasWear />
+                      </span>
                     ),
                   )}
                 </span>
@@ -3182,6 +3189,10 @@ export default class Home extends React.Component {
                       title={g.name}
                       style={css(g.style)}
                     >
+                      {/* at Christmas snow piles up on the card and shakes off on hover (event-banner.css xs-pile) */}
+                      {liveEvent()?.event.id === 'christmas' ? (
+                        <span className="xs-pile" aria-hidden="true" />
+                      ) : null}
                       {/* selected: highlighted card plus a check badge on the icon (no radio column, so names fit on one line) */}
                       <span
                         className="dl-gcard-icon"
@@ -4382,6 +4393,8 @@ export default class Home extends React.Component {
                     gap: '18px',
                   }}
                 >
+                  {/* at Christmas, Santa's little snowy scene (XmasSanta.jsx) */}
+                  {liveEvent()?.event.id === 'christmas' ? <XmasSanta /> : null}
                   <div
                     style={{
                       display: 'flex',
@@ -5174,6 +5187,7 @@ export default class Home extends React.Component {
                       <React.Fragment key={$index}>
                         <div style={css(p.wrap)}>
                           <span style={css(p.avatar)}>
+                            <XmasWear />
                             <BundledImage
                               src={p.av}
                               alt=""
@@ -6751,6 +6765,9 @@ export default class Home extends React.Component {
               boxShadow: '0 18px 50px rgba(0, 0, 0, .6)',
             }}
           >
+            {liveEvent()?.event.id === 'christmas' ? (
+              <span className="xs-pile xs-pile-bar" aria-hidden="true" />
+            ) : null}
             <>
               <div
                 className="dl-bar-info"

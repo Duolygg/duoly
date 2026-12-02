@@ -14,6 +14,8 @@ import { isDiscordInvite } from '../../site/nav';
 import DiscordInvite from '../chat/DiscordInvite';
 import FavoriteHeart from './FavoriteHeart';
 import BundledImage from '../shared/BundledImage';
+import { liveEvent } from '../../contracts/events';
+import XmasUnwrap from './XmasUnwrap';
 
 // same palette as QueueRoom.jsx
 const DISPLAY = "'Bricolage Grotesque', 'Bricolage Fallback', sans-serif";
@@ -81,6 +83,7 @@ export default function MatchStage({
   const first = (n) => String(n || '').split(' ')[0];
   const face = CANDIDATES[cycle % CANDIDATES.length];
   const tone = matched ? GREEN : cancelled ? DIM : ACCENT;
+  const xmas = liveEvent()?.event.id === 'christmas';
 
   const player = (kind) => {
     const isYou = kind === 'you';
@@ -357,6 +360,11 @@ export default function MatchStage({
             </span>
           </span>
         </div>
+        {/* Christmas: the teammate arrives as a present that unwraps (XmasUnwrap.jsx), once per
+            match; a team's turns change the card, so only a single teammate gets it */}
+        {!isYou && burst > 0 && crew.length <= 1 && xmas ? (
+          <XmasUnwrap key={burst} />
+        ) : null}
       </div>
     );
   };

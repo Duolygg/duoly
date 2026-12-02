@@ -1,5 +1,6 @@
 // A little burst of snowflakes and sparkles from a button (Christmas, src/contracts/events.ts):
-// the "Queue now" buttons call it on click. The flakes are drawn in a fixed layer over the page,
+// the "Queue now" and code "Copy" buttons call it on click. xmasHover (below) adds a few ice
+// crystals that drift off buttons and cards as the mouse moves onto them. The flakes are drawn in a fixed layer over the page,
 // fly out and fade in under a second, then remove themselves. Nothing happens outside Christmas.
 // It plays for everyone, whatever their system's reduce-motion setting (owner decision 2026-12-02).
 import { liveEvent } from '../../contracts/events';
@@ -90,4 +91,91 @@ export function xmasBurst(target) {
         if (--left === 0) layer.remove();
       });
   }
+}
+
+// the elements that give off ice crystals when the mouse moves onto them
+const HOVER =
+  'button, a.dl-btn, .dl-gcard, .dl-mode, [role="button"], .eb-copy, .ep-code';
+// a few small crystals rising off the top edge of an element, quick and light
+function crystals(target) {
+  const { document } = globalThis;
+  const r = target.getBoundingClientRect();
+  if (!r.width) return;
+  const layer = document.createElement('div');
+  layer.setAttribute('aria-hidden', 'true');
+  layer.style.cssText =
+    'position:fixed;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none';
+  document.body.appendChild(layer);
+  const count = 5;
+  let left = count;
+  for (let i = 0; i < count; i++) {
+    const c = document.createElement('span');
+    const x = r.left + r.width * (0.12 + Math.random() * 0.76);
+    const y = r.top + 2 + Math.random() * 6;
+    const size = 8 + Math.random() * 6;
+    c.textContent = i % 3 === 2 ? '✦' : '❄';
+    c.style.cssText =
+      'position:absolute;line-height:1;color:#ffffff;text-shadow:0 0 6px rgba(160,210,255,.95),0 0 12px rgba(214,187,255,.7);' +
+      'left:' +
+      x +
+      'px;top:' +
+      y +
+      'px;font-size:' +
+      size +
+      'px';
+    layer.appendChild(c);
+    const dx = (Math.random() - 0.5) * 30;
+    const dy = -(18 + Math.random() * 22);
+    c.animate(
+      [
+        {
+          transform: 'translate(-50%,-50%) scale(.2) rotate(0deg)',
+          opacity: 0,
+        },
+        {
+          transform: 'translate(-50%,-50%) scale(1) rotate(40deg)',
+          opacity: 1,
+          offset: 0.3,
+        },
+        {
+          transform:
+            'translate(calc(-50% + ' +
+            dx +
+            'px), calc(-50% + ' +
+            dy +
+            'px)) scale(.6) rotate(120deg)',
+          opacity: 0,
+        },
+      ],
+      {
+        duration: 700 + Math.random() * 300,
+        delay: i * 40,
+        easing: 'ease-out',
+        fill: 'backwards',
+      },
+    )
+      .finished.catch(() => {})
+      .then(() => {
+        if (--left === 0) layer.remove();
+      });
+  }
+}
+
+// Christmas only: ice crystals drift off buttons and cards as the mouse moves onto them (mouse
+// only, at most once a second per element). Returns a function that switches it off again.
+export function xmasHover() {
+  const { document } = globalThis;
+  if (!document || liveEvent()?.event.id !== 'christmas') return () => {};
+  const last = new WeakMap();
+  const over = (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const el = e.target.closest && e.target.closest(HOVER);
+    if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
+    const now = Date.now();
+    if (now - (last.get(el) || 0) < 1000) return;
+    last.set(el, now);
+    crystals(el);
+  };
+  document.addEventListener('pointerover', over);
+  return () => document.removeEventListener('pointerover', over);
 }
