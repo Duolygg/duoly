@@ -150,12 +150,19 @@ export default function XmasSceneFx({ posX, posY, className = '' }) {
       const W = box.clientWidth;
       const H = box.clientHeight;
       if (!W || !H) return setImg(null);
+      // a stylesheet can move the picture per screen size (--xfx-x / --xfx-y, 0..1), like the
+      // background-position of the picture this layer sits on
+      const css = globalThis.getComputedStyle(box);
+      const cx = parseFloat(css.getPropertyValue('--xfx-x'));
+      const cy = parseFloat(css.getPropertyValue('--xfx-y'));
+      const px = Number.isFinite(cx) ? cx : posX;
+      const py = Number.isFinite(cy) ? cy : posY;
       const s = Math.max(W / IMG_W, H / IMG_H);
       const dw = IMG_W * s;
       const dh = IMG_H * s;
       setImg({
-        left: (W - dw) * posX,
-        top: (H - dh) * posY,
+        left: (W - dw) * px,
+        top: (H - dh) * py,
         width: dw,
         height: dh,
       });

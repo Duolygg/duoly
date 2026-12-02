@@ -325,27 +325,74 @@
   --eb-fx: rgba(245, 197, 66, 0.7);
 }
 
+/* On a phone the banner is a compact two-row card: the offer on top, the code and the clock side
+   by side under it. It stays sticky, so it is kept to about 100 px. */
 @media (max-width: 720px) {
+  .eb {
+    margin: 10px 12px 0;
+    border-radius: 18px;
+    top: 69px;
+  }
   .eb-in {
-    padding: 14px 14px 16px;
-    gap: 12px;
+    padding: 10px 12px 11px;
+    gap: 9px 8px;
   }
   .eb-title {
-    flex-basis: 100%;
+    flex: 1 1 100%;
+    gap: 10px;
+  }
+  .eb-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 18px;
+  }
+  .eb-name {
+    font-size: 16px;
+  }
+  .eb-tag {
+    display: none;
   }
   .eb-code {
     flex: 1 1 auto;
+    min-width: 0;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 4px 4px 10px;
+    border-radius: 11px;
+  }
+  .eb-code-label {
+    display: none;
   }
   .eb-code-value {
-    font-size: 15px;
+    font-size: 14px;
+  }
+  .eb-copy {
+    min-width: 0;
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
   }
   .eb-clock {
-    flex: 1 1 100%;
-    justify-content: flex-start;
+    flex: none;
+    gap: 3px;
+  }
+  .eb-sep {
+    display: none;
   }
   .eb-unit {
-    min-width: 0;
-    flex: 1;
+    min-width: 34px;
+    padding: 5px 2px 4px;
+    border-radius: 9px;
+  }
+  .eb-unit b {
+    font-size: 15px;
+  }
+  .eb-unit small {
+    margin-top: 2px;
+    font-size: 7.5px;
+    letter-spacing: 0.04em;
   }
 }
 
@@ -715,8 +762,21 @@
   min-height: 440px;
 }
 @media (max-width: 900px) {
+  /* on a phone the scene sits behind the top of the page only (header, banner, headline) and
+     fades out above the card, sized so the picture is never blown up past its own pixels; it
+     shows the snowy cottage, the card below shows the mascots */
   .hero-xmas::before {
-    display: none;
+    bottom: auto;
+    height: calc(var(--hero-xmas-top, 165px) + 600px);
+    background:
+      linear-gradient(0deg, #090414 0%, rgba(9, 4, 20, 0) 34%),
+      linear-gradient(
+        180deg,
+        rgba(9, 4, 20, 0.5) 0%,
+        rgba(9, 4, 20, 0.3) 35%,
+        rgba(9, 4, 20, 0.62) 70%
+      ),
+      url('/assets/events/christmas-hero-1774.webp') 44% 100% / cover no-repeat;
   }
   .hero-xmas-art {
     min-height: 0;
@@ -744,8 +804,8 @@ header.hdr-xmas {
     border-color 0.25s ease,
     backdrop-filter 0.25s ease;
 }
-/* only where the scene reaches the top of the page; on a phone the header stays as it is */
-@media (min-width: 901px) {
+/* see-through at every size: the scene reaches the top of the page on a phone too */
+@media all {
   header.hdr-xmas:not(.is-scrolled) {
     /* a soft dark fade instead of the solid bar: the scene shows, the menu stays readable */
     background: linear-gradient(
@@ -819,8 +879,14 @@ header.hdr-xmas {
   display: none;
 }
 @media (max-width: 900px) {
+  /* placed exactly like the phone picture above (XmasSceneFx reads --xfx-x / --xfx-y) */
   .hero-xmas-fx {
-    display: none;
+    bottom: auto;
+    height: calc(var(--hero-xmas-top, 165px) + 600px);
+    --xfx-x: 0.44;
+    --xfx-y: 1;
+    -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 34%);
+    mask-image: linear-gradient(0deg, transparent 0%, #000 34%);
   }
   .xfx-card {
     display: block;
