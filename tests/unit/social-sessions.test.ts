@@ -35,6 +35,10 @@ describe('Social sessions', () => {
       'watch',
       'sleep',
       'karaoke',
+      'study',
+      'hype',
+      'language',
+      'advice',
     ]);
     for (const m of modes) {
       expect(m.cat).toBe('gg');

@@ -1,0 +1,341 @@
+/*
+ * The footer's Vienna card at Christmas (SiteFooter.jsx XmasCard): a night sky with a red glow
+ * behind the flag and a green one behind the clock, fairy lights along the top, slow snowfall,
+ * a snowdrift along the bottom, the flag in a Santa hat and a countdown to Christmas Eve.
+ */
+.fx-card {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 40px;
+  padding: 44px 36px 40px;
+  border-radius: 26px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      420px 220px at 8% 55%,
+      rgba(214, 40, 64, 0.26),
+      transparent 70%
+    ),
+    radial-gradient(
+      380px 220px at 92% 50%,
+      rgba(46, 170, 110, 0.2),
+      transparent 70%
+    ),
+    radial-gradient(
+      600px 200px at 50% -10%,
+      rgba(255, 214, 140, 0.08),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #170d2b 0%, #120b22 60%, #150c26 100%);
+  border: 1px solid rgba(255, 214, 140, 0.16);
+  box-shadow:
+    0 24px 60px rgba(8, 3, 20, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* snowfall */
+.fx-snow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.fx-snow i {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+  animation: fx-fall linear infinite;
+}
+@keyframes fx-fall {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate(var(--fx-drift, 10px), 110px);
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(0, 230px);
+    opacity: 0;
+  }
+}
+
+/* fairy lights along the top edge */
+.fx-lights {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 0;
+  height: 30px;
+  pointer-events: none;
+}
+.fx-lights svg {
+  display: block;
+  width: 100%;
+  height: 24px;
+  overflow: visible;
+}
+.fx-lights path {
+  fill: none;
+  stroke: #5d4e7c;
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+.fx-bulb {
+  position: absolute;
+  top: 12px;
+  width: 9px;
+  height: 13px;
+  margin-left: -4.5px;
+  border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
+  background: var(--fx-c);
+  box-shadow:
+    0 0 10px 2px var(--fx-glow),
+    0 0 22px 4px var(--fx-glow);
+  animation: fx-twinkle 1.8s ease-in-out infinite alternate;
+}
+.fx-bulb::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: -3px;
+  width: 5px;
+  height: 4px;
+  border-radius: 1px;
+  background: #5b4d72;
+}
+.fx-bulb::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.75);
+}
+.fx-r {
+  --fx-c: #ff4a5e;
+  --fx-glow: rgba(255, 74, 94, 0.55);
+}
+.fx-g {
+  --fx-c: #3ee08f;
+  --fx-glow: rgba(62, 224, 143, 0.5);
+}
+.fx-y {
+  --fx-c: #ffd257;
+  --fx-glow: rgba(255, 210, 87, 0.55);
+}
+.fx-b {
+  --fx-c: #6fb8ff;
+  --fx-glow: rgba(111, 184, 255, 0.5);
+}
+@keyframes fx-twinkle {
+  from {
+    opacity: 1;
+    filter: brightness(1.1);
+  }
+  to {
+    opacity: 0.55;
+    filter: brightness(0.75);
+    box-shadow: 0 0 4px 1px var(--fx-glow);
+  }
+}
+
+/* a soft snowdrift along the bottom edge */
+.fx-drift {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: -1;
+  width: 100%;
+  height: 26px;
+  pointer-events: none;
+}
+.fx-drift path {
+  fill: rgba(236, 232, 255, 0.1);
+}
+
+.fx-main {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.fx-flag {
+  position: relative;
+  flex: 0 0 auto;
+  width: 68px;
+  height: 68px;
+}
+.fx-flag > img:first-child {
+  display: block;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  box-shadow: 0 10px 30px rgba(200, 16, 46, 0.45);
+}
+.fx-hat {
+  position: absolute;
+  left: 2%;
+  top: -50%;
+  width: 86%;
+  height: auto;
+  max-width: none;
+  /* worn on top like the mascots' hats, tipped to the left like the logo's (globals.css .santa-hat) */
+  transform: rotate(-12deg) scaleX(-1);
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+.fx-copy {
+  min-width: 0;
+}
+.fx-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px 4px 9px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #ffdf9a;
+  background: rgba(255, 214, 140, 0.1);
+  border: 1px solid rgba(255, 214, 140, 0.22);
+}
+.fx-kicker svg {
+  fill: none;
+  stroke: #ffdf9a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fx-line {
+  margin: 10px 0 0;
+  font-family: 'Bricolage Grotesque', 'Bricolage Fallback', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  color: #fff;
+  text-wrap: balance;
+}
+.fx-line span {
+  background: linear-gradient(90deg, #ff6b7d, #ffd257 55%, #3ee08f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.fx-sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #a79dc4;
+}
+
+.fx-clock {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 30px;
+  border-left: 1px solid rgba(255, 214, 140, 0.16);
+}
+.fx-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8e84ab;
+}
+.fx-time {
+  font-family: 'Bricolage Grotesque', 'Bricolage Fallback', sans-serif;
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 24px rgba(255, 214, 140, 0.25);
+}
+.fx-time span {
+  color: #c9bfe6;
+}
+.fx-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #a79dc4;
+}
+.fx-status > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.fx-count {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  padding: 5px 11px 5px 7px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(
+    90deg,
+    rgba(214, 40, 64, 0.35),
+    rgba(46, 170, 110, 0.3)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.fx-count img {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 720px) {
+  .fx-card {
+    padding: 52px 22px 34px;
+  }
+  .fx-main {
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .fx-flag,
+  .fx-flag > img:first-child {
+    width: 54px;
+    height: 54px;
+  }
+  .fx-line {
+    font-size: 20px;
+  }
+  .fx-clock {
+    width: 100%;
+    padding: 20px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 214, 140, 0.16);
+  }
+  .fx-time {
+    font-size: 40px;
+  }
+}

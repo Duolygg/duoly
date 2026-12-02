@@ -943,6 +943,16 @@ header.hdr-xmas {
   animation: xsf-fly 10s linear forwards;
   -webkit-tap-highlight-color: transparent;
 }
+/* a bigger, invisible catch area around him, and he holds still while the pointer is on him */
+.xsf-sleigh::after {
+  content: '';
+  position: absolute;
+  inset: -28px -20px;
+}
+.xsf-sleigh:hover,
+.xsf-sleigh:focus-visible {
+  animation-play-state: paused;
+}
 .xsf-sleigh:hover .xsl,
 .xsf-sleigh:focus-visible .xsl {
   filter: drop-shadow(0 0 14px rgba(255, 210, 120, 0.85));

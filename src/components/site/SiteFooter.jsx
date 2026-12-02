@@ -3,6 +3,7 @@ import { FOOTER_COLUMNS } from '../../site/nav';
 import { GAME_OWNERS_TEXT } from '../../design-reference/lib/games';
 import BundledImage from '../shared/BundledImage';
 import { liveEvent } from '../../contracts/events';
+import './site-footer-xmas.css';
 
 // The one footer for every page (Fabian 2026-10-30): the homepage design with "Made in Vienna",
 // the live Vienna clock and the link columns. Home.jsx and SiteLayout.astro both render this, so
@@ -40,6 +41,153 @@ export function viennaClock(now) {
       : 'Team’s asleep, support still live 24/7',
     dot: awake ? '#5EEAA8' : '#F0A6FF',
   };
+}
+
+// Christmas: how far Christmas Eve is, in Vienna's calendar. Null before the first tick and outside
+// December, so the server render and the first client render match.
+export function xmasCountdown(now) {
+  if (!now) return null;
+  const p = {};
+  new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Vienna',
+    month: 'numeric',
+    day: 'numeric',
+  })
+    .formatToParts(new Date(now))
+    .forEach((x) => {
+      p[x.type] = x.value;
+    });
+  const month = parseInt(p.month, 10);
+  const day = parseInt(p.day, 10);
+  if (month !== 12 || day > 26) return null;
+  if (day < 23) return 24 - day + ' days to Christmas Eve';
+  if (day === 23) return 'Christmas Eve is tomorrow';
+  if (day === 24) return 'It’s Christmas Eve';
+  return 'Merry Christmas';
+}
+
+// where the fairy lights hang: one bulb at the bottom of each dip of the wire
+const BULBS = ['r', 'g', 'y', 'b', 'r', 'y', 'g', 'b', 'r', 'g', 'y', 'b'];
+// the snowfall: left %, size px, fall s, delay s, drift px
+const FLAKES = [
+  [4, 3, 9, 0, 10],
+  [11, 2, 12, 4, 8],
+  [19, 4, 10, 2, 14],
+  [27, 2, 13, 7, 6],
+  [34, 3, 11, 1, 12],
+  [42, 2, 9, 5, 9],
+  [51, 3, 12, 3, 11],
+  [58, 2, 10, 8, 7],
+  [66, 4, 13, 2, 15],
+  [73, 2, 9, 6, 8],
+  [81, 3, 11, 0, 10],
+  [88, 2, 12, 4, 6],
+  [95, 3, 10, 7, 12],
+];
+const WIRE =
+  'M0 4' +
+  Array.from(
+    { length: 12 },
+    (_, i) => ' Q' + (i * 100 + 50) + ' 22 ' + (i + 1) * 100 + ' 4',
+  ).join('');
+
+// The Christmas version of the Vienna card (styles: site-footer-xmas.css).
+function XmasCard({ clock, countdown }) {
+  return (
+    <div className="fx-card">
+      <div className="fx-snow" aria-hidden="true">
+        {FLAKES.map(([left, size, fall, delay, drift], i) => (
+          <i
+            key={i}
+            style={{
+              left: left + '%',
+              width: size + 'px',
+              height: size + 'px',
+              animationDuration: fall + 's',
+              animationDelay: -delay + 's',
+              '--fx-drift': drift + 'px',
+            }}
+          />
+        ))}
+      </div>
+      <div className="fx-lights" aria-hidden="true">
+        <svg viewBox="0 0 1200 24" preserveAspectRatio="none">
+          <path d={WIRE} />
+        </svg>
+        {BULBS.map((c, i) => (
+          <span
+            key={i}
+            className={'fx-bulb fx-' + c}
+            style={{
+              left: ((i * 100 + 50) / 12).toFixed(3) + '%',
+              animationDelay: (i % 4) * 0.45 + 's',
+            }}
+          />
+        ))}
+      </div>
+      <svg
+        className="fx-drift"
+        aria-hidden="true"
+        viewBox="0 0 1200 40"
+        preserveAspectRatio="none"
+      >
+        <path d="M0 40V26C90 14 170 30 260 22S430 8 520 20 690 34 790 22 960 10 1060 20 1160 28 1200 22V40Z" />
+      </svg>
+      <div className="fx-main">
+        <div className="fx-flag">
+          <img
+            src="/assets/flags/at.png"
+            alt="Austrian flag"
+            width="64"
+            height="64"
+          />
+          <img
+            className="fx-hat"
+            src="/assets/brand/santa-hat.svg"
+            alt=""
+            aria-hidden="true"
+          />
+        </div>
+        <div className="fx-copy">
+          <div className="fx-kicker">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24">
+              <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5M2.6 10.6l3.7.9-1.3 3.6M21.4 13.4l-3.7-.9 1.3-3.6M5 8.9 6.3 12.5 2.6 13.4M19 15.1l-1.3-3.6 3.7-.9" />
+            </svg>
+            Merry Christmas from Vienna
+          </div>
+          <p className="fx-line">
+            The Christkindlmarkt queue takes 20 minutes.{' '}
+            <span>Your duo takes 2.</span>
+          </p>
+          <p className="fx-sub">
+            Punsch in one hand, controller in the other. We’re here all through
+            the holidays.
+          </p>
+        </div>
+      </div>
+      <div className="fx-clock">
+        <span className="fx-label">Local time · Vienna</span>
+        <span className="fx-time">
+          {clock.hm}
+          <span>:{clock.s}</span>
+        </span>
+        <span className="fx-status">
+          <span style={{ background: clock.dot }} />
+          {clock.status}
+        </span>
+        {countdown ? (
+          <span className="fx-count">
+            <img
+              src="/assets/events/icons/christmas.svg"
+              alt=""
+              aria-hidden="true"
+            />
+            {countdown}
+          </span>
+        ) : null}
+      </div>
+    </div>
+  );
 }
 
 export default function SiteFooter({ bottomSpace = 64, topSpace = 0 }) {
@@ -84,6 +232,7 @@ export default function SiteFooter({ bottomSpace = 64, topSpace = 0 }) {
     };
   }, []);
   const clock = viennaClock(now);
+  const xmas = liveEvent()?.event.id === 'christmas';
   return (
     <footer
       ref={root}
@@ -100,139 +249,143 @@ export default function SiteFooter({ bottomSpace = 64, topSpace = 0 }) {
           padding: '40px 24px 0',
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '28px 40px',
-            padding: '28px 32px',
-            borderRadius: '26px',
-            background: '#120B22',
-            border: '1px solid rgba(196, 170, 255, .1)',
-          }}
-        >
+        {xmas ? (
+          <XmasCard clock={clock} countdown={xmasCountdown(now)} />
+        ) : (
           <div
             style={{
-              flex: '1 1 420px',
-              minWidth: '0',
               display: 'flex',
+              flexWrap: 'wrap',
               alignItems: 'center',
-              gap: '20px',
+              justifyContent: 'space-between',
+              gap: '28px 40px',
+              padding: '28px 32px',
+              borderRadius: '26px',
+              background: '#120B22',
+              border: '1px solid rgba(196, 170, 255, .1)',
             }}
           >
-            <img
-              src="/assets/flags/at.png"
-              alt="Austrian flag"
-              width="64"
-              height="64"
+            <div
               style={{
-                flex: '0 0 auto',
-                width: '64px',
-                height: '64px',
-                borderRadius: '50%',
-                display: 'block',
-                boxShadow: '0 10px 30px rgba(200, 16, 46, .35)',
-              }}
-            />
-            <div style={{ minWidth: '0' }}>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  fontSize: '13px',
-                  fontWeight: '600',
-                  color: '#F0A6FF',
-                  letterSpacing: '.02em',
-                }}
-              >
-                <svg
-                  aria-hidden="true"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    fill="#F0A6FF"
-                    d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"
-                  />
-                </svg>
-                Made in Vienna, Austria
-              </div>
-              <p
-                style={{
-                  margin: '6px 0 0',
-                  fontFamily:
-                    "'Bricolage Grotesque', 'Bricolage Fallback', sans-serif",
-                  fontSize: '22px',
-                  fontWeight: '700',
-                  letterSpacing: '-.02em',
-                  lineHeight: '1.25',
-                  color: '#FFFFFF',
-                }}
-              >
-                “Mozart took years to finish a symphony. You’ll be in a match in
-                2 minutes.”
-              </p>
-            </div>
-          </div>
-          <div
-            style={{
-              flex: '0 0 auto',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '4px',
-              paddingLeft: '28px',
-              borderLeft: '1px solid rgba(196, 170, 255, .12)',
-            }}
-          >
-            <span
-              style={{
-                fontSize: '12px',
-                fontWeight: '600',
-                letterSpacing: '.1em',
-                textTransform: 'uppercase',
-                color: '#8E84AB',
-              }}
-            >
-              Local time · Vienna
-            </span>
-            <span
-              style={{
-                fontFamily:
-                  "'Bricolage Grotesque', 'Bricolage Fallback', sans-serif",
-                fontSize: '44px',
-                fontWeight: '700',
-                letterSpacing: '-.03em',
-                lineHeight: '1',
-                color: '#FFFFFF',
-              }}
-            >
-              {clock.hm}:{clock.s}
-            </span>
-            <span
-              style={{
+                flex: '1 1 420px',
+                minWidth: '0',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '6px',
-                fontSize: '13px',
-                color: '#A79DC4',
+                gap: '20px',
+              }}
+            >
+              <img
+                src="/assets/flags/at.png"
+                alt="Austrian flag"
+                width="64"
+                height="64"
+                style={{
+                  flex: '0 0 auto',
+                  width: '64px',
+                  height: '64px',
+                  borderRadius: '50%',
+                  display: 'block',
+                  boxShadow: '0 10px 30px rgba(200, 16, 46, .35)',
+                }}
+              />
+              <div style={{ minWidth: '0' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    fontSize: '13px',
+                    fontWeight: '600',
+                    color: '#F0A6FF',
+                    letterSpacing: '.02em',
+                  }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      fill="#F0A6FF"
+                      d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"
+                    />
+                  </svg>
+                  Made in Vienna, Austria
+                </div>
+                <p
+                  style={{
+                    margin: '6px 0 0',
+                    fontFamily:
+                      "'Bricolage Grotesque', 'Bricolage Fallback', sans-serif",
+                    fontSize: '22px',
+                    fontWeight: '700',
+                    letterSpacing: '-.02em',
+                    lineHeight: '1.25',
+                    color: '#FFFFFF',
+                  }}
+                >
+                  “Mozart took years to finish a symphony. You’ll be in a match
+                  in 2 minutes.”
+                </p>
+              </div>
+            </div>
+            <div
+              style={{
+                flex: '0 0 auto',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '4px',
+                paddingLeft: '28px',
+                borderLeft: '1px solid rgba(196, 170, 255, .12)',
               }}
             >
               <span
                 style={{
-                  width: '7px',
-                  height: '7px',
-                  borderRadius: '50%',
-                  background: clock.dot,
+                  fontSize: '12px',
+                  fontWeight: '600',
+                  letterSpacing: '.1em',
+                  textTransform: 'uppercase',
+                  color: '#8E84AB',
                 }}
-              />
-              {clock.status}
-            </span>
+              >
+                Local time · Vienna
+              </span>
+              <span
+                style={{
+                  fontFamily:
+                    "'Bricolage Grotesque', 'Bricolage Fallback', sans-serif",
+                  fontSize: '44px',
+                  fontWeight: '700',
+                  letterSpacing: '-.03em',
+                  lineHeight: '1',
+                  color: '#FFFFFF',
+                }}
+              >
+                {clock.hm}:{clock.s}
+              </span>
+              <span
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontSize: '13px',
+                  color: '#A79DC4',
+                }}
+              >
+                <span
+                  style={{
+                    width: '7px',
+                    height: '7px',
+                    borderRadius: '50%',
+                    background: clock.dot,
+                  }}
+                />
+                {clock.status}
+              </span>
+            </div>
           </div>
-        </div>
+        )}
       </div>
       <div
         style={{

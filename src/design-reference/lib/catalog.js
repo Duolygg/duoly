@@ -332,7 +332,12 @@ export const CATALOG = {
       ['chat', 'gg', 'Just Chat', 'Verified Gamer Girl · voice', 'Talk about anything on voice: your day, games, music, whatever is on your mind. Relaxed and friendly, no game needed.', 12.99, { badge: 'Most picked', unit: 'hour' }],
       ['watch', 'gg', 'Watch Together', 'Verified Gamer Girl · Discord stream', 'Pick a movie, show or stream and watch it together on Discord, with commentary and reactions on voice.', 12.99, { unit: 'hour' }],
       ['sleep', 'gg', 'Sleep Call', 'Verified Gamer Girl · voice', 'Stay on a calm voice call while you wind down and fall asleep. Soft talk, then quiet company.', 12.99, { badge: 'Cozy', unit: 'hour' }],
-      ['karaoke', 'gg', 'Karaoke', 'Verified Gamer Girl · voice', 'Sing together or request songs she sings for you on voice. Bring your playlist or pick from hers.', 12.99, { badge: 'Fun', unit: 'hour' }]
+      ['karaoke', 'gg', 'Karaoke', 'Verified Gamer Girl · voice', 'Sing together or request songs she sings for you on voice. Bring your playlist or pick from hers.', 12.99, { badge: 'Fun', unit: 'hour' }],
+      // Owner 2026-12-02: four more ways to spend the hour.
+      ['study', 'gg', 'Study & Work Buddy', 'Verified Gamer Girl · voice', 'Get things done together on a call: set your goals, focus in quiet blocks and check in on the breaks. Homework, work or that thing you keep putting off.', 12.99, { badge: 'Focus', unit: 'hour' }],
+      ['hype', 'gg', 'Hype Partner', 'Verified Gamer Girl · voice or Discord stream', 'She watches your games or your stream and hypes you up: cheers every clutch, laughs off the throws and gets you through the tilt.', 12.99, { badge: 'Energy', unit: 'hour' }],
+      ['language', 'gg', 'Language Practice', 'Verified Gamer Girl · voice', 'Practise a language in a relaxed conversation at your own pace. She keeps it easy, helps when you get stuck and corrects you gently.', 12.99, { badge: 'Learn', unit: 'hour' }],
+      ['advice', 'gg', 'Advice Corner', 'Verified Gamer Girl · voice', 'A friendly second opinion from a girl’s point of view: outfits, gift ideas, what to text back. Honest, kind and no judgement.', 12.99, { badge: 'Real talk', unit: 'hour' }]
     ]
   }
 };

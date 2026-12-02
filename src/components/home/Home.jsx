@@ -802,7 +802,7 @@ export default class Home extends React.Component {
         img: x.img,
         online: x.online,
         tagline: social
-          ? 'Just chat, watch together, sleep call or karaoke with a Gamer Girl'
+          ? 'Chat, watch, game, study or sing along with a Gamer Girl'
           : '',
         active,
         pressed: active ? 'true' : 'false',

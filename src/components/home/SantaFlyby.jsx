@@ -15,8 +15,6 @@ const CHANCE = 1 / 8;
 // how long the visitor has to be looking at the sky before he comes, in ms
 const MIN_WAIT = 6000;
 const MAX_WAIT = 40000;
-// the flight itself (event-banner.css xsf-fly)
-const FLIGHT_MS = 10000;
 const SANTA = SECRET_CODES.find((s) => s.code === 'SANTA15');
 const CAUGHT_KEY = 'duoly:santa-caught';
 
@@ -62,7 +60,6 @@ export default function SantaFlyby() {
         if (done || !visible || document.hidden) return;
         done = true;
         setFlying(true);
-        setTimeout(() => setFlying(false), FLIGHT_MS + 200);
       }, wait);
     };
     // the sky strip must be on screen, below the sticky header and banner
@@ -94,7 +91,12 @@ export default function SantaFlyby() {
     return () => globalThis.document.removeEventListener('keydown', onKey);
   }, [open]);
 
+  // Caught on pointerdown, not click: he is moving, and a click needs the press and the release on
+  // him, which a quick flick or a tap on a phone can miss. Keyboard users still get click.
+  const caught = React.useRef(false);
   const catchSanta = (e) => {
+    if (caught.current) return;
+    caught.current = true;
     xmasBurst(e.currentTarget);
     setFlying(false);
     const again = storage(true) === 'yes';
@@ -126,7 +128,12 @@ export default function SantaFlyby() {
           <button
             type="button"
             className="xsf-sleigh"
+            onPointerDown={catchSanta}
             onClick={catchSanta}
+            // he leaves when his flight ends; it pauses while the pointer is on him
+            onAnimationEnd={(e) =>
+              e.animationName === 'xsf-fly' && setFlying(false)
+            }
             aria-label="Catch Santa’s sleigh"
           >
             <XmasSleigh />
