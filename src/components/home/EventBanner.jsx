@@ -10,14 +10,8 @@ import {
   liveEvent,
 } from '../../contracts/events';
 
-const ICON = {
-  christmas: '🎄',
-  newyear: '🎆',
-  valentine: '💘',
-  easter: '🐣',
-  halloween: '🎃',
-  blackfriday: '🛍️',
-};
+// each event's own drawn icon (public/assets/events/icons/<id>.svg)
+const icon = (id) => '/assets/events/icons/' + id + '.svg';
 // the small shapes drifting across each banner
 const GLYPH = {
   christmas: '❄',
@@ -121,7 +115,7 @@ export default function EventBanner() {
       <div className="eb-in">
         <div className="eb-title">
           <span className="eb-icon" aria-hidden="true">
-            {ICON[event.id]}
+            <img src={icon(event.id)} alt="" width="34" height="34" />
           </span>
           <span>
             <span className="eb-name">

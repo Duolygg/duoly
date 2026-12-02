@@ -150,19 +150,23 @@ export default function XmasSceneFx({ posX, posY, className = '' }) {
       const W = box.clientWidth;
       const H = box.clientHeight;
       if (!W || !H) return setImg(null);
-      // a stylesheet can move the picture per screen size (--xfx-x / --xfx-y, 0..1), like the
-      // background-position of the picture this layer sits on
+      // a stylesheet can place the picture per screen size, the way the background it sits on
+      // is placed: --xfx-x / --xfx-y (0..1, like background-position %), --xfx-h (drawn
+      // height in px, instead of cover) and --xfx-dy (px added to the top offset)
       const css = globalThis.getComputedStyle(box);
-      const cx = parseFloat(css.getPropertyValue('--xfx-x'));
-      const cy = parseFloat(css.getPropertyValue('--xfx-y'));
+      const read = (name) => parseFloat(css.getPropertyValue(name));
+      const cx = read('--xfx-x');
+      const cy = read('--xfx-y');
+      const ch = read('--xfx-h');
+      const dy = read('--xfx-dy');
       const px = Number.isFinite(cx) ? cx : posX;
       const py = Number.isFinite(cy) ? cy : posY;
-      const s = Math.max(W / IMG_W, H / IMG_H);
+      const s = ch > 0 ? ch / IMG_H : Math.max(W / IMG_W, H / IMG_H);
       const dw = IMG_W * s;
       const dh = IMG_H * s;
       setImg({
         left: (W - dw) * px,
-        top: (H - dh) * py,
+        top: (H - dh) * py + (Number.isFinite(dy) ? dy : 0),
         width: dw,
         height: dh,
       });
