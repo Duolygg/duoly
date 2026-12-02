@@ -647,7 +647,7 @@ test('llms-full.txt is served and carries the catalog price date', async () => {
   assert.equal(response.status, 200);
   const text = await response.text();
   assert.match(text, /^# Duoly: full text/);
-  assert.match(text, /9 November 2026/, 'the catalog price date');
+  assert.match(text, /2 December 2026/, 'the catalog price date');
   assert.match(text, /## The complete price list/);
   assert(text.includes('€12.99'), 'the coaching hour from the engine');
   assert(

@@ -20,7 +20,8 @@ it('tells Vienna time and whether the team is awake, without dashes', () => {
 it('is the one footer with the shared links on every page', () => {
   const html = renderToStaticMarkup(React.createElement(SiteFooter));
   expect(html).toContain('class="site-footer"');
-  expect(html).toContain('Made in Vienna, Austria');
+  // The Vienna card swaps to a seasonal version in December (owner, 2026-12-02).
+  expect(html).toMatch(/Made in Vienna, Austria|Merry Christmas from Vienna/);
   for (const href of ['/imprint', '/terms', '/privacy'])
     expect(html).toContain(`href="${href}"`);
   // the teammate rules are for teammates: never linked for visitors

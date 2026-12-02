@@ -247,7 +247,7 @@ describe('the one price date', () => {
 
   it('is the day the catalog last moved', () => {
     expect(CATALOG_PRICES_UPDATED).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(CATALOG_PRICES_UPDATED_LABEL).toBe('9 November 2026');
+    expect(CATALOG_PRICES_UPDATED_LABEL).toBe('2 December 2026');
   });
 
   it('is what the shared price block prints', () => {
