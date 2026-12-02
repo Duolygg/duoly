@@ -58,7 +58,7 @@ for (const source of ['typed', 'link'] as const) {
       .getByRole('button', { name: /Continue to payment/ })
       .dispatchEvent('click');
     const dialog = page.getByRole('dialog');
-    const code = dialog.getByLabel('Creator code · optional', { exact: true });
+    const code = dialog.getByLabel('Creator or event code · optional', { exact: true });
     const total = dialog.locator('[data-checkout-total]');
     const totalBefore = await total.innerText();
     if (source === 'typed') {
