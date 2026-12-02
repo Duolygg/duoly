@@ -130,7 +130,7 @@ export const tapinRows: CompareRow[] = [
     duolyNote:
       'Duoly fixes one price per game, service and rank, and every price is on the public price list.',
     rivalNote:
-      'Tapin lists one USD price per game mode, and says modes vary by price with teammate availability.',
+      'Tapin lists one USD price per game mode, and says the price of a mode varies with which teammates are free.',
     rivalSource: lolAnswers,
   },
   {
