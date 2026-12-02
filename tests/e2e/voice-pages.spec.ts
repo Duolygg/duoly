@@ -53,6 +53,8 @@ const VOICE_PAGES = [
   '/compare/e-pal',
   '/compare/metafy',
   '/compare/queueup',
+  '/compare/tapin',
+  '/compare/fiverr',
   '/reports/gaming-coaching-and-teammate-prices-2026',
   '/trust-and-safety',
   '/pricing',

@@ -64,6 +64,8 @@ export const COMPARE_PATHS = [
   '/compare/e-pal',
   '/compare/metafy',
   '/compare/queueup',
+  '/compare/tapin',
+  '/compare/fiverr',
 ] as const;
 /** The two all-games directories: coaching and teammates, across every game. */
 export const COACHING_INDEX_PATH = '/coaching';

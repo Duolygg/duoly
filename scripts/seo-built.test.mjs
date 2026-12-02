@@ -473,6 +473,59 @@ for (const [slug, rival, host] of [
   });
 }
 
+// The two comparisons added on 2 December 2026, Tapin and Fiverr. Same checks
+// as above: dated, a source link per rival cell, the visible FAQ equal to the
+// FAQPage markup, no borrowed rating markup or rival imagery, and inbound links.
+for (const [slug, rival, host, sources] of [
+  ['tapin', 'Tapin', 'tapin.gg', ['/compare/e-pal', '/blog']],
+  ['fiverr', 'Fiverr', 'fiverr.com', ['/compare/metafy', '/coaching', '/blog']],
+]) {
+  const path = `/compare/${slug}`;
+  test(`${rival} comparison is factual, dated and internally linked`, () => {
+    const page = pages[path];
+    assert(page, `crawl discovered ${path}`);
+    const html = readFileSync(
+      `.vercel/seo-audit/compare__${slug}.html`,
+      'utf8',
+    );
+    assert(html.includes('last checked 2 December 2026'), `${path}: dated`);
+    assert(html.includes('/developers/mcp'));
+    const cells = (html.match(/Source<\/a>/g) || []).length;
+    assert(cells >= 10, `${path}: ${cells} sourced cells`);
+    assert(
+      new RegExp(`id="${slug}-source-0"`).test(html),
+      `${path}: numbered source list`,
+    );
+    assert(html.includes(host), `${path}: links ${host}`);
+    assert(
+      !new RegExp(
+        `${host.replace('.', '\\.')}[^"'\\s]*\\.(png|svg|jpe?g|webp)`,
+        'i',
+      ).test(html),
+      `${path}: no ${rival} imagery`,
+    );
+    const article = page.schemas.find((s) => s['@type'] === 'Article');
+    assert.equal(article.url, `https://duoly.gg${path}`);
+    assert.equal(article.author.name, 'Duoly');
+    assert(article.headline && article.datePublished && article.image);
+    const faq = page.schemas.find((s) => s['@type'] === 'FAQPage');
+    assert(faq?.mainEntity?.length >= 5, `${path}: FAQ markup`);
+    for (const question of faq.mainEntity) {
+      assert(html.includes(question.name), `${path}: visible ${question.name}`);
+      assert(
+        html.includes(question.acceptedAnswer.text),
+        `${path}: visible answer for ${question.name}`,
+      );
+    }
+    assert(
+      !page.schemas.some(
+        (s) => s['@type'] === 'AggregateRating' || s['@type'] === 'Review',
+      ),
+    );
+    for (const source of sources) link(source, path);
+  });
+}
+
 // The three answer-first guides. Each one answers in the first block, dates its
 // external claims and keeps its FAQPage markup equal to the visible questions.
 for (const slug of [
