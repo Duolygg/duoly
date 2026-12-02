@@ -17,10 +17,10 @@
  * tests/unit/price-dates.test.ts proves the figures beside it really are the
  * engine's, which is the whole reason one date can speak for every page.
  */
-export const CATALOG_PRICES_UPDATED = '2026-11-09';
+export const CATALOG_PRICES_UPDATED = '2026-12-02';
 
 /**
- * "9 November 2026": the prose form the SEO pages write dates in, derived so a
+ * "2 December 2026": the prose form the SEO pages write dates in, derived so a
  * label can never disagree with the day it labels. UTC, because the catalog
  * changed on a calendar day rather than at a time of day.
  */

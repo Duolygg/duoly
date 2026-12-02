@@ -54,8 +54,11 @@ test('homepage brand art and preset avatars offer right-sized sources', async ({
     .locator('img[src="/assets/brand/logo-wordmark.webp"]')
     .first();
   await expect(wordmark).toHaveAttribute('srcset', /104w/);
+  // Seasonal events swap the hero logo for a painted scene (owner, 2026-12-02),
+  // so the logo is only checked when the page renders it.
   const hero = page.locator('img[src="/assets/brand/logo-full.webp"]');
-  await expect(hero).toHaveAttribute('srcset', /1120w/);
+  if ((await page.locator('.hero-xmas-art').count()) === 0)
+    await expect(hero).toHaveAttribute('srcset', /1120w/);
   const avatar = page
     .locator('img[src="/assets/avatars/avatar-1.png"]')
     .first();
