@@ -163,9 +163,13 @@ it.each(['EUR', 'USD'] as const)(
 
 it('safely serializes parseable breadcrumb and home schemas', () => {
   const site = new URL('https://duoly.gg');
-  expect(JSON.parse(serializeJsonLd(homeSchema(site)))['@graph']).toHaveLength(
-    2,
-  );
+  const graph = JSON.parse(serializeJsonLd(homeSchema(site)))['@graph'];
+  expect(graph).toHaveLength(2);
+  // Site name signals: both nodes say "Duoly" and list the domain spelling.
+  for (const node of graph) {
+    expect(node.name).toBe('Duoly');
+    expect(node.alternateName).toEqual(['duoly.gg']);
+  }
   const value = breadcrumbs([{ name: '</script>', path: '/games' }], site);
   expect(serializeJsonLd(value)).not.toContain('</script>');
   expect(JSON.parse(serializeJsonLd(value)).itemListElement[0].item).toBe(

@@ -196,6 +196,13 @@ export const OFFICIAL_CHANNELS: { label: string; href: string }[] =
       label: OFFICIAL_CHANNEL_LABELS[key] ?? key,
       href,
     }));
+/**
+ * Other names searchers use for the brand. Google reads `alternateName` on the
+ * WebSite node when it picks the site name shown above a result, and the
+ * domain spelling ties "duoly gg" searches to this entity rather than to the
+ * other products called Duoly (src/site/entity.ts, DISAMBIGUATION).
+ */
+export const BRAND_ALTERNATE_NAMES: string[] = ['duoly.gg'];
 /** One sentence about the company, for the Organization `description`. */
 export const ORGANIZATION_DESCRIPTION =
   'Duoly books rank-verified gaming teammates and coaches by the hour for Valorant, League of Legends, Marvel Rivals and more.';
@@ -214,6 +221,7 @@ export function organizationSchema(site: URL) {
     '@type': 'Organization',
     '@id': new URL('/#organization', site).href,
     name: 'Duoly',
+    alternateName: BRAND_ALTERNATE_NAMES,
     legalName: BUSINESS.legalName,
     url: site.href,
     logo: new URL('/icon-512.png', site).href,
@@ -305,6 +313,7 @@ export function homeSchema(site: URL) {
         '@type': 'WebSite',
         '@id': new URL('/#website', site).href,
         name: 'Duoly',
+        alternateName: BRAND_ALTERNATE_NAMES,
         url: site.href,
         publisher: { '@id': new URL('/#organization', site).href },
       },
