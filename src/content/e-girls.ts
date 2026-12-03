@@ -76,10 +76,10 @@ export const egirlTrust = (f: EgirlFacts) => [
 ];
 
 export const egirlGridIntro =
-  'Every card is a verified Gamer Girl with a public profile on Duoly. Press Book and she is added to your favorites, which means she sees your order the moment it goes live. If she is in another session, a different verified Gamer Girl can take it, and you decide in the first minutes whether the match feels right.';
+  'Every card is a verified Gamer Girl with a public profile on Duoly.';
 
 export const egirlBookNote =
-  'Booking her saves her as your favorite. Favorites see your order the moment it goes live.';
+  'Press Book and she is added to your favorites, which means she sees your order the moment it goes live. If she is in another session, a different verified Gamer Girl can take it, and you decide in the first minutes whether the match feels right.';
 
 export const egirlEmpty =
   'Gamer Girl profiles appear here as soon as they go public. You can book right now: your order goes to every verified Gamer Girl, and the first to accept joins you.';

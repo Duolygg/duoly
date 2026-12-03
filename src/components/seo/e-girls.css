@@ -16,6 +16,12 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.eg-page [id] {
+  scroll-margin-top: 96px;
+}
+.eg-strip {
+  display: none;
+}
 .eg-fixture {
   margin: 12px 0 0;
   padding: 8px 14px;
@@ -412,7 +418,7 @@
   padding: 0;
   margin: 18px 0 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 16px;
 }
 .seo-page .eg-price-card {
@@ -623,6 +629,54 @@
 @media (max-width: 700px) {
   .eg-collage {
     display: none;
+  }
+  .eg-strip {
+    display: flex;
+    gap: 12px;
+    list-style: none;
+    margin: 16px -18px 0;
+    padding: 4px 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .seo-page .eg-strip li {
+    flex: none;
+    max-width: none;
+  }
+  .seo-page .eg-strip a {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    width: 72px;
+    color: #f3eeff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .eg-strip img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: contain;
+    padding: 8px;
+    background: #160d2b;
+    box-shadow:
+      0 0 0 2px var(--accent),
+      0 6px 18px -6px var(--accent);
+  }
+  .eg-strip img.is-photo {
+    object-fit: cover;
+    padding: 0;
+  }
+  .eg-strip span {
+    max-width: 72px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .seo-page .eg-girls .section-intro {
+    margin: 6px 0 0;
+    font-size: 15px;
   }
   .eg-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

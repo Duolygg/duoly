@@ -205,6 +205,29 @@ const sticky = {
         <p class="eyebrow">Verified Gamer Girls on Duoly</p>
         <h1>{EGIRLS_H1}</h1>
         <p class="lead">{egirlLead}</p>
+        {collage.length > 0 && (
+          <ul class="eg-strip" aria-hidden="true">
+            {collage.map((g, index) => (
+              <li style={accentStyle(g.accent)}>
+                <a
+                  href={`/teammates/${encodeURIComponent(g.slug)}`}
+                  tabindex="-1"
+                >
+                  <img
+                    src={g.avatar}
+                    alt=""
+                    width="72"
+                    height="72"
+                    loading={index < 4 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    class:list={{ 'is-photo': publicAvatarIsPhoto(g.avatar) }}
+                  />
+                  <span>{g.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
         <div class="hero-actions">
           <a class="cta" href="#girls-h">
             Choose your e-girl
@@ -464,7 +487,7 @@ const sticky = {
       )}
       {girls.length > 0 && (
         <p class="eg-note">
-          {egirlBookNote} <a href="/teammates">See every teammate</a>
+          {egirlBookNote} <a href="/teammates">See every teammate</a>.
         </p>
       )}
     </section>
@@ -473,7 +496,7 @@ const sticky = {
       <h2 id="together-h">What can you do with an e-girl on Duoly?</h2>
       <p class="section-intro">
         Play together in your game, or hang out on voice with no game at all.
-        Every price below is what you pay at checkout.
+        Every price below is what you pay at checkout, with nothing added.
       </p>
       <h3 class="eg-group">Play together</h3>
       <p>{egirlPlayIntro(facts)}</p>
