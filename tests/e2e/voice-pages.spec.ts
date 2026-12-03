@@ -62,6 +62,7 @@ const VOICE_PAGES = [
   '/get-paid-to-play-games',
   '/games',
   '/find-gaming-buddies',
+  '/e-girls',
   '/fees-and-refunds',
   '/developers/mcp',
   '/coaching',
