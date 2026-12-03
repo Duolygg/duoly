@@ -14,6 +14,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
 import Faq from '../components/seo/Faq.astro';
 import StickyBook from '../components/seo/StickyBook.astro';
+import EgirlServiceIcon from '../components/seo/EgirlServiceIcon.astro';
 import '../components/seo/seo.css';
 import '../components/seo/e-girls.css';
 import { pageViewer } from '../site/viewer';
@@ -44,6 +45,7 @@ import {
   hangCards,
   otherGames,
   playCards,
+  egirlOptions,
 } from '../server/seo/e-girls';
 import { rich } from '../components/seo/rich';
 import {
@@ -113,8 +115,6 @@ const collage = [
 ].slice(0, 5);
 
 const languagesOf = (langs: string[] | undefined) => (langs ?? []).slice(0, 3);
-const gamesOf = (ids: string[] | undefined, lead: string) =>
-  [...new Set([lead, ...(ids ?? [])])].slice(0, 5).map(profileGame);
 
 /* Structured data: the shown profiles that pass the quality rule, the real engine offers, and
    the visible questions word for word. */
@@ -342,7 +342,6 @@ const sticky = {
       {girls.length > 0 ? (
         <ul class="eg-grid" data-egirl-grid>
           {girls.map((g, index) => {
-            const price = entryPrice(g.game);
             const profile = `/teammates/${encodeURIComponent(g.slug)}`;
             const photo = publicAvatarIsPhoto(g.avatar);
             const langs = languagesOf(g.languages);
@@ -392,21 +391,6 @@ const sticky = {
                   {langs.length > 0 && (
                     <p class="eg-langs">Speaks {langs.join(', ')}</p>
                   )}
-                  <ul class="eg-games" aria-label={`Games ${g.name} plays`}>
-                    {gamesOf(g.games, g.game).map((game) => (
-                      <li>
-                        <img
-                          src={game.img}
-                          alt=""
-                          width="20"
-                          height="20"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <span>{game.name}</span>
-                      </li>
-                    ))}
-                  </ul>
                   {(g.vibeTags ?? []).length > 0 && (
                     <p class="eg-tags">
                       {(g.vibeTags ?? []).slice(0, 3).map((tag) => (
@@ -419,24 +403,83 @@ const sticky = {
                       <p>{g.quote}</p>
                     </blockquote>
                   )}
-                  <div class="eg-actions">
-                    {price && (
-                      <p class="eg-from">
-                        from <strong>{price.price}</strong> per {price.unit}
-                      </p>
-                    )}
-                    <a
-                      class="btn-sm eg-book"
-                      href={bookingHref(g.game)}
-                      data-egirl-book
-                      data-slug={g.slug}
-                    >
-                      Book {g.name}
-                    </a>
-                    <a class="eg-profile" href={profile}>
-                      View profile
-                    </a>
+                  <div
+                    class="eg-options"
+                    role="group"
+                    aria-label={`Book with ${g.name}`}
+                  >
+                    {egirlOptions(g, bookingHref).map((entry) => {
+                      const game = profileGame(entry.gameId);
+                      return (
+                        <section class="eg-opt" data-egirl-game={entry.gameId}>
+                          <h4 class="eg-opt-head">
+                            <img
+                              class="eg-opt-game"
+                              src={game.img}
+                              alt=""
+                              width="26"
+                              height="26"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                            <span class="eg-opt-name">
+                              {entry.social ? 'Hang out on voice' : game.name}
+                            </span>
+                            <span class="eg-opt-kind">
+                              {entry.social ? 'Social' : 'Play together'}
+                            </span>
+                          </h4>
+                          <ul class="eg-opt-list">
+                            {entry.options.map((o) => (
+                              <li>
+                                <a
+                                  class="eg-opt-btn"
+                                  href={o.href}
+                                  data-egirl-book
+                                  data-slug={g.slug}
+                                  aria-label={`Book ${o.title}${entry.social ? '' : ` in ${game.name}`} with ${g.name}, ${o.ranked ? 'from ' : ''}${o.price} per ${o.unit}`}
+                                >
+                                  <span class="eg-opt-ico">
+                                    <EgirlServiceIcon name={o.id} />
+                                  </span>
+                                  <span class="eg-opt-text">
+                                    <span class="eg-opt-title">{o.title}</span>
+                                    {o.note && (
+                                      <span class="eg-opt-note">{o.note}</span>
+                                    )}
+                                  </span>
+                                  <span class="eg-opt-price">
+                                    <strong>
+                                      {o.ranked ? 'from ' : ''}
+                                      {o.price}
+                                    </strong>
+                                    per {o.unit}
+                                  </span>
+                                  <span class="eg-opt-go">
+                                    <EgirlServiceIcon name="arrow" />
+                                  </span>
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                          {entry.more && (
+                            <a
+                              class="eg-opt-more"
+                              href={entry.more}
+                              data-egirl-book
+                              data-slug={g.slug}
+                            >
+                              <EgirlServiceIcon name="more" />
+                              More: karaoke, study buddy
+                            </a>
+                          )}
+                        </section>
+                      );
+                    })}
                   </div>
+                  <a class="eg-profile" href={profile}>
+                    View profile
+                  </a>
                 </div>
               </li>
             );
