@@ -56,7 +56,7 @@ const list = (items: string[]) =>
   );
 
 export const egirlDescription = (f: EgirlFacts) =>
-  `Play with a verified 18+ Gamer Girl on Discord voice. Duo in your game from ${f.gameFrom} per game, or hang out from ${f.socialFrom} per hour.`;
+  `Play with a verified 18+ Gamer Girl on Discord voice. Duo in your game from ${f.gameFrom} per game, or hang out from ${f.socialFrom} per hour, with free re-rolls.`;
 
 export const egirlLead =
   'Verified Gamer Girls who duo, chat and hang out with you on Discord voice.';
