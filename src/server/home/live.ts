@@ -6,6 +6,7 @@ import type {
   HomeLive,
   HomeStats,
   RecentMatch,
+  WinterBoss,
 } from '../../contracts/home';
 import { UPLOADED_AVATAR } from '../../contracts/account';
 import { slugValid } from '../../contracts/teammate-profile';
@@ -224,11 +225,33 @@ export function mapHomeStats(raw: unknown): HomeStats | null {
   };
 }
 
+/**
+ * Maps public.winter_boss() (migration 20261203110000) into WinterBoss. Anything malformed gives
+ * null, and hits never show more than the boss's health.
+ */
+export function mapWinterBoss(raw: unknown): WinterBoss | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Record<string, unknown>;
+  const hp = r.hp;
+  const hits = r.hits;
+  if (typeof hp !== 'number' || !Number.isInteger(hp) || hp < 1) return null;
+  if (typeof hits !== 'number' || !Number.isInteger(hits) || hits < 0)
+    return null;
+  const at =
+    typeof r.defeated_at === 'string' ? Date.parse(r.defeated_at) : NaN;
+  return {
+    hp,
+    hits: Math.min(hits, hp),
+    defeatedAt: Number.isFinite(at) ? new Date(at).toISOString() : null,
+  };
+}
+
 type Loader = () => Promise<{
   online: unknown;
   matches: unknown;
   stats?: unknown;
   teammates?: unknown;
+  boss?: unknown;
 }>;
 
 let client: { key: string; client: SupabaseClient<Database> } | null = null;
@@ -250,7 +273,7 @@ function publicClient(): SupabaseClient<Database> | null {
 const defaultLoader: Loader = async () => {
   const db = publicClient();
   if (!db) return { online: 0, matches: [], stats: null, teammates: [] };
-  const [online, matches, stats, teammates] = await Promise.all([
+  const [online, matches, stats, teammates, boss] = await Promise.all([
     db.rpc('presence_public_count'),
     db.rpc('home_recent_matches'),
     // Not in the generated types until they are regenerated after the migration.
@@ -266,6 +289,12 @@ const defaultLoader: Loader = async () => {
         error: unknown;
       }>
     )('home_teammates'),
+    (
+      db.rpc as unknown as (fn: string) => PromiseLike<{
+        data: unknown;
+        error: unknown;
+      }>
+    )('winter_boss'),
   ]);
   return {
     online: online.error ? null : online.data,
@@ -273,6 +302,8 @@ const defaultLoader: Loader = async () => {
     stats: stats.error ? null : stats.data,
     // Until migration 20261030100000 is applied this errors, so the hero keeps the logo.
     teammates: teammates.error ? null : teammates.data,
+    // Until migration 20261203110000 is applied this errors, and the homepage shows no boss.
+    boss: boss.error ? null : boss.data,
   };
 };
 
@@ -290,6 +321,7 @@ export async function homeLive(
     try {
       const raw = await load();
       const online = typeof raw.online === 'number' ? raw.online : NaN;
+      const boss = mapWinterBoss(raw.boss) ?? cached?.value.boss ?? null;
       const value: HomeLive = {
         onlineNow:
           Number.isInteger(online) && online >= 0
@@ -304,6 +336,7 @@ export async function homeLive(
           raw.teammates === null || raw.teammates === undefined
             ? (cached?.value.teammates ?? [])
             : mapHeroTeammates(raw.teammates),
+        ...(boss ? { boss } : {}),
       };
       cached = { value, at: now };
       return value;

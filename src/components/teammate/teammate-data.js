@@ -3,6 +3,7 @@ import { MatchReportResponseSchema } from '../../contracts/match-reports';
 import {
   TeammateOrderSchema,
   OrderResponseSchemas,
+  SessionStepSchema,
 } from '../../contracts/orders';
 import { TeammateStatsResponseSchema } from '../../contracts/reviews';
 import { QueueSettingsResponseSchema } from '../../contracts/queue-settings';
@@ -176,6 +177,28 @@ export function createTeammateFetch({ csrf, fetcher = fetch }) {
           );
           return json({ passed: true });
         }
+        // Live session tracker (20261203100000): the next step, which the customer's room shows.
+        if (
+          parsedId.success &&
+          csrf &&
+          init.method === 'POST' &&
+          body.action === 'step' &&
+          SessionStepSchema.safeParse(body.step).success &&
+          Object.keys(body).length === 2
+        ) {
+          const result = await request(
+            '/api/teammate/orders/' + id + '/step',
+            OrderResponseSchemas.teammateOrder,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ csrf, step: body.step }),
+            },
+          );
+          if (result.order.id !== id || result.order.status !== 'in_progress')
+            throw new Error('Unconfirmed step');
+          return json({ order: toOriginalTeammateOrder(result.order) });
+        }
         // Hand over the order they're playing: a one-time link (15 minutes) for another teammate.
         if (
           parsedId.success &&
@@ -310,6 +333,8 @@ export function toOriginalTeammateOrder(raw) {
     // Added by 20261106190000: the customer's role and the character they want coaching on.
     ...(o.role ? { role: o.role } : {}),
     ...(o.character ? { character: o.character } : {}),
+    // Added by 20261203100000: the steps this teammate reported to the customer's room.
+    ...(o.session ? { session: toSession(o.session) } : {}),
     // Added by 20261106190000: a team order (one seat of several), how full it is and who's in.
     ...(o.team
       ? {
@@ -321,6 +346,16 @@ export function toOriginalTeammateOrder(raw) {
           },
         }
       : {}),
+  };
+}
+
+/** The session tracker steps as epoch ms, null until reported. */
+export function toSession(session) {
+  const at = (iso) => (iso ? Date.parse(iso) : null);
+  return {
+    launching: at(session.launching_at),
+    invite: at(session.invite_sent_at),
+    lobby: at(session.in_lobby_at),
   };
 }
 

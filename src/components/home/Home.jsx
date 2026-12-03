@@ -30,6 +30,7 @@ import SiteFooter from '../site/SiteFooter';
 import PaymentMethods from './PaymentMethods';
 import EventBanner from './EventBanner';
 import EventPromo from './EventPromo';
+import WinterBoss from './WinterBoss';
 import XmasSceneFx from './XmasSceneFx';
 import XmasSanta from './XmasSanta';
 import XmasWear from './XmasWear';
@@ -564,6 +565,10 @@ export default class Home extends React.Component {
         !!s.auth || errorOpen || (!!P.askLogin && !user && !s.authErrDismissed),
       signedIn: !!user,
       signedOut: !user,
+      // The teammate directory in the menu, on the same rule as the carousel's heading link: only
+      // once a card has a public profile, which src/server/home/live.ts allows only while
+      // PUBLIC_PROFILES_ENABLED is on.
+      directory: (this.props.teammates || []).some((t) => t && t.slug),
       userName: user ? user.name || user.email || 'Player' : '',
       userAvatar:
         user && user.image ? user.image : '/assets/avatars/avatar-1.png',
@@ -2115,6 +2120,11 @@ export default class Home extends React.Component {
               <a href="#games" style={{ textDecoration: 'none' }}>
                 Games
               </a>
+              {v.directory ? (
+                <a href="/teammates" style={{ textDecoration: 'none' }}>
+                  Teammates
+                </a>
+              ) : null}
               <a href="#how" style={{ textDecoration: 'none' }}>
                 How it works
               </a>
@@ -2661,6 +2671,7 @@ export default class Home extends React.Component {
                 }}
               >
                 <a href="#games">Games</a>
+                {v.directory ? <a href="/teammates">Teammates</a> : null}
                 <a href="#how">How it works</a>
                 <a href="#faq">FAQ</a>
                 {v.isCustomer || v.signedOut ? (
@@ -3347,6 +3358,10 @@ export default class Home extends React.Component {
               </div>
               {/* the seasonal sale strip, while an event is on (src/contracts/events.ts) */}
               <EventPromo />
+              {/* the Winter Boss: every paid order this Christmas is a hit (migration 20261203110000) */}
+              {liveEvent()?.event.id === 'christmas' && this.props.boss ? (
+                <WinterBoss boss={this.props.boss} />
+              ) : null}
             </section>
             <section aria-labelledby="modes-h" style={{ marginTop: '64px' }}>
               <div

@@ -8,7 +8,7 @@ import { newChatPing, playChatPing } from '../../design-reference/lib/sounds';
 import { shrinkImage } from '../../design-reference/lib/shrinkImage';
 import PrivateProofs from '../proofs/PrivateProofs';
 import TipPaymentPanel from './TipPayment';
-import { createRoomFetch } from './queue-room-data';
+import { createRoomFetch, sessionStage } from './queue-room-data';
 import { FavoriteAsk } from './FavoriteHeart';
 import PlayAgain from './PlayAgain';
 import TeamRoster from './TeamRoster';
@@ -23,6 +23,7 @@ import MatchStage, {
   QueueSteps,
   QueueTimer,
   ReviewForm,
+  SessionTracker,
   ReviewThanks,
   clock,
 } from './MatchStage';
@@ -310,6 +311,14 @@ export default class QueueRoom extends React.Component {
         this.phase(d.order) === 'matched'
       )
         this.celebrate(d.order);
+      // The teammate sent the in-game invite: the one step the customer has to act on.
+      else if (
+        prev &&
+        sessionStage(d.order) === 'invite' &&
+        sessionStage(prev) !== 'invite' &&
+        sessionStage(prev) !== 'lobby'
+      )
+        this.inviteSent(d.order);
       if (d.order.status === 'completed' || d.order.status === 'cancelled')
         clearInterval(this._poll);
       this.setState(
@@ -365,6 +374,33 @@ export default class QueueRoom extends React.Component {
       }
     } catch (e) {}
     this.setState({ burst: Date.now() });
+  }
+  inviteSent(o) {
+    try {
+      playChatPing(this._ping);
+    } catch (e) {}
+    try {
+      if (
+        typeof Notification !== 'undefined' &&
+        Notification.permission === 'granted' &&
+        document.hidden
+      ) {
+        const n = new Notification('Your invite is waiting!', {
+          body:
+            (o.teammate ? o.teammate.name : 'Your teammate') +
+            ' sent the invite to ' +
+            o.ign +
+            '. Accept it in-game.',
+          icon: '/icon-192.png',
+          tag: 'duoly-invite-' + o.id,
+          silent: true,
+        });
+        n.onclick = () => {
+          window.focus();
+          n.close();
+        };
+      }
+    } catch (e) {}
   }
   askNotify = () => {
     if (typeof Notification === 'undefined') return;
@@ -703,6 +739,7 @@ export default class QueueRoom extends React.Component {
     const free = !!(o && o.freePerk);
     const total = o ? (free ? 'Free with your perk' : moneyOf(o.paid)) : '';
     const mate = o && o.teammate ? o.teammate : null;
+    const stage = sessionStage(o);
     const wins = 0;
     const byYou = o && /customer/i.test(o.cancelReason || '');
     const units = o
@@ -803,7 +840,33 @@ export default class QueueRoom extends React.Component {
                   (g ? g.name : '') +
                   ' teammates. We’ll show you who took it the second they accept.',
               ],
-          matched: [
+          matched: {
+            launching: [
+              (mate ? mate.name : 'Your teammate') +
+                ' is launching ' +
+                (g ? g.name : 'the game'),
+              'The invite to ' +
+                (o ? o.ign : 'you') +
+                ' is next. Keep ' +
+                (g ? g.name : 'your game') +
+                ' open.',
+            ],
+            invite: [
+              'Your invite is waiting!',
+              'Accept ' +
+                (mate ? String(mate.name).split(' ')[0] + '’s' : 'the') +
+                ' invite to ' +
+                (o ? o.ign : 'you') +
+                ' in ' +
+                (g ? g.name : 'your game') +
+                '.',
+            ],
+            lobby: [
+              'You’re in the lobby with ' +
+                (mate ? String(mate.name).split(' ')[0] : 'your teammate'),
+              'Have a great game. Your chat stays open here if you need anything.',
+            ],
+          }[stage] || [
             (mate ? mate.name : 'A teammate') + ' is on it!',
             'They accepted your order and will invite ' +
               (o ? o.ign : 'you') +
@@ -840,7 +903,11 @@ export default class QueueRoom extends React.Component {
         (phase === 'searching'
           ? '(' + clock(waited) + ') Finding your teammate — Duoly'
           : phase === 'matched'
-            ? '✓ Matched! — Duoly'
+            ? stage === 'invite'
+              ? '🎮 Invite sent! — Duoly'
+              : stage === 'lobby'
+                ? 'In the lobby — Duoly'
+                : '✓ Matched! — Duoly'
             : phase === 'done'
               ? 'GG — Duoly'
               : 'Your order — Duoly');
@@ -876,6 +943,7 @@ export default class QueueRoom extends React.Component {
       units,
       sym,
       now,
+      stage,
       ignLabel: o ? IGN_LABEL[o.game] || 'in-game name' : '',
     };
   }
@@ -1772,6 +1840,17 @@ export default class QueueRoom extends React.Component {
                 ) : null}
 
                 {phase === 'searching' ? <QueueTimer waited={waited} /> : null}
+
+                {phase === 'matched' && v.stage ? (
+                  <SessionTracker
+                    order={o}
+                    stage={v.stage}
+                    mate={mate}
+                    game={g ? g.name : ''}
+                    now={v.now}
+                    onChat={this.focusChat}
+                  />
+                ) : null}
 
                 {o && o.team ? (
                   <TeamRoster

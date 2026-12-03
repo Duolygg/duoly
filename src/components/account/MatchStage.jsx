@@ -16,6 +16,7 @@ import FavoriteHeart from './FavoriteHeart';
 import BundledImage from '../shared/BundledImage';
 import { liveEvent } from '../../contracts/events';
 import XmasUnwrap from './XmasUnwrap';
+import { SESSION_TRACK, SessionStops, trackIcon } from '../shared/SessionStops';
 
 // same palette as QueueRoom.jsx
 const DISPLAY = "'Bricolage Grotesque', 'Bricolage Fallback', sans-serif";
@@ -655,6 +656,242 @@ export function QueueTimer({ waited }) {
 }
 
 /** Paid → In queue → Playing → Done. steps: [label, done, current][] */
+// Live session tracker (20261203100000), in the order room and the homepage preview: the steps
+// the teammate reported after accepting. Same language as QueueSteps below it (round stops, green
+// when done, lilac for the one in progress). Every step after Accepted is the teammate tapping
+// their desk, never a timer.
+const SESSION_STALL_MS = 5 * 60 * 1000;
+const ago = (at, now) => {
+  if (!at) return '';
+  const min = Math.floor(Math.max(0, now - at) / 60000);
+  return min < 1 ? 'just now' : min === 1 ? '1 min ago' : min + ' min ago';
+};
+export function SessionTracker({ order, stage, mate, game, now, onChat }) {
+  const reached = Math.max(
+    0,
+    SESSION_TRACK.findIndex(([id]) => id === stage),
+  );
+  const times = {
+    accepted: order.acceptedAt,
+    launching: order.session && order.session.launching,
+    invite: order.session && order.session.invite,
+    lobby: order.session && order.session.lobby,
+  };
+  const last = times[stage] || order.acceptedAt;
+  const stalled =
+    stage === 'accepted' && !!last && now - last > SESSION_STALL_MS;
+  const first = mate ? String(mate.name).split(' ')[0] : 'Your teammate';
+  const gameName = game || 'the game';
+  const arrived = stage === 'lobby';
+  const yourMove = stage === 'invite';
+  const status = {
+    accepted: 'Getting ready',
+    launching: 'Launching ' + gameName,
+    invite: 'Invite sent',
+    lobby: 'In the lobby with you',
+  }[stage];
+  return (
+    <div
+      data-session-tracker={stage}
+      style={{
+        margin: '22px auto 0',
+        maxWidth: '520px',
+        padding: '16px 18px 18px',
+        borderRadius: '22px',
+        textAlign: 'left',
+        background:
+          'linear-gradient(180deg, rgba(214, 187, 255, .07), rgba(214, 187, 255, .02))',
+        border:
+          '1px solid ' +
+          (arrived ? 'rgba(94, 234, 168, .35)' : 'rgba(214, 187, 255, .14)'),
+        transition: 'border-color .5s',
+      }}
+    >
+      <style>
+        {
+          '@keyframes dlTrkIn{0%{transform:translateY(4px);opacity:0}100%{transform:none;opacity:1}}'
+        }
+      </style>
+
+      {/* who, and what they're doing right now */}
+      <div
+        role="status"
+        style={{ display: 'flex', alignItems: 'center', gap: '12px' }}
+      >
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'relative',
+            flex: 'none',
+            width: '40px',
+            height: '40px',
+          }}
+        >
+          <span
+            style={{
+              position: 'absolute',
+              inset: '0',
+              borderRadius: '50%',
+              overflow: 'hidden',
+              background: '#1A1030',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: ACCENT,
+              fontWeight: '800',
+            }}
+          >
+            {mate && mate.image ? (
+              <img
+                src={mate.image}
+                alt=""
+                width="40"
+                height="40"
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            ) : (
+              first.charAt(0)
+            )}
+          </span>
+          <span
+            style={{
+              position: 'absolute',
+              right: '-1px',
+              bottom: '-1px',
+              width: '12px',
+              height: '12px',
+              borderRadius: '50%',
+              background: GREEN,
+            }}
+          />
+        </span>
+        <span style={{ minWidth: '0', flex: '1', lineHeight: '1.3' }}>
+          <span style={{ display: 'block', fontSize: '13px', color: MUTED }}>
+            {first}
+          </span>
+          <span
+            key={stage}
+            style={{
+              display: 'block',
+              fontFamily: DISPLAY,
+              fontSize: '18px',
+              fontWeight: '700',
+              letterSpacing: '-.01em',
+              color: arrived ? GREEN : '#FFFFFF',
+              animation: 'dlTrkIn .35s ease-out',
+            }}
+          >
+            {status}
+          </span>
+        </span>
+        <span
+          style={{
+            flex: 'none',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            fontSize: '12px',
+            color: DIM,
+          }}
+        >
+          <span
+            aria-hidden="true"
+            style={{
+              width: '6px',
+              height: '6px',
+              borderRadius: '50%',
+              background: arrived ? DIM : GREEN,
+              animation: arrived ? 'none' : 'dlpulse 1.2s ease-in-out infinite',
+            }}
+          />
+          {ago(last, now)}
+        </span>
+      </div>
+
+      <SessionStops reached={reached} arrived={arrived} />
+
+      {/* the one moment the customer has to act */}
+      {yourMove ? (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+            marginTop: '16px',
+            padding: '12px 14px',
+            borderRadius: '16px',
+            background: 'rgba(94, 234, 168, .1)',
+            border: '1px solid rgba(94, 234, 168, .35)',
+            animation: 'dlTrkIn .35s ease-out',
+          }}
+        >
+          <span
+            aria-hidden="true"
+            style={{
+              flex: 'none',
+              width: '32px',
+              height: '32px',
+              borderRadius: '10px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: GREEN,
+              color: '#062A1B',
+            }}
+          >
+            {trackIcon(SESSION_TRACK[2][2], 16)}
+          </span>
+          <span style={{ minWidth: '0', lineHeight: '1.35' }}>
+            <span
+              style={{
+                display: 'block',
+                fontSize: '12px',
+                fontWeight: '700',
+                color: GREEN,
+              }}
+            >
+              Your move
+            </span>
+            <span
+              style={{
+                display: 'block',
+                fontSize: '14.5px',
+                fontWeight: '600',
+                color: '#FFFFFF',
+              }}
+            >
+              Accept {first}’s invite in {gameName}
+            </span>
+          </span>
+        </div>
+      ) : null}
+
+      {stalled ? (
+        <p style={{ margin: '14px 0 0', fontSize: '13px', color: MUTED }}>
+          Taking a bit longer than usual.{' '}
+          <button
+            type="button"
+            onClick={onChat}
+            style={{
+              padding: '0',
+              border: 'none',
+              background: 'none',
+              color: ACCENT,
+              fontWeight: '700',
+              fontSize: 'inherit',
+              cursor: 'pointer',
+              textDecoration: 'underline',
+            }}
+          >
+            Message {first}
+          </button>{' '}
+          to check in.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 export function QueueSteps({ steps }) {
   return (
     <ol

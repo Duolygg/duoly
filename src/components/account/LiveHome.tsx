@@ -19,6 +19,7 @@ import type {
   HeroTeammate,
   HomeStats,
   RecentMatch,
+  WinterBoss,
 } from '../../contracts/home';
 import type { ProView } from '../../contracts/pro';
 import {
@@ -52,6 +53,7 @@ function LiveHomeContent({
   recentMatches: initialMatches = [],
   stats: initialStats = null,
   teammates: initialTeammates = [],
+  boss: initialBoss = null,
   authError = null,
   authMode,
   pro = null,
@@ -70,6 +72,7 @@ function LiveHomeContent({
   recentMatches?: RecentMatch[];
   stats?: HomeStats | null;
   teammates?: HeroTeammate[];
+  boss?: WinterBoss | null;
   /** the line the sign-in popup opens with (?error= / ?notice= after a redirect) */
   authError?: string | null;
   authMode?: 'login' | 'register';
@@ -94,6 +97,7 @@ function LiveHomeContent({
     recentMatches: initialMatches,
     stats: initialStats,
     teammates: initialTeammates,
+    boss: initialBoss,
   });
   // Keeps the figures fresh on an open tab. The endpoint is CDN-cached, so this is cheap.
   useEffect(() => {
@@ -109,6 +113,7 @@ function LiveHomeContent({
           recentMatches?: unknown;
           stats?: HomeStats | null;
           teammates?: unknown;
+          boss?: WinterBoss;
         };
         setLive((current) => ({
           onlineNow:
@@ -125,6 +130,10 @@ function LiveHomeContent({
           teammates: Array.isArray(data.teammates)
             ? (data.teammates as HeroTeammate[])
             : current.teammates,
+          boss:
+            data.boss && typeof data.boss === 'object'
+              ? data.boss
+              : current.boss,
         }));
       } catch {
         /* Keep the last figures. */
@@ -304,6 +313,7 @@ function LiveHomeContent({
       recentMatches={live.recentMatches}
       stats={live.stats}
       teammates={live.teammates}
+      boss={live.boss}
       pro={pro}
     />
   );

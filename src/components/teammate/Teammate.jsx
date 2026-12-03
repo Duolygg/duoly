@@ -50,6 +50,7 @@ import { canTake, NO_ACCESS } from '../../design-reference/lib/access';
 import { tracksWinLoss } from '../../design-reference/lib/winloss';
 import { newChatPing, playChatPing } from '../../design-reference/lib/sounds';
 import WaitingForOrders from '../shared/WaitingForOrders';
+import { SESSION_TRACK, SessionStops, trackIcon } from '../shared/SessionStops';
 import { MoodBadge, moodOf } from '../shared/moods';
 import { shrinkImage } from '../../design-reference/lib/shrinkImage';
 import { BLOCKED, BLOCKED_NOTE } from '../../design-reference/lib/chatRules';
@@ -263,6 +264,124 @@ const clock = (sec) => {
   );
 };
 
+// Live session tracker (20261203100000): one button for the next step. Each tap shows up in the
+// customer's order room within a few seconds; the row of steps is the same one the customer sees.
+const DESK_STEPS = [
+  ['launching', 'launching', 'I’m launching the game'],
+  ['invite_sent', 'invite', 'I sent the invite'],
+  ['in_lobby', 'lobby', 'We’re in the lobby'],
+];
+function SessionSteps({ session, customer, busy, onStep }) {
+  const s = session || {};
+  const reached = s.lobby ? 3 : s.invite ? 2 : s.launching ? 1 : 0;
+  const arrived = reached === 3;
+  const next = arrived ? null : DESK_STEPS[reached];
+  const first = String(customer || 'your customer').split(' ')[0];
+  return (
+    <section
+      className="tm-session"
+      aria-labelledby="tm-session-h"
+      style={{
+        marginTop: '16px',
+        padding: '16px 18px 18px',
+        borderRadius: '22px',
+        background:
+          'linear-gradient(180deg, rgba(214, 187, 255, .07), rgba(214, 187, 255, .02))',
+        border:
+          '1px solid ' +
+          (arrived ? 'rgba(94, 234, 168, .35)' : 'rgba(214, 187, 255, .14)'),
+        transition: 'border-color .5s',
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '12px',
+        }}
+      >
+        <div style={{ minWidth: '0' }}>
+          <h3
+            id="tm-session-h"
+            style={{
+              margin: '0',
+              fontFamily: DISPLAY,
+              fontSize: '18px',
+              fontWeight: '700',
+              letterSpacing: '-.01em',
+              color: arrived ? GREEN : '#FFFFFF',
+            }}
+          >
+            {arrived ? 'You’re in the lobby' : 'Keep ' + first + ' posted'}
+          </h3>
+          <p style={{ margin: '2px 0 0', fontSize: '13px', color: '#A79DC4' }}>
+            {arrived
+              ? first + ' sees it too. Have a good game!'
+              : first + ' sees every step live in their order room.'}
+          </p>
+        </div>
+        <span
+          style={{
+            flex: 'none',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            padding: '4px 10px',
+            borderRadius: '999px',
+            background: 'rgba(94, 234, 168, .1)',
+            color: GREEN,
+            fontSize: '12px',
+            fontWeight: '700',
+          }}
+        >
+          <span
+            aria-hidden="true"
+            style={{
+              width: '6px',
+              height: '6px',
+              borderRadius: '50%',
+              background: GREEN,
+            }}
+          />
+          Live for {first}
+        </span>
+      </div>
+      <SessionStops reached={reached} arrived={arrived} />
+      {next ? (
+        <button
+          type="button"
+          data-session-step={next[0]}
+          disabled={!!busy}
+          onClick={() => onStep(next[0])}
+          style={{
+            width: '100%',
+            marginTop: '16px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '10px',
+            minHeight: '48px',
+            padding: '0 20px',
+            borderRadius: '999px',
+            border: 'none',
+            background: GREEN,
+            color: '#062A1B',
+            fontSize: '15px',
+            fontWeight: '800',
+            cursor: busy ? 'wait' : 'pointer',
+            opacity: busy ? '.7' : '1',
+            boxShadow: '0 8px 24px rgba(94, 234, 168, .22)',
+          }}
+        >
+          {trackIcon(SESSION_TRACK[reached + 1][2], 18)}
+          {busy ? 'Sending…' : next[2]}
+        </button>
+      ) : null}
+    </section>
+  );
+}
+
 export default class Teammate extends React.Component {
   constructor(props) {
     super(props);
@@ -289,6 +408,8 @@ export default class Teammate extends React.Component {
       cancelled: [],
       autoCancelMs: 300000,
       handovers: {},
+      // live session tracker: the step being sent ('' when idle)
+      stepBusy: '',
       // the match report of the active win/loss order (null for other orders)
       matchReport: null,
       notice: '',
@@ -928,6 +1049,18 @@ export default class Teammate extends React.Component {
             ? { active: { ...s.active, team: data.mine.team } }
             : null,
         );
+      else if (
+        data.mine &&
+        !data.mine.team &&
+        JSON.stringify(data.mine.session || null) !==
+          JSON.stringify(this.state.active.session || null)
+      )
+        // Live session tracker: a step reported from another open desk.
+        this.setState((s) =>
+          s.active && s.active.assignmentId === data.mine.assignmentId
+            ? { active: { ...s.active, session: data.mine.session } }
+            : null,
+        );
       else if (!data.mine && this.state.active) {
         this._pendingChat = null;
         this.setState({
@@ -1334,6 +1467,28 @@ export default class Teammate extends React.Component {
       proofErr: '',
     });
     this.loadStats(); // the server's ledger now has this order: earnings, trust level and leaderboard update
+  }
+  // Live session tracker (20261203100000): tell the customer's room where the session stands.
+  async sessionStep(o, step) {
+    if (this.state.stepBusy) return;
+    this.setState({ stepBusy: step });
+    const { ok, data } = await this.post(
+      '/api/orders/' + encodeURIComponent(o.id),
+      { action: 'step', step },
+    ).catch(() => ({ ok: false, data: {} }));
+    if (!ok || !data.order)
+      return this.setState({
+        stepBusy: '',
+        notice:
+          data.error || 'Couldn’t update your customer. Please try again.',
+      });
+    this.setState((s) => ({
+      stepBusy: '',
+      active:
+        s.active && s.active.id === o.id
+          ? { ...s.active, session: data.order.session }
+          : s.active,
+    }));
   }
   // Admins: a link a teammate can open to grab this order.
   async handover(o) {
@@ -3663,6 +3818,17 @@ export default class Teammate extends React.Component {
                     >
                       “{v.active.note}”
                     </p>
+                  ) : null}
+                  {/* live session tracker (20261203100000): the customer watches these steps */}
+                  {this.state.active && !this.state.active.team ? (
+                    <SessionSteps
+                      session={this.state.active.session}
+                      customer={v.active.customer}
+                      busy={this.state.stepBusy}
+                      onStep={(step) =>
+                        this.sessionStep(this.state.active, step)
+                      }
+                    />
                   ) : null}
                   {/* finish the order: the match result (win/loss orders, 20261102160000), the
                       screenshots, then Mark as done, in one panel */}

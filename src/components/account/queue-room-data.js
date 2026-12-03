@@ -36,6 +36,17 @@ const toRoomReport = (report) => ({
   bountyOwed: !!report.bounty_owed,
 });
 
+// Live session tracker (20261203100000): the last step the teammate reported after accepting.
+// Single orders only; a team has its own roster.
+/** @param {any} o */
+export function sessionStage(o) {
+  if (!o || o.team || o.status !== 'in_progress') return null;
+  const s = o.session;
+  if (s && s.lobby) return 'lobby';
+  if (s && s.invite) return 'invite';
+  if (s && s.launching) return 'launching';
+  return 'accepted';
+}
 /**
  * Our customer order DTO in the original QueueRoom shape.
  * @param {any} o
@@ -89,6 +100,14 @@ export function toRoomOrder(o, { proMember = false, rerollLimit } = {}) {
     role: o.role || null,
     character: o.character || null,
     seat: o.seat || null,
+    // Live session tracker (20261203100000): what the teammate reported since accepting.
+    session: o.session
+      ? {
+          launching: ms(o.session.launching_at),
+          invite: ms(o.session.invite_sent_at),
+          lobby: ms(o.session.in_lobby_at),
+        }
+      : null,
     team: o.team
       ? {
           seats: o.team.seats,

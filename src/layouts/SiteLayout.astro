@@ -6,7 +6,8 @@ import SiteAuthDialog from '../components/auth/SiteAuthDialog.jsx';
 import { CONSENT_COOKIE } from '../contracts/consent';
 import { UPLOADED_AVATAR, type Viewer } from '../contracts/account';
 import SiteFooter from '../components/site/SiteFooter.jsx';
-import { MAIN_NAV, ROLE_HOME } from '../site/nav';
+import { mainNav, ROLE_HOME } from '../site/nav';
+import { publicProfilesEnabled } from '../server/teammates/public-profiles';
 import { liveEvent } from '../contracts/events';
 
 interface Props {
@@ -31,6 +32,8 @@ const {
   live = true,
 } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+// The teammate directory joins the menu only while public profiles are on (src/site/nav.ts).
+const nav = mainNav(publicProfilesEnabled());
 const home = viewer ? ROLE_HOME[viewer.role] : null;
 const initial = (viewer?.name || 'P').trim().charAt(0).toUpperCase();
 // Signed out: "Sign in" (and any other sign-in link) opens the sign-in popup in place.
@@ -141,7 +144,7 @@ const avatar =
             />
           </a>
           <nav class="main-nav" aria-label="Main">
-            {MAIN_NAV.map((item) => (
+            {nav.map((item) => (
               <a
                 href={item.href}
                 aria-current={path === item.href ? 'page' : undefined}
@@ -230,7 +233,7 @@ const avatar =
                 </svg>
               </summary>
               <nav class="menu" aria-label="Mobile">
-                {MAIN_NAV.map((item) => (
+                {nav.map((item) => (
                   <a href={item.href}>{item.label}</a>
                 ))}
                 <a href="/apply">Become a teammate</a>

@@ -95,7 +95,7 @@ test('homepage uses its design header and the shared footer links', async ({
   for (const [name, href] of [
     ['Imprint', '/imprint'],
     ['Blog', '/blog'],
-    ['Discord', 'https://discord.gg/KuVyByUyV4'],
+    ['Discord', 'https://discord.gg/duoly'],
   ] as const)
     await expect(
       page.locator('footer').getByRole('link', { name, exact: true }),
@@ -168,7 +168,7 @@ test('unfinished forms show an honest state and never post sample data', async (
     await expect(page.getByRole('heading', { name: title })).toBeVisible();
     await expect(
       page.getByRole('main').getByRole('link', { name: 'Join our Discord' }),
-    ).toHaveAttribute('href', 'https://discord.gg/KuVyByUyV4');
+    ).toHaveAttribute('href', 'https://discord.gg/duoly');
   }
   expect(posts).toEqual([]);
 });

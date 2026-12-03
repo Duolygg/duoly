@@ -58,6 +58,23 @@ const RoleFields = {
   character: z.string().min(1).max(40).nullable().optional(),
 };
 
+/**
+ * Live session tracker (20261203100000_session_tracker): the steps the teammate reports after
+ * accepting, in order. Accepted itself is the order's accepted_at.
+ */
+export const SESSION_STEPS = ['launching', 'invite_sent', 'in_lobby'] as const;
+export const SessionStepSchema = z.enum(SESSION_STEPS);
+export type SessionStep = z.infer<typeof SessionStepSchema>;
+/** public.order_session_dto: when each step was reported on the current assignment. */
+export const SessionSchema = z.strictObject({
+  launching_at: TimestampSchema.nullable(),
+  invite_sent_at: TimestampSchema.nullable(),
+  in_lobby_at: TimestampSchema.nullable(),
+});
+export type Session = z.infer<typeof SessionSchema>;
+// Optional so code can deploy before the migration; null when there is no current assignment.
+const SessionFields = { session: SessionSchema.nullable().optional() };
+
 /** Team orders (20261106190000_team_orders): where a team stands. */
 export const TeamStatusSchema = z.enum([
   'waiting',
@@ -176,6 +193,7 @@ export const CustomerOrderSchema = z.strictObject({
   seat: z.number().int().min(1).max(5).nullable().optional(),
   team: CustomerTeamSchema.nullable().optional(),
   ...RoleFields,
+  ...SessionFields,
 });
 
 /** Exact privacy-safe public.order_teammate_dto projection. */
@@ -194,6 +212,7 @@ export const TeammateOrderSchema = z.strictObject({
   // Added by 20261106190000 (team orders); optional so code can deploy before the migration.
   team: TeammateTeamSchema.nullable().optional(),
   ...RoleFields,
+  ...SessionFields,
 });
 
 /**

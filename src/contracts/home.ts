@@ -56,6 +56,19 @@ export interface HeroTeammate {
   slug?: string;
 }
 
+/**
+ * The Winter Boss (migration 20261203110000, owner decision 2026-12-03): during the Christmas
+ * event every paid order is one hit on a shared boss. Bragging rights only.
+ */
+export interface WinterBoss {
+  /** Total health. */
+  hp: number;
+  /** Paid orders this Christmas, one per payment. */
+  hits: number;
+  /** When the hit that brought it down landed (ISO), null while it stands. */
+  defeatedAt: string | null;
+}
+
 export interface HomeLive {
   onlineNow: number;
   recentMatches: RecentMatch[];
@@ -63,4 +76,6 @@ export interface HomeLive {
   teammates: HeroTeammate[];
   /** Null until the figures could be read once; the page then shows no figures at all. */
   stats: HomeStats | null;
+  /** Present once migration 20261203110000 is applied and the figures could be read. */
+  boss?: WinterBoss;
 }

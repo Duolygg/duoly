@@ -42,7 +42,7 @@ const autoCurrency = CurrencySchema.safeParse(
   Astro.cookies.get('duoly-currency-auto')?.value,
 );
 // Teammates online and recent matches: public, cached per instance (src/server/home/live.ts).
-const { onlineNow, recentMatches, stats, teammates } = await homeLive();
+const { onlineNow, recentMatches, stats, teammates, boss } = await homeLive();
 // Duoly PRO strip and member discount in the order summary (null while PRO_ENABLED is off).
 const pro = await loadProView(account.client, viewer?.role);
 // /?signin=1 opens the sign-in popup (there is no sign-in page), with the line a redirect sent.
@@ -83,6 +83,7 @@ const authMode =
     recentMatches={recentMatches}
     stats={stats}
     teammates={teammates}
+    boss={boss ?? null}
     pro={pro}
     askLogin={askLogin}
     authError={signIn.error ?? signIn.notice ?? null}

@@ -18,6 +18,7 @@ import MatchStage, {
   QueueTimer,
   ReviewForm,
   ReviewThanks,
+  SessionTracker,
   clock,
 } from '../account/MatchStage';
 import { ProofView } from '../proofs/proof-view';
@@ -105,6 +106,8 @@ const AFTER_MATCH = [
   // the chat's one-time Discord invite, as the order chat sends it when the teammate accepts
   [1200, { say: ['system', DISCORD_INVITE_MESSAGE] }],
   [2500, { typing: true }],
+  // the live session tracker (20261203100000): each step is the teammate tapping their desk
+  [3000, { session: 'launching' }],
   [
     4500,
     {
@@ -118,23 +121,31 @@ const AFTER_MATCH = [
     10500,
     {
       typing: false,
+      session: 'invite',
       say: ['teammate', 'Invite sent, see you in the lobby. GL HF!'],
     },
   ],
-  [14000, { phase: 'done' }],
+  [13500, { session: 'lobby' }],
+  [17000, { phase: 'done' }],
   // the review form, filled in like a customer would: stars, two tags, a few words, a €5 tip
-  [15500, { rv: { hover: 5 } }],
-  [16200, { rv: { rating: 5 } }],
-  [17400, { rv: { tags: ['Great comms'] } }],
-  [18200, { rv: { tags: ['Great comms', 'Patient'] } }],
-  [19200, { rv: { text: REVIEW_TEXT } }],
-  [20600, { rv: { tip: TIP } }],
-  [22600, { reviewed: true }],
+  [18500, { rv: { hover: 5 } }],
+  [19200, { rv: { rating: 5 } }],
+  [20400, { rv: { tags: ['Great comms'] } }],
+  [21200, { rv: { tags: ['Great comms', 'Patient'] } }],
+  [22200, { rv: { text: REVIEW_TEXT } }],
+  [23600, { rv: { tip: TIP } }],
+  [25600, { reviewed: true }],
   // then hearts the teammate, which the teammate card shows too
-  [25600, { fav: true }],
+  [28600, { fav: true }],
   // the thank-you holds for 8 s: time to read it, the steps and the covered panel
-  [30600, { restart: true }],
+  [33600, { restart: true }],
 ];
+// the tracker steps in the order they come
+const SESSION_KEYS = {
+  launching: 'launching',
+  invite: 'invite',
+  lobby: 'lobby',
+};
 
 export default class QueuePreview extends React.Component {
   constructor(props) {
@@ -166,6 +177,8 @@ export default class QueuePreview extends React.Component {
       },
       reviewed: false,
       fav: false, // the favorite heart, tapped after the review
+      // live session tracker: when the teammate reported each step (null until then)
+      session: { launching: null, invite: null, lobby: null },
     };
   }
   componentDidMount() {
@@ -225,6 +238,14 @@ export default class QueuePreview extends React.Component {
             ...(step.rv ? { rv: { ...s.rv, ...step.rv } } : {}),
             ...(step.reviewed ? { reviewed: true } : {}),
             ...(step.fav ? { fav: true } : {}),
+            ...(step.session
+              ? {
+                  session: {
+                    ...s.session,
+                    [SESSION_KEYS[step.session]]: Date.now(),
+                  },
+                }
+              : {}),
             ...(step.say
               ? {
                   chat: s.chat.concat({
@@ -260,6 +281,18 @@ export default class QueuePreview extends React.Component {
       rv,
       reviewed,
     } = this.state;
+    const session = this.state.session || {};
+    // where the session stands, as the order room's sessionStage() reads it
+    const stage =
+      phase !== 'matched'
+        ? null
+        : session.lobby
+          ? 'lobby'
+          : session.invite
+            ? 'invite'
+            : session.launching
+              ? 'launching'
+              : 'accepted';
     const game = GAME[GAME_ID];
     // Home passes the selected currency and its converter; on its own the preview shows euros
     const { cur = 'EUR', conv = (p) => p } = this.props;
@@ -291,7 +324,30 @@ export default class QueuePreview extends React.Component {
         ]
       : done
         ? ['GG!', 'Your 3 games with ' + MATE.name + ' are done. How was it?']
-        : [
+        : {
+            launching: [
+              MATE.name + ' is launching ' + game.name,
+              'The invite to ' +
+                ORDER.ign +
+                ' is next. Keep ' +
+                game.name +
+                ' open.',
+            ],
+            invite: [
+              'Your invite is waiting!',
+              'Accept ' +
+                MATE.name +
+                '’s invite to ' +
+                ORDER.ign +
+                ' in ' +
+                game.name +
+                '.',
+            ],
+            lobby: [
+              'You’re in the lobby with ' + MATE.name,
+              'Have a great game. Your chat stays open here if you need anything.',
+            ],
+          }[stage] || [
             MATE.name + ' is on it!',
             'They accepted your order and will invite ' +
               ORDER.ign +
@@ -405,6 +461,16 @@ export default class QueuePreview extends React.Component {
                   </div>
                   <p className="qp-sub">{head[1]}</p>
                   {searching ? <QueueTimer waited={waited} /> : null}
+                  {stage ? (
+                    <SessionTracker
+                      order={{ acceptedAt: matchedAt, session }}
+                      stage={stage}
+                      mate={MATE}
+                      game={game.name}
+                      now={now || matchedAt}
+                      onChat={() => {}}
+                    />
+                  ) : null}
                   {done && reviewed ? (
                     <ReviewThanks
                       name={MATE.name}

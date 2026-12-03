@@ -11,6 +11,7 @@ import QueuePreview from '../../src/components/home/QueuePreview.jsx';
 import {
   DISCORD_INVITE,
   DISCORD_INVITE_MESSAGE,
+  DISCORD_INVITE_OLD,
   isDiscordInvite,
 } from '../../src/site/nav';
 
@@ -23,10 +24,34 @@ const card = 'Voice comms on Discord';
 
 describe('order chat Discord invite', () => {
   it('the migration sends the same text the chat turns into a card', () => {
-    expect(sql).toContain(`'${DISCORD_INVITE_MESSAGE}'`);
-    expect(DISCORD_INVITE).toBe('https://discord.gg/KuVyByUyV4');
+    // 20261105180000 wrote the first invite; 20261203120000 swaps it for discord.gg/duoly
+    expect(sql).toContain(
+      `'${DISCORD_INVITE_MESSAGE.replace(DISCORD_INVITE, DISCORD_INVITE_OLD)}'`,
+    );
+    expect(DISCORD_INVITE).toBe('https://discord.gg/duoly');
     expect(isDiscordInvite(DISCORD_INVITE_MESSAGE)).toBe(true);
     expect(isDiscordInvite('Order complete · GG!')).toBe(false);
+  });
+
+  it('moves both chat messages to discord.gg/duoly, and old chats keep their card', () => {
+    const swap = readFileSync(
+      'supabase/migrations/20261203120000_discord_invite_duoly.sql',
+      'utf8',
+    );
+    expect(swap).toContain(
+      "'public.order_chat_system_events(public.orders)'::regprocedure",
+    );
+    expect(swap).toContain("'public.order_team_sync()'::regprocedure");
+    expect(swap).toContain(
+      `pg_catalog.replace(v_def, '${DISCORD_INVITE_OLD}', '${DISCORD_INVITE}')`,
+    );
+    expect(swap).toContain('raise exception');
+    expect(
+      isDiscordInvite(
+        'Join our Discord for voice comms with your teammate: ' +
+          DISCORD_INVITE_OLD,
+      ),
+    ).toBe(true);
   });
 
   it('is sent once per customer, under a durable marker the chat cap cannot prune', () => {
