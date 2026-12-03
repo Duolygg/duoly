@@ -25,6 +25,9 @@ const pages = [
   // they only reach the shared copy and structured-data checks below.
   '/coaching',
   '/find-gaming-buddies',
+  // The e-girl landing page. Profiles are off in this suite, so it renders its
+  // empty-grid booking line; tests/profiles/e-girls.spec.ts covers the grid.
+  '/e-girls',
 ];
 for (const path of pages) {
   test(`SEO SSR and no-JS content ${path}`, async ({ browser }) => {

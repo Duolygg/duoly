@@ -742,7 +742,15 @@ const tickerSet = recentShown.length
       <section class="md-row" aria-labelledby={`md-row-${row.id}`}>
         <div class="md-row-head">
           <h2 id={`md-row-${row.id}`}>{row.title}</h2>
-          <p>{row.note}</p>
+          <p>
+            {row.note}
+            {row.link && (
+              <>
+                {' '}
+                <a href={row.link.href}>{row.link.label}</a>
+              </>
+            )}
+          </p>
         </div>
         <div class="md-row-track">
           {row.cards.map((card, i) => (

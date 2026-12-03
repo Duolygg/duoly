@@ -347,7 +347,7 @@ test('original layout, server queue, real chat transport and private completion 
     .fill('Hello customer');
   await page.getByRole('button', { name: 'Send message', exact: true }).click();
   await expect(page.getByText('Hello customer', { exact: true })).toBeVisible();
-  await expect(page.getByText('Sent', { exact: false })).toBeVisible();
+  await expect(page.getByText(/· Sent$/)).toBeVisible();
   expect(requests.some((p) => /heartbeat|leaderboard|preview/.test(p))).toBe(
     false,
   );
