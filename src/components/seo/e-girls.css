@@ -582,7 +582,7 @@
 }
 
 /* Guide: a reading measure of about 70 characters. */
-.eg-guide > * {
+.seo-page .eg-guide > * {
   max-width: 70ch;
 }
 .seo-page .eg-guide h3 {
@@ -714,6 +714,7 @@
     font-size: 18px;
   }
   .eg-games li:nth-child(n + 3),
+  .eg-tag:nth-child(n + 3),
   .eg-quote {
     display: none;
   }
