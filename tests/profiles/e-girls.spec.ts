@@ -114,6 +114,24 @@ test('/e-girls: Book on a card leaves her slug for the sign-in and opens booking
   );
 });
 
+test('/e-girls: each card books a named game and service with her', async ({
+  page,
+}) => {
+  await page.goto('/e-girls');
+  const card = page.locator('[data-egirl]').first();
+  const buttons = card.locator('.eg-opt-btn');
+  expect(await buttons.count()).toBeGreaterThan(0);
+  for (const href of await buttons.evaluateAll((els) =>
+    els.map((el) => el.getAttribute('href')),
+  )) {
+    expect(href).toMatch(/^\/\?game=[a-z0-9-]+&service=[a-z0-9-]+/);
+  }
+  await expect(buttons.first().locator('.eg-opt-title')).not.toBeEmpty();
+  await expect(buttons.first().locator('.eg-opt-price strong')).toContainText(
+    '€',
+  );
+});
+
 test('/e-girls: with profiles off the page still sells', async ({ page }) => {
   const response = await page.goto(`http://127.0.0.1:${port + 1}/e-girls`);
   expect(response?.status()).toBe(200);

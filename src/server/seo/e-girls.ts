@@ -217,3 +217,105 @@ export function egirlSchemas(input: {
   );
   return [collection, service, faq] as const;
 }
+
+/** What each card service is, in a few words. Kept to what the catalog promises. */
+const EGIRL_OPTION_NOTES: Record<string, string> = {
+  gg1: 'Casual games together',
+  gg2: 'Ranked games, playing to win',
+  chat: 'Talk about anything on voice',
+  watch: 'Streams, shows or videos together',
+  sleep: 'Calm call while you fall asleep',
+};
+
+/** The Social sessions a card offers as buttons; the rest sit behind "More Social sessions". */
+const CARD_SOCIAL = ['chat', 'watch', 'sleep'] as const;
+
+/** One bookable service on a Gamer Girl's card: the click names exactly what is ordered. */
+export interface EgirlOption {
+  id: string;
+  title: string;
+  /** One plain line on what the session is, so the buttons are not just prices. */
+  note: string;
+  /** The engine price as shown at checkout, e.g. "€4.99". */
+  price: string;
+  unit: string;
+  /** True when the price follows the customer's rank, so the card says "from". */
+  ranked: boolean;
+  href: string;
+}
+
+export interface EgirlGameOptions {
+  gameId: string;
+  social: boolean;
+  options: EgirlOption[];
+  /** Social only: the tab with every session, when the card shows a few. */
+  more?: string;
+}
+
+/**
+ * Per game she is approved for, the services that can be booked with her, in the order of her
+ * profile with Social last. A game: Gamer Girl Duo and Gamer Girl Ranked (or the cheapest
+ * teammate service where the catalog sells no Gamer Girl service). Social: the first sessions.
+ * Prices and links come from the same engine and deep links checkout uses.
+ */
+export function egirlOptions(
+  card: Pick<PublicTeammateCard, 'game' | 'games'>,
+  booking: (gameId: string, pick: { service?: string; tab?: string }) => string,
+): {
+  gameId: string;
+  social: boolean;
+  options: EgirlOption[];
+  more?: string;
+}[] {
+  const ids = [...new Set([card.game, ...(card.games ?? [])])];
+  const ordered = [
+    ...ids.filter((id) => id !== 'social'),
+    ...ids.filter((id) => id === 'social'),
+  ];
+  const option = (gameId: string, entry: EgirlPriceCard): EgirlOption => ({
+    id: entry.offer.id,
+    title: entry.offer.title,
+    note: EGIRL_OPTION_NOTES[entry.offer.id] ?? '',
+    price: entry.offer.display,
+    unit: entry.offer.unit,
+    ranked: entry.ranked,
+    href: booking(gameId, { service: entry.offer.id }),
+  });
+  return ordered.flatMap((gameId): EgirlGameOptions[] => {
+    if (gameId === 'social') {
+      const all = hangCards();
+      const options = CARD_SOCIAL.flatMap(
+        (id) => all.find((entry) => entry.offer.id === id) ?? [],
+      ).map((entry) => option('social', entry));
+      return options.length
+        ? [
+            {
+              gameId,
+              social: true,
+              options,
+              more:
+                all.length > options.length
+                  ? booking('social', { tab: 'gg' })
+                  : undefined,
+            },
+          ]
+        : [];
+    }
+    let entries = cheapestPerService(gameId, ['gg1', 'gg2']);
+    if (!entries.length) {
+      const first = seoOffers(gameId, 'teammate', EGIRL_CONTEXT).sort(
+        (a, b) => a.amountMinor - b.amountMinor,
+      )[0];
+      entries = first ? cheapestPerService(gameId, [first.id]).slice(0, 1) : [];
+    }
+    return entries.length
+      ? [
+          {
+            gameId,
+            social: false,
+            options: entries.map((entry) => option(gameId, entry)),
+          },
+        ]
+      : [];
+  });
+}

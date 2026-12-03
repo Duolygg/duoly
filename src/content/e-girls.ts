@@ -76,10 +76,10 @@ export const egirlTrust = (f: EgirlFacts) => [
 ];
 
 export const egirlGridIntro =
-  'Every card is a verified Gamer Girl with a public profile on Duoly.';
+  'Every card is a verified Gamer Girl with a public profile on Duoly. Pick the game or session you want with her, and the booking page opens with exactly that selected.';
 
 export const egirlBookNote =
-  'Press Book and she is added to your favorites, which means she sees your order the moment it goes live. If she is in another session, a different verified Gamer Girl can take it, and the first minutes are yours to see if the match feels right.';
+  'Pick a session with her and she is added to your favorites, which means she sees your order the moment it goes live. If she is in another session, a different verified Gamer Girl can take it, and the first minutes are yours to see if the match feels right.';
 
 export const egirlEmpty =
   'Gamer Girl profiles appear here as soon as they go public. You can book right now: your order goes to every verified Gamer Girl, and the first to accept joins you.';
@@ -94,7 +94,7 @@ export const egirlHangIntro =
   'Social is time together on voice with no match to win. Every activity costs the same per hour, and a longer order takes a discount before you pay.';
 
 export const egirlSteps = (f: EgirlFacts) => [
-  '**Pick her, or let us match you.** Press Book on her card and she joins your favorites, so your order reaches her the moment it goes live. Book a session straight from the price cards and the first verified Gamer Girl to accept takes it.',
+  '**Pick her, or let us match you.** Pick a game or session on her card and she joins your favorites, so your order reaches her the moment it goes live. Book a session straight from the price cards and the first verified Gamer Girl to accept takes it.',
   `**Pay once.** One payment through Stripe with ${f.methods} or a local method. There is no booking fee, no payment surcharge and no subscription, so the price shown is the price you pay.`,
   '**She joins your Discord voice.** Say hi in the order chat, share your Discord name and start playing or talking. You both stay on your own accounts the whole time.',
 ];
@@ -177,7 +177,7 @@ export const egirlSafeAnswer =
 export const egirlFaq = (f: EgirlFacts): [string, string][] => [
   [
     'Can I pick a specific e-girl?',
-    'Yes. Press Book on her card or her profile and she is saved as your favorite, so she sees your order the moment it goes live. The first verified Gamer Girl to accept takes the order, so she may not take every one.',
+    'Yes. Pick a session on her card or her profile and she is saved as your favorite, so she sees your order the moment it goes live. The first verified Gamer Girl to accept takes the order, so she may not take every one.',
   ],
   [
     "What if we don't click?",

@@ -209,16 +209,18 @@
   font-size: 15px;
 }
 .eg-grid {
+  align-items: start;
   list-style: none;
   padding: 0;
   margin: 24px 0 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
 }
 .seo-page .eg-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
   max-width: none;
   border-radius: 22px;
   overflow: hidden;
@@ -323,28 +325,6 @@
   font-size: 14px;
   color: #cfc4ea;
 }
-.eg-games {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.seo-page .eg-games li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 9px 3px 4px;
-  border-radius: 999px;
-  border: 1px solid var(--eg-line);
-  font-size: 13px;
-  line-height: 1.3;
-  color: #eadff7;
-}
-.eg-games img {
-  border-radius: 6px;
-}
 .eg-tag {
   padding: 3px 9px;
   border-radius: 999px;
@@ -368,20 +348,6 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.eg-actions {
-  display: grid;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 6px;
-}
-.seo-page .eg-from {
-  margin: 0;
-  font-size: 14px;
-  color: var(--eg-muted);
-}
-.seo-page .eg-book {
-  width: 100%;
-}
 .seo-page .eg-profile {
   justify-self: center;
   font-size: 14px;
@@ -389,6 +355,7 @@
 }
 .seo-page .eg-note {
   margin: 18px 0 0;
+  max-width: 72ch;
   font-size: 15px;
   color: #b8abd8;
 }
@@ -626,7 +593,7 @@
 
 @media (max-width: 1100px) {
   .eg-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 860px) {
@@ -702,36 +669,28 @@
     font-size: 15px;
   }
   .eg-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 16px;
   }
   .seo-page > .eg-girls {
     margin-top: 20px;
   }
-  .eg-body {
-    padding: 2px 12px 14px;
-    gap: 8px;
+  .seo-page .eg-card {
+    grid-template-columns: 112px minmax(0, 1fr);
+    column-gap: 14px;
+    padding: 14px;
   }
   .seo-page .eg-name {
-    font-size: 18px;
+    font-size: 20px;
   }
-  .seo-page .eg-games li {
-    max-width: 100%;
+  .eg-opt-go {
+    display: none;
   }
-  .eg-games li span {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .seo-page .eg-opt-btn {
+    padding: 10px;
   }
-  .eg-games li:nth-child(n + 3),
   .eg-tag:nth-child(n + 3),
   .eg-quote {
     display: none;
-  }
-  .seo-page .eg-book {
-    padding: 8px 10px;
-    font-size: 15px;
   }
   .eg-trust {
     margin-top: 18px;
@@ -764,6 +723,231 @@
 @media (prefers-reduced-motion: reduce) {
   .seo-page .eg-card,
   .seo-page .eg-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* The card's photo fills the left column on desktop, whatever the options' height. */
+/* Card: photo beside her name and details, the booking options across the full width below. */
+.seo-page .eg-card {
+  grid-template-columns: 150px minmax(0, 1fr);
+  column-gap: 18px;
+  padding: 18px;
+  align-items: start;
+  align-content: start;
+}
+.eg-card .eg-photo {
+  grid-row: span 4;
+  aspect-ratio: 4 / 5;
+  min-height: 0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.eg-card .eg-photo::after {
+  display: none;
+}
+.eg-card .eg-online {
+  top: auto;
+  bottom: 6px;
+  left: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.eg-card .eg-body {
+  display: contents;
+}
+.eg-card .eg-body > * {
+  grid-column: 2;
+}
+.eg-card .eg-body > .eg-options,
+.eg-card .eg-body > .eg-profile {
+  grid-column: 1 / -1;
+}
+.eg-card .eg-options {
+  margin-top: 14px;
+}
+.seo-page .eg-name {
+  font-size: 24px;
+}
+.seo-page .eg-langs {
+  margin-top: 6px;
+}
+.seo-page .eg-meta,
+.seo-page .eg-tags {
+  margin-top: 6px;
+}
+
+/* Booking options: one block per game she plays, one button per service. */
+.eg-options {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+.eg-opt {
+  padding: 0;
+}
+.seo-page .eg-opt-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f3eeff;
+}
+.eg-opt-game {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+}
+.eg-opt-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.seo-page .eg-opt-kind {
+  margin-left: auto;
+  flex: none;
+  color: var(--eg-muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.eg-opt-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.seo-page .eg-opt-list li {
+  max-width: none;
+  margin: 0;
+}
+.seo-page .eg-opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 22%, #1c1236),
+    #1a1130
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 38%, transparent);
+  color: #f3eeff;
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+.seo-page .eg-opt-btn:hover,
+.seo-page .eg-opt-btn:focus-visible {
+  transform: translateY(-1px);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 34%, #1c1236),
+    #22163d
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 70%, transparent),
+    0 10px 24px -12px var(--accent);
+}
+.eg-opt-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 80%, #ffffff 0%),
+    color-mix(in srgb, var(--accent) 55%, #2a0f4a)
+  );
+  color: #ffffff;
+  box-shadow: 0 6px 14px -8px var(--accent);
+}
+.eg-opt-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+.eg-opt-title {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.eg-opt-note {
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--eg-muted);
+}
+.eg-opt-price {
+  flex: none;
+  margin-left: auto;
+  text-align: right;
+  line-height: 1.2;
+  font-size: 12px;
+  color: var(--eg-muted);
+}
+.eg-opt-price strong {
+  display: block;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+.eg-opt-go {
+  flex: none;
+  display: grid;
+  color: color-mix(in srgb, var(--accent) 60%, #ffffff);
+  opacity: 0.9;
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease;
+}
+.eg-opt-go .eg-svc-ico {
+  width: 18px;
+  height: 18px;
+}
+.seo-page .eg-opt-btn:hover .eg-opt-go {
+  transform: translateX(2px);
+  opacity: 1;
+}
+.seo-page .eg-opt-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 4px 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #e2ccff;
+}
+.seo-page .eg-opt-more .eg-svc-ico {
+  width: 16px;
+  height: 16px;
+}
+.seo-page .eg-card .eg-profile {
+  justify-self: start;
+  margin-top: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .seo-page .eg-opt-btn,
+  .seo-page .eg-opt-btn:hover,
+  .eg-opt-go {
     transition: none;
     transform: none;
   }

@@ -13,6 +13,7 @@ import {
   EGIRL_CONTEXT,
   egirlCards,
   egirlFacts,
+  egirlOptions,
   egirlPriced,
   egirlSchemas,
   hangCards,
@@ -275,5 +276,40 @@ describe('/e-girls copy rules', () => {
       seen.has(s) ? true : (seen.add(s), false),
     );
     expect(repeats).toEqual([]);
+  });
+});
+
+describe('egirlOptions', () => {
+  const link = (gameId: string, pick: { service?: string; tab?: string }) =>
+    `/?game=${gameId}&${pick.service ? `service=${pick.service}` : `tab=${pick.tab}`}`;
+
+  it('gives every approved game its own bookable services, Social last', () => {
+    const groups = egirlOptions(
+      { game: 'social', games: ['social', 'val'] },
+      link,
+    );
+    expect(groups.map((g) => g.gameId)).toEqual(['val', 'social']);
+    const val = groups[0]!;
+    expect(val.options.map((o) => o.id)).toEqual(['gg1', 'gg2']);
+    for (const o of val.options) {
+      expect(o.href).toBe(`/?game=val&service=${o.id}`);
+      expect(o.price).toMatch(/^€\d/);
+      expect(o.note.length).toBeGreaterThan(0);
+    }
+    const social = groups[1]!;
+    expect(social.social).toBe(true);
+    expect(social.options.map((o) => o.id)).toEqual(['chat', 'watch', 'sleep']);
+    expect(social.more).toBe('/?game=social&tab=gg');
+  });
+
+  it('prices each button with the same engine as checkout', () => {
+    const [val] = egirlOptions({ game: 'val', games: [] }, link);
+    const offers = seoOffers('val', 'gg', EGIRL_CONTEXT);
+    for (const o of val!.options) {
+      const engine = offers
+        .filter((offer) => offer.id === o.id)
+        .sort((a, b) => a.amountMinor - b.amountMinor)[0];
+      expect(engine?.display).toBe(o.price);
+    }
   });
 });

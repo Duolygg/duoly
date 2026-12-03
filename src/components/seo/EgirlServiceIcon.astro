@@ -1,0 +1,69 @@
+---
+/** Line icons for the services on an /e-girls card: one per Gamer Girl or Social service. */
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+const paths: Record<string, string[]> = {
+  // Gamer Girl Duo: two players side by side.
+  gg1: [
+    'M7.5 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
+    'M2.5 16.5c.6-2.9 2.6-4.5 5-4.5s4.4 1.6 5 4.5',
+    'M13 4a2.6 2.6 0 0 1 0 5.2M14.6 12.2c1.6.6 2.6 2 2.9 4.3',
+  ],
+  // Gamer Girl Ranked: climbing arrow.
+  gg2: ['M3 14.5 8 9.5l3 3 6-6.5', 'M12.5 6h4.5v4.5'],
+  // 1v1: two crossed blades.
+  gg1v1: [
+    'M3.5 3.5 11 11M3.5 3.5h3M3.5 3.5v3',
+    'M16.5 3.5 9 11M16.5 3.5h-3M16.5 3.5v3',
+    'M6 14.5 8.5 12M14 14.5 11.5 12M5 13.5l1.5 1.5M15 13.5 13.5 15',
+  ],
+  // New Player Buddy: a sprout.
+  ggbuddy: [
+    'M10 17V9.5',
+    'M10 10C10 6.5 7.5 4.5 4 4.5c0 3.5 2.5 5.5 6 5.5Z',
+    'M10 12.5c0-3 2-4.5 5.5-4.5 0 3-2 4.5-5.5 4.5Z',
+  ],
+  // Hype Squad: a spark.
+  gghype: [
+    'M10 2.5v4M10 13.5v4M2.5 10h4M13.5 10h4',
+    'M5 5l2.2 2.2M15 15l-2.2-2.2M15 5l-2.2 2.2M5 15l2.2-2.2',
+  ],
+  // Just Chat: speech bubble.
+  chat: [
+    'M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v6.5A1.5 1.5 0 0 1 16 14H9l-4 3v-3H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5Z',
+    'M6.5 9.25h.01M10 9.25h.01M13.5 9.25h.01',
+  ],
+  // Watch Together: a screen with play.
+  watch: [
+    'M3.5 4.5h13A1.5 1.5 0 0 1 18 6v7.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 2 13.5V6a1.5 1.5 0 0 1 1.5-1.5Z',
+    'M8.5 7.5v4.5l4-2.25-4-2.25ZM7 17.5h6',
+  ],
+  // Sleep Call: moon.
+  sleep: ['M15.5 12.5A6.5 6.5 0 0 1 7.5 3.5a6.5 6.5 0 1 0 8 9Z'],
+  more: ['M10 4.5v11M4.5 10h11'],
+  arrow: ['M4 10h12M11.5 5.5 16 10l-4.5 4.5'],
+};
+const d = paths[name] ?? paths.gg1!;
+---
+
+<svg
+  class="eg-svc-ico"
+  viewBox="0 0 20 20"
+  width="20"
+  height="20"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  {d.map((path) => (
+    <path
+      d={path}
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  ))}
+</svg>
