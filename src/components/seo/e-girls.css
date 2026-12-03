@@ -588,6 +588,19 @@
   border-left: 3px solid #d6bbff;
 }
 
+.eg-checks {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+.seo-page .eg-checks li {
+  margin: 6px 0;
+  padding-left: 4px;
+}
+.eg-checks li::marker {
+  color: #d6bbff;
+  font-weight: 700;
+}
+
 /* Closing */
 .seo-page .eg-closing {
   grid-template-columns: minmax(0, 1fr) auto;

@@ -79,7 +79,7 @@ export const egirlGridIntro =
   'Every card is a verified Gamer Girl with a public profile on Duoly.';
 
 export const egirlBookNote =
-  'Press Book and she is added to your favorites, which means she sees your order the moment it goes live. If she is in another session, a different verified Gamer Girl can take it, and you decide in the first minutes whether the match feels right.';
+  'Press Book and she is added to your favorites, which means she sees your order the moment it goes live. If she is in another session, a different verified Gamer Girl can take it, and the first minutes are yours to see if the match feels right.';
 
 export const egirlEmpty =
   'Gamer Girl profiles appear here as soon as they go public. You can book right now: your order goes to every verified Gamer Girl, and the first to accept joins you.';
@@ -105,11 +105,11 @@ export const egirlDecision = (f: EgirlFacts) =>
 export const egirlSafety: [string, string][] = [
   [
     'Verified and 18+.',
-    'Every Gamer Girl is verified by Duoly before her first order, and customers and Gamer Girls must both be 18 or older.',
+    'Every Gamer Girl on Duoly is verified, and customers and Gamer Girls must both be 18 or older.',
   ],
   [
     'Friendly company only.',
-    'Sessions are for playing, chatting and hanging out. Any request beyond friendly company ends the session and can end the account.',
+    'Sessions are for playing, chatting and hanging out, as the [terms](/terms) set out for both sides.',
   ],
   [
     'Your accounts stay yours.',
@@ -117,7 +117,7 @@ export const egirlSafety: [string, string][] = [
   ],
   [
     'Something feels off?',
-    'Report it from the order room or write to support. A person at Duoly reviews every refund request.',
+    'For a no-show, an early exit or toxic behavior, report it from the order room. A person at Duoly reviews it and can refund the order to your balance.',
   ],
 ];
 
@@ -146,13 +146,33 @@ export const egirlFindRoutes: [string, string][] = [
     'Streamer communities.',
     'Regular viewers often queue together after a stream ends.',
   ],
+  [
+    'Subreddits for your game.',
+    'Weekly LFG threads are slower, but good for finding a regular group in your time zone.',
+  ],
+];
+
+export const egirlCheckIntro =
+  'Whichever route you take, a few questions save a wasted evening:';
+
+export const egirlChecks: string[] = [
+  'Do you share a language and a time zone, so the call happens at a sensible hour for both of you?',
+  'Does she play your game, on your server, near your rank?',
+  'Do you want to win, to learn, or just to talk? Say it before the first queue.',
+  'Is the price agreed in advance, with a clear way to get your money back?',
 ];
 
 export const egirlFindPaid =
   'A paid session is for the evenings you want someone friendly on voice right now, with the time, the game and the mood settled before anyone queues. Our [gaming buddies guide](/find-gaming-buddies) walks through every free route in detail, and the [Duoly and E-Pal comparison](/compare/e-pal) sets prices and refund rules side by side.';
 
+export const egirlWhatMore =
+  'The word grew out of an online style, and our guide on [what an e-girl is](/blog/what-is-an-egirl) covers where it came from. Here it simply names the Gamer Girl you play with: someone who likes games, likes voice chat and is good company on a quiet evening.';
+
+export const egirlRedFlags =
+  'The same signs of a scam apply on every platform. Walk away from anyone who asks for your login, wants payment outside the site, or pushes you to move the chat somewhere private before a session is booked.';
+
 export const egirlSafeAnswer =
-  'Yes, as long as everything stays on the platform. Payment, chat and reports run through your order room, nobody needs your login, and private payments are against the rules. Read the [fees and refunds](/fees-and-refunds) page before you book, and the [terms](/terms) for the full rules.';
+  'Yes, when everything stays on Duoly. Payment, chat and reports run through your order room, so never send a private payment, and nobody needs your login. The [fees and refunds](/fees-and-refunds) page lists every case where money comes back.';
 
 export const egirlFaq = (f: EgirlFacts): [string, string][] => [
   [

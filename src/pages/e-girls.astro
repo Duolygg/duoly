@@ -52,6 +52,10 @@ import {
   EGIRLS_TITLE,
   egirlAnswer,
   egirlBookNote,
+  egirlCheckIntro,
+  egirlChecks,
+  egirlRedFlags,
+  egirlWhatMore,
   egirlClosing,
   egirlCostParagraphs,
   egirlDecision,
@@ -601,7 +605,7 @@ const sticky = {
         <ul>
           {egirlSafety.map(([head, text]) => (
             <li>
-              <strong>{head}</strong> {text}
+              <strong>{head}</strong> <span set:html={rich(text)} />
             </li>
           ))}
         </ul>
@@ -616,6 +620,7 @@ const sticky = {
     <section class="eg-guide" aria-labelledby="guide-h">
       <h2 id="guide-h">What is an e-girl gaming service?</h2>
       <p class="eg-answer">{egirlAnswer}</p>
+      <p set:html={rich(egirlWhatMore)} />
       <h3>How much does it cost to play with an e-girl?</h3>
       {egirlCostParagraphs(facts).map((text) => (
         <p>{text}</p>
@@ -629,9 +634,16 @@ const sticky = {
           </li>
         ))}
       </ul>
+      <p>{egirlCheckIntro}</p>
+      <ol class="eg-checks">
+        {egirlChecks.map((check) => (
+          <li>{check}</li>
+        ))}
+      </ol>
       <p set:html={rich(egirlFindPaid)} />
       <h3>Is it safe?</h3>
       <p set:html={rich(egirlSafeAnswer)} />
+      <p>{egirlRedFlags}</p>
     </section>
 
     <Faq heading="Questions about playing with an e-girl" items={faqItems} />
