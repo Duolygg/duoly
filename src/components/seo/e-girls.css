@@ -467,6 +467,9 @@
   color: #f3eeff;
 }
 .eg-table-wrap {
+  /* Positioned, so the visually hidden header cell scrolls with the table
+     instead of widening the page on a phone. */
+  position: relative;
   overflow-x: auto;
   margin-top: 14px;
   border-radius: 18px;

@@ -89,7 +89,9 @@ test('/e-girls: SSR, Gamer Girls only, engine prices and valid JSON-LD', async (
 
   /* No sideways scroll on either viewport. */
   const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - window.innerWidth,
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
   );
   expect(overflow).toBeLessThanOrEqual(0);
 });
