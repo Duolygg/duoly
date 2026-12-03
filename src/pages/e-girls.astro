@@ -37,16 +37,15 @@ import {
 import { homeLive } from '../server/home/live';
 import { FREE_REROLLS, REROLL_MINUTES } from '../server/seo/booking';
 import { AUTO_CANCEL_MINUTES } from '../server/seo/fees';
-import { faqSchema, serviceSchema } from '../server/seo/offers';
 import {
   egirlCards,
   egirlFacts,
-  egirlPriced,
+  egirlSchemas,
   hangCards,
   otherGames,
   playCards,
 } from '../server/seo/e-girls';
-import { rich, plain } from '../components/seo/rich';
+import { rich } from '../components/seo/rich';
 import {
   EGIRLS_H1,
   EGIRLS_PATH,
@@ -72,12 +71,7 @@ import {
   egirlSteps,
   egirlTrust,
 } from '../content/e-girls';
-import {
-  serializeJsonLd,
-  bookingHref,
-  CONTENT_DATES,
-  organizationSchema,
-} from '../site/seo';
+import { serializeJsonLd, bookingHref } from '../site/seo';
 import {
   CATALOG_PRICES_UPDATED,
   CATALOG_PRICES_UPDATED_LABEL,
@@ -101,7 +95,6 @@ const facts = egirlFacts(AUTO_CANCEL_MINUTES, FREE_REROLLS, REROLL_MINUTES);
 const play = playCards();
 const others = otherGames();
 const hang = hangCards();
-const priced = egirlPriced();
 const social = entryPrice('social')!;
 const socialHref = bookingHref('social', { tab: 'gg' });
 const description = egirlDescription(facts);
@@ -121,45 +114,13 @@ const gamesOf = (ids: string[] | undefined, lead: string) =>
 
 /* Structured data: the shown profiles that pass the quality rule, the real engine offers, and
    the visible questions word for word. */
-const indexed = new Set(indexable.map((p) => p.slug));
-const listed = girls.filter((g) => indexed.has(g.slug));
-const collection = {
-  '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: EGIRLS_TITLE.replace(/ \| Duoly$/, ''),
-  url: new URL(path, Astro.site!).href,
+const [collection, service, faqLd] = egirlSchemas({
+  girls,
+  indexable: indexable.map((p) => p.slug),
   description,
-  dateModified: CONTENT_DATES[path],
-  isPartOf: { '@id': new URL('/#website', Astro.site!).href },
-  publisher: organizationSchema(Astro.site!),
-  ...(listed.length
-    ? {
-        mainEntity: {
-          '@type': 'ItemList',
-          numberOfItems: listed.length,
-          itemListElement: listed.map((g, index) => ({
-            '@type': 'ListItem',
-            position: index + 1,
-            url: new URL(
-              `/teammates/${encodeURIComponent(g.slug)}`,
-              Astro.site!,
-            ).href,
-          })),
-        },
-      }
-    : {}),
-};
-const service = serviceSchema(
-  'Gamer Girl sessions on Duoly',
-  path,
-  priced.map((card) => card.offer),
-  Astro.site!,
-);
-const faqLd = faqSchema(
-  faqItems.map(([q, a]) => [q, plain(a)] as [string, string]),
-  path,
-  Astro.site!,
-);
+  faq: faqItems,
+  site: Astro.site!,
+});
 const sticky = {
   id: 'chat',
   title: 'a Social session',
@@ -501,7 +462,7 @@ const sticky = {
       <h3 class="eg-group">Play together</h3>
       <p>{egirlPlayIntro(facts)}</p>
       <ul class="eg-prices">
-        {play.map(({ offer }) => (
+        {play.map(({ offer, ranked }) => (
           <li class="card eg-price-card">
             <p class="eg-game">
               <img
@@ -518,6 +479,7 @@ const sticky = {
             <span class="who">{offer.tier}</span>
             <p class="eg-desc">{offer.desc}</p>
             <p class="price" data-price-minor={offer.amountMinor}>
+              {ranked && 'from '}
               <span class="money">{offer.display}</span> / {offer.unit}
             </p>
             <a
@@ -565,6 +527,7 @@ const sticky = {
                     <td>
                       {card ? (
                         <span data-price-minor={card.offer.amountMinor}>
+                          {card.ranked && 'from '}
                           {card.offer.display} / {card.offer.unit}
                         </span>
                       ) : (

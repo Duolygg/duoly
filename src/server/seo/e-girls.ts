@@ -9,12 +9,18 @@
  * node to.
  */
 import type { PublicTeammateCard } from '../../contracts/teammate-profile';
-import { FEATURED_EGIRLS } from '../../content/e-girls';
 import { servicesFor } from '../../design-reference/lib/catalog.js';
 import { SITE_GAMES } from '../../site/games';
 import { gameHasSupply } from '../../site/supply';
+import { CONTENT_DATES, organizationSchema } from '../../site/seo';
+import { plain } from '../../components/seo/rich';
+import {
+  EGIRLS_PATH,
+  EGIRLS_TITLE,
+  FEATURED_EGIRLS,
+} from '../../content/e-girls';
 import { ALT_METHODS, CARD_WALLETS } from './booking';
-import { seoOffers } from './offers';
+import { faqSchema, seoOffers, serviceSchema } from './offers';
 
 /** Every price on the page is quoted in euro, like the profiles and the directory. */
 export const EGIRL_CONTEXT = {
@@ -157,4 +163,57 @@ export function egirlFacts(
     otherGames: otherGames().map((entry) => entry.game.name),
     methods: `card, ${[...CARD_WALLETS, ...ALT_METHODS].join(', ')}`,
   };
+}
+
+/**
+ * The page's three JSON-LD blocks: the collection of shown profiles that pass
+ * the profile quality rule (`indexable`), the Service with every priced
+ * element in page order, and the visible questions word for word.
+ */
+export function egirlSchemas(input: {
+  girls: PublicTeammateCard[];
+  indexable: string[];
+  description: string;
+  faq: [string, string][];
+  site: URL;
+}) {
+  const { site } = input;
+  const indexed = new Set(input.indexable);
+  const listed = input.girls.filter((girl) => indexed.has(girl.slug));
+  const collection = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: EGIRLS_TITLE.replace(/ \| Duoly$/, ''),
+    url: new URL(EGIRLS_PATH, site).href,
+    description: input.description,
+    dateModified: CONTENT_DATES[EGIRLS_PATH],
+    isPartOf: { '@id': new URL('/#website', site).href },
+    publisher: organizationSchema(site),
+    ...(listed.length
+      ? {
+          mainEntity: {
+            '@type': 'ItemList',
+            numberOfItems: listed.length,
+            itemListElement: listed.map((girl, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              url: new URL(`/teammates/${encodeURIComponent(girl.slug)}`, site)
+                .href,
+            })),
+          },
+        }
+      : {}),
+  };
+  const service = serviceSchema(
+    'Gamer Girl sessions on Duoly',
+    EGIRLS_PATH,
+    egirlPriced().map((card) => card.offer),
+    site,
+  );
+  const faq = faqSchema(
+    input.faq.map(([question, answer]) => [question, plain(answer)]),
+    EGIRLS_PATH,
+    site,
+  );
+  return [collection, service, faq] as const;
 }

@@ -29,9 +29,9 @@ export const EGIRLS_H1 = 'Play with an e-girl';
 
 /** The figures the copy needs, all read from the engine or the booking facts. */
 export interface EgirlFacts {
-  /** Cheapest Gamer Girl game session on the page, e.g. "€2.49". */
+  /** Cheapest Gamer Girl game session on the page, formatted for display. */
   gameFrom: string;
-  /** Cheapest Social hour, e.g. "€12.99". */
+  /** Cheapest Social hour, formatted for display. */
   socialFrom: string;
   /** League of Legends Gamer Girl Duo, per game. */
   lolDuo: string;
@@ -109,7 +109,7 @@ export const egirlSafety: [string, string][] = [
   ],
   [
     'Friendly company only.',
-    'Sessions are for playing, chatting and hanging out. A dating, romantic or sexual request ends the session and can end the account.',
+    'Sessions are for playing, chatting and hanging out. Any request beyond friendly company ends the session and can end the account.',
   ],
   [
     'Your accounts stay yours.',
