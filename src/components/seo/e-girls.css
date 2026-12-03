@@ -133,6 +133,8 @@
 .eg-tile img.is-photo,
 .eg-photo img.is-photo {
   object-fit: cover;
+  /* Selfies put the face in the upper third: keep it in frame instead of the torso. */
+  object-position: 50% 18%;
   padding: 0;
 }
 .eg-tile-name {
@@ -150,7 +152,7 @@
 .eg-oncall {
   position: absolute;
   top: -14px;
-  right: -6px;
+  right: 12px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -653,7 +655,7 @@
   }
   .eg-strip {
     display: flex;
-    gap: 12px;
+    gap: 8px;
     list-style: none;
     margin: 16px -18px 0;
     padding: 4px 18px;
@@ -668,15 +670,15 @@
     display: grid;
     justify-items: center;
     gap: 6px;
-    width: 72px;
+    width: 62px;
     color: #f3eeff;
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
   }
   .eg-strip img {
-    width: 64px;
-    height: 64px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     object-fit: contain;
     padding: 8px;
@@ -690,7 +692,7 @@
     padding: 0;
   }
   .eg-strip span {
-    max-width: 72px;
+    max-width: 62px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -712,6 +714,15 @@
   }
   .seo-page .eg-name {
     font-size: 18px;
+  }
+  .seo-page .eg-games li {
+    max-width: 100%;
+  }
+  .eg-games li span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .eg-games li:nth-child(n + 3),
   .eg-tag:nth-child(n + 3),
