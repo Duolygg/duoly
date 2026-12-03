@@ -1,0 +1,756 @@
+---
+/*
+ * /e-girls: one page for every "play with an e-girl" search. People first: the hero shows real
+ * Gamer Girl photos, the grid of public Gamer Girl profiles follows straight after, and the
+ * booking facts sit next to the decision they belong to. Every price is the checkout's own quote
+ * (src/server/seo/e-girls.ts) and every count is a real one, so the page has no figure a
+ * customer could not check.
+ *
+ * Profiles are read the way /games/<game>/teammates reads them: through the public card RPC, or
+ * the fixtures when PUBLIC_PROFILE_FIXTURES is on outside production. With profiles switched off
+ * the page still renders and still sells: the grid steps aside for a plain booking line.
+ */
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import Faq from '../components/seo/Faq.astro';
+import StickyBook from '../components/seo/StickyBook.astro';
+import '../components/seo/seo.css';
+import '../components/seo/e-girls.css';
+import { pageViewer } from '../site/viewer';
+import {
+  publicProfilesEnabled,
+  fixturesEnabled,
+  loadTeammateCards,
+  loadIndexableProfiles,
+} from '../server/teammates/public-profiles';
+import { entryPrice } from '../server/teammates/directory';
+import {
+  bookingMode,
+  profileGame,
+  accentStyle,
+} from '../server/teammates/profile-page';
+import { publicAvatarIsPhoto } from '../server/teammates/public-avatar';
+import {
+  PENDING_FAVORITE_ATTRIBUTES,
+  PENDING_FAVORITE_COOKIE,
+} from '../server/teammates/pending-favorite';
+import { homeLive } from '../server/home/live';
+import { FREE_REROLLS, REROLL_MINUTES } from '../server/seo/booking';
+import { AUTO_CANCEL_MINUTES } from '../server/seo/fees';
+import { faqSchema, serviceSchema } from '../server/seo/offers';
+import {
+  egirlCards,
+  egirlFacts,
+  egirlPriced,
+  hangCards,
+  otherGames,
+  playCards,
+} from '../server/seo/e-girls';
+import { rich, plain } from '../components/seo/rich';
+import {
+  EGIRLS_H1,
+  EGIRLS_PATH,
+  EGIRLS_TITLE,
+  egirlAnswer,
+  egirlBookNote,
+  egirlClosing,
+  egirlCostParagraphs,
+  egirlDecision,
+  egirlDescription,
+  egirlEmpty,
+  egirlFaq,
+  egirlFindIntro,
+  egirlFindPaid,
+  egirlFindRoutes,
+  egirlGridIntro,
+  egirlHangIntro,
+  egirlLead,
+  egirlOtherGamesIntro,
+  egirlPlayIntro,
+  egirlSafeAnswer,
+  egirlSafety,
+  egirlSteps,
+  egirlTrust,
+} from '../content/e-girls';
+import {
+  serializeJsonLd,
+  bookingHref,
+  CONTENT_DATES,
+  organizationSchema,
+} from '../site/seo';
+import {
+  CATALOG_PRICES_UPDATED,
+  CATALOG_PRICES_UPDATED_LABEL,
+} from '../site/price-dates';
+
+const enabled = publicProfilesEnabled();
+const [{ viewer, csrf }, everyone, indexable, live] = await Promise.all([
+  pageViewer(Astro),
+  enabled ? loadTeammateCards({ limit: 100 }) : Promise.resolve([]),
+  enabled ? loadIndexableProfiles() : Promise.resolve([]),
+  homeLive(),
+]);
+const fixture = fixturesEnabled();
+const girls = egirlCards(everyone);
+const saveMode = bookingMode(viewer?.role);
+/* On call: real teammates who take Social orders, the figure the homepage shows on its Social
+   card. Shown only when it is above zero. */
+const onCall = live.stats?.onCallByGame?.social ?? 0;
+
+const facts = egirlFacts(AUTO_CANCEL_MINUTES, FREE_REROLLS, REROLL_MINUTES);
+const play = playCards();
+const others = otherGames();
+const hang = hangCards();
+const priced = egirlPriced();
+const social = entryPrice('social')!;
+const socialHref = bookingHref('social', { tab: 'gg' });
+const description = egirlDescription(facts);
+const trust = egirlTrust(facts);
+const faqItems = egirlFaq(facts);
+const path = EGIRLS_PATH;
+
+/* The hero collage: real photos first, never more than five. */
+const collage = [
+  ...girls.filter((g) => publicAvatarIsPhoto(g.avatar)),
+  ...girls.filter((g) => !publicAvatarIsPhoto(g.avatar)),
+].slice(0, 5);
+
+const languagesOf = (langs: string[] | undefined) => (langs ?? []).slice(0, 3);
+const gamesOf = (ids: string[] | undefined, lead: string) =>
+  [...new Set([lead, ...(ids ?? [])])].slice(0, 5).map(profileGame);
+
+/* Structured data: the shown profiles that pass the quality rule, the real engine offers, and
+   the visible questions word for word. */
+const indexed = new Set(indexable.map((p) => p.slug));
+const listed = girls.filter((g) => indexed.has(g.slug));
+const collection = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: EGIRLS_TITLE.replace(/ \| Duoly$/, ''),
+  url: new URL(path, Astro.site!).href,
+  description,
+  dateModified: CONTENT_DATES[path],
+  isPartOf: { '@id': new URL('/#website', Astro.site!).href },
+  publisher: organizationSchema(Astro.site!),
+  ...(listed.length
+    ? {
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: listed.length,
+          itemListElement: listed.map((g, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            url: new URL(
+              `/teammates/${encodeURIComponent(g.slug)}`,
+              Astro.site!,
+            ).href,
+          })),
+        },
+      }
+    : {}),
+};
+const service = serviceSchema(
+  'Gamer Girl sessions on Duoly',
+  path,
+  priced.map((card) => card.offer),
+  Astro.site!,
+);
+const faqLd = faqSchema(
+  faqItems.map(([q, a]) => [q, plain(a)] as [string, string]),
+  path,
+  Astro.site!,
+);
+const sticky = {
+  id: 'chat',
+  title: 'a Social session',
+  tier: 'Verified Gamer Girl',
+  price: social.price,
+  unit: social.unit,
+  varies: false,
+  href: socialHref,
+  label: 'Book a Social session',
+  labelFull: 'Book a Social session',
+  facts: [],
+};
+---
+
+<SiteLayout
+  title={EGIRLS_TITLE}
+  description={description}
+  indexing="index, follow"
+  viewer={viewer}
+  csrf={csrf}
+>
+  <article
+    class="seo-page eg-page"
+    data-egirls
+    data-save-mode={saveMode}
+    data-csrf={saveMode === 'customer' ? csrf : undefined}
+    data-favorite-cookie={PENDING_FAVORITE_COOKIE}
+    data-favorite-attributes={PENDING_FAVORITE_ATTRIBUTES}
+  >
+    <Breadcrumbs
+      items={[
+        { name: 'Home', path: '/' },
+        { name: 'E-girls', path },
+      ]}
+    />
+    {fixture && (
+      <p class="eg-fixture">
+        Design preview. These teammates and reviews are fictional.
+      </p>
+    )}
+    <header class="seo-hero eg-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Verified Gamer Girls on Duoly</p>
+        <h1>{EGIRLS_H1}</h1>
+        <p class="lead">{egirlLead}</p>
+        <div class="hero-actions">
+          <a class="cta" href="#girls-h">
+            Choose your e-girl
+          </a>
+          <a class="cta-ghost" href={socialHref}>
+            Hang out from {social.price} an {social.unit}
+          </a>
+        </div>
+        <ul class="eg-trust" aria-label="Why it is safe to book">
+          {trust.map((item) => (
+            <li>
+              <span class={`eg-icon eg-icon-${item.icon}`} aria-hidden="true">
+                {item.icon === 'shield' && (
+                  <svg viewBox="0 0 20 20" width="20" height="20">
+                    <path
+                      d="M10 2 3.5 4.5v5c0 4 2.8 7 6.5 8.5 3.7-1.5 6.5-4.5 6.5-8.5v-5z"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="m7 10 2 2 4-4.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                )}
+                {item.icon === 'reroll' && (
+                  <svg viewBox="0 0 20 20" width="20" height="20">
+                    <path
+                      d="M15.5 8A6 6 0 0 0 4.6 6.2M4.5 12a6 6 0 0 0 10.9 1.8"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M4 3v3.5h3.5M16 17v-3.5h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                )}
+                {item.icon === 'refund' && (
+                  <svg viewBox="0 0 20 20" width="20" height="20">
+                    <circle
+                      cx="10"
+                      cy="10"
+                      r="7"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M10 6v4l2.5 2"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                )}
+                {item.icon === 'card' && (
+                  <svg viewBox="0 0 20 20" width="20" height="20">
+                    <rect
+                      x="2.5"
+                      y="4.5"
+                      width="15"
+                      height="11"
+                      rx="2"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M2.5 8h15"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    />
+                  </svg>
+                )}
+              </span>
+              {item.text}
+            </li>
+          ))}
+        </ul>
+      </div>
+      {collage.length > 0 ? (
+        <div class="eg-collage" data-count={collage.length}>
+          {collage.map((g, index) => (
+            <a
+              class="eg-tile"
+              href={`/teammates/${encodeURIComponent(g.slug)}`}
+              style={accentStyle(g.accent)}
+              tabindex="-1"
+              aria-hidden="true"
+            >
+              <img
+                src={g.avatar}
+                alt=""
+                width="256"
+                height="320"
+                loading="eager"
+                fetchpriority={index === 0 ? 'high' : 'auto'}
+                decoding="async"
+                class:list={{ 'is-photo': publicAvatarIsPhoto(g.avatar) }}
+              />
+              <span class="eg-tile-name">{g.name}</span>
+            </a>
+          ))}
+          {onCall > 0 && (
+            <p class="eg-oncall">
+              <span class="eg-dot" aria-hidden="true" />
+              {onCall} on call
+            </p>
+          )}
+        </div>
+      ) : (
+        <aside class="hero-card eg-hero-card" aria-label="At a glance">
+          <p class="offer-service">Social with a Gamer Girl</p>
+          <p class="offer-price">
+            <span class="money">{social.price}</span> per {social.unit}
+          </p>
+          {onCall > 0 && (
+            <p class="eg-oncall">
+              <span class="eg-dot" aria-hidden="true" />
+              {onCall} on call
+            </p>
+          )}
+        </aside>
+      )}
+    </header>
+
+    <section class="eg-girls" aria-labelledby="girls-h">
+      <div class="eg-head">
+        <h2 id="girls-h">Choose your e-girl</h2>
+        {girls.length > 0 && <p class="eg-count">{girls.length} Gamer Girls</p>}
+      </div>
+      <p class="section-intro">{egirlGridIntro}</p>
+      {girls.length > 0 ? (
+        <ul class="eg-grid" data-egirl-grid>
+          {girls.map((g, index) => {
+            const price = entryPrice(g.game);
+            const profile = `/teammates/${encodeURIComponent(g.slug)}`;
+            const photo = publicAvatarIsPhoto(g.avatar);
+            const langs = languagesOf(g.languages);
+            return (
+              <li
+                class="eg-card"
+                style={accentStyle(g.accent)}
+                data-egirl={g.slug}
+              >
+                <a
+                  class="eg-photo"
+                  href={profile}
+                  tabindex="-1"
+                  aria-hidden="true"
+                >
+                  <img
+                    src={g.avatar}
+                    alt=""
+                    width="256"
+                    height="320"
+                    loading={index < 2 ? 'eager' : 'lazy'}
+                    fetchpriority={index === 0 ? 'high' : 'auto'}
+                    decoding="async"
+                    class:list={{ 'is-photo': photo }}
+                  />
+                  {g.online && (
+                    <span class="eg-online">
+                      <span class="eg-dot" aria-hidden="true" />
+                      Online now
+                    </span>
+                  )}
+                </a>
+                <div class="eg-body">
+                  <h3 class="eg-name">
+                    <a href={profile}>{g.name}</a>
+                  </h3>
+                  <p class="eg-meta">
+                    <span class="eg-badge">Verified Gamer Girl</span>
+                    {g.rating && (
+                      <span class="eg-rating">
+                        <span aria-hidden="true">★</span>{' '}
+                        {g.rating.average.toFixed(1)}{' '}
+                        <span class="eg-muted">({g.rating.count} reviews)</span>
+                      </span>
+                    )}
+                  </p>
+                  {langs.length > 0 && (
+                    <p class="eg-langs">Speaks {langs.join(', ')}</p>
+                  )}
+                  <ul class="eg-games" aria-label={`Games ${g.name} plays`}>
+                    {gamesOf(g.games, g.game).map((game) => (
+                      <li>
+                        <img
+                          src={game.img}
+                          alt=""
+                          width="20"
+                          height="20"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        {game.name}
+                      </li>
+                    ))}
+                  </ul>
+                  {(g.vibeTags ?? []).length > 0 && (
+                    <p class="eg-tags">
+                      {(g.vibeTags ?? []).slice(0, 3).map((tag) => (
+                        <span class="eg-tag">{tag}</span>
+                      ))}
+                    </p>
+                  )}
+                  {g.quote && (
+                    <blockquote class="eg-quote">
+                      <p>{g.quote}</p>
+                    </blockquote>
+                  )}
+                  <div class="eg-actions">
+                    {price && (
+                      <p class="eg-from">
+                        from <strong>{price.price}</strong> per {price.unit}
+                      </p>
+                    )}
+                    <a
+                      class="btn-sm eg-book"
+                      href={bookingHref(g.game)}
+                      data-egirl-book
+                      data-slug={g.slug}
+                    >
+                      Book {g.name}
+                    </a>
+                    <a class="eg-profile" href={profile}>
+                      View profile
+                    </a>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <div class="card eg-empty">
+          <p>{egirlEmpty}</p>
+          <a class="btn-sm" href={socialHref}>
+            Book a Social session
+          </a>
+        </div>
+      )}
+      {girls.length > 0 && (
+        <p class="eg-note">
+          {egirlBookNote} <a href="/teammates">See every teammate</a>
+        </p>
+      )}
+    </section>
+
+    <section class="eg-services" aria-labelledby="together-h">
+      <h2 id="together-h">What can you do with an e-girl on Duoly?</h2>
+      <p class="section-intro">
+        Play together in your game, or hang out on voice with no game at all.
+        Every price below is what you pay at checkout.
+      </p>
+      <h3 class="eg-group">Play together</h3>
+      <p>{egirlPlayIntro(facts)}</p>
+      <ul class="eg-prices">
+        {play.map(({ offer }) => (
+          <li class="card eg-price-card">
+            <p class="eg-game">
+              <img
+                src={profileGame(offer.selection.gameId).img}
+                alt=""
+                width="20"
+                height="20"
+                loading="lazy"
+                decoding="async"
+              />
+              {profileGame(offer.selection.gameId).name}
+            </p>
+            <strong class="service-name">{offer.title}</strong>
+            <span class="who">{offer.tier}</span>
+            <p class="eg-desc">{offer.desc}</p>
+            <p class="price" data-price-minor={offer.amountMinor}>
+              <span class="money">{offer.display}</span> / {offer.unit}
+            </p>
+            <a
+              class="btn-sm"
+              href={bookingHref(offer.selection.gameId, { service: offer.id })}
+            >
+              Book {offer.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <h4 class="eg-sub">Gamer Girl sessions in other games</h4>
+      <p>{egirlOtherGamesIntro(facts)}</p>
+      <div class="eg-table-wrap">
+        <table class="eg-table">
+          <thead>
+            <tr>
+              <th scope="col">Game</th>
+              <th scope="col">Gamer Girl Duo</th>
+              <th scope="col">Gamer Girl Ranked</th>
+              <th scope="col">
+                <span class="eg-sr">Book</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {others.map(({ game, cards }) => (
+              <tr>
+                <th scope="row">
+                  <a href={`/games/${game.slug}`}>
+                    <img
+                      src={game.img}
+                      alt=""
+                      width="22"
+                      height="22"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    {game.name}
+                  </a>
+                </th>
+                {['gg1', 'gg2'].map((id) => {
+                  const card = cards.find((c) => c.offer.id === id);
+                  return (
+                    <td>
+                      {card ? (
+                        <span data-price-minor={card.offer.amountMinor}>
+                          {card.offer.display} / {card.offer.unit}
+                        </span>
+                      ) : (
+                        'Not sold'
+                      )}
+                    </td>
+                  );
+                })}
+                <td>
+                  <a
+                    class="eg-table-book"
+                    href={bookingHref(game.id, { service: 'gg1' })}
+                    aria-label={`Book a Gamer Girl Duo in ${game.name}`}
+                  >
+                    Book
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="eg-group">Hang out</h3>
+      <p>{egirlHangIntro}</p>
+      <ul class="eg-prices eg-prices-hang">
+        {hang.map(({ offer }) => (
+          <li class="card eg-price-card">
+            <strong class="service-name">{offer.title}</strong>
+            <p class="eg-desc">{offer.desc}</p>
+            <p class="price same" data-price-minor={offer.amountMinor}>
+              <span class="money">{offer.display}</span> / {offer.unit}
+            </p>
+            <a
+              class="btn-sm"
+              href={bookingHref('social', { service: offer.id })}
+            >
+              Book {offer.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="eg-note">
+        Every Social activity, side by side, is on the{' '}
+        <a href="/games/social">Social sessions page</a>. Prices as of{' '}
+        <time datetime={CATALOG_PRICES_UPDATED}>
+          {CATALOG_PRICES_UPDATED_LABEL}
+        </time>
+        .
+      </p>
+    </section>
+
+    <section aria-labelledby="steps-h" class="eg-how">
+      <h2 id="steps-h">How does booking an e-girl work?</h2>
+      <ol class="steps">
+        {egirlSteps(facts).map((step) => (
+          <li>
+            <span set:html={rich(step)} />
+          </li>
+        ))}
+      </ol>
+      <p class="eg-decision" set:html={rich(egirlDecision(facts))} />
+      <p class="eg-note">
+        Every step in full: <a href="/how-it-works">how Duoly works</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="safety-h">
+      <div class="card eg-safety">
+        <h2 id="safety-h">Safety and house rules</h2>
+        <ul>
+          {egirlSafety.map(([head, text]) => (
+            <li>
+              <strong>{head}</strong> {text}
+            </li>
+          ))}
+        </ul>
+        <p class="eg-links">
+          <a href="/terms">Terms of service</a>
+          <a href="/fees-and-refunds">Fees and refunds</a>
+          <a href="/trust-and-safety">Trust and safety</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="eg-guide" aria-labelledby="guide-h">
+      <h2 id="guide-h">What is an e-girl gaming service?</h2>
+      <p class="eg-answer">{egirlAnswer}</p>
+      <h3>How much does it cost to play with an e-girl?</h3>
+      {egirlCostParagraphs(facts).map((text) => (
+        <p>{text}</p>
+      ))}
+      <h3>How to find an e-girl to play with</h3>
+      <p>{egirlFindIntro}</p>
+      <ul class="checklist">
+        {egirlFindRoutes.map(([head, text]) => (
+          <li>
+            <strong>{head}</strong> {text}
+          </li>
+        ))}
+      </ul>
+      <p set:html={rich(egirlFindPaid)} />
+      <h3>Is it safe?</h3>
+      <p set:html={rich(egirlSafeAnswer)} />
+    </section>
+
+    <Faq heading="Questions about playing with an e-girl" items={faqItems} />
+
+    <section class="closing no-art eg-closing" aria-labelledby="closing-h">
+      <div>
+        <h2 id="closing-h">{egirlClosing.heading}</h2>
+        <p>{egirlClosing.text}</p>
+      </div>
+      <div class="eg-closing-actions">
+        <a class="cta" href="#girls-h" data-cta="closing">
+          Choose your e-girl
+        </a>
+        <a class="eg-closing-link" href={socialHref}>
+          Or hang out from {social.price} per {social.unit}
+        </a>
+      </div>
+    </section>
+
+    <nav class="related" aria-label="Related pages">
+      <h2>Keep exploring</h2>
+      <div class="chips">
+        <a href="/games/social">Social sessions on voice</a>
+        <a href="/teammates">Every Duoly teammate</a>
+        <a href="/games/league-of-legends">League of Legends teammates</a>
+        <a href="/find-gaming-buddies">Find gaming buddies</a>
+        <a href="/compare/e-pal">Duoly vs E-Pal compared</a>
+        <a href="/blog/what-is-an-egirl">What is an e-girl?</a>
+        <a href="/how-it-works">How Duoly works</a>
+        <a href="/fees-and-refunds">Fees and refunds</a>
+      </div>
+    </nav>
+    <StickyBook offer={sticky} />
+  </article>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={serializeJsonLd(collection)}
+  />
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={serializeJsonLd(service)}
+  />
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={serializeJsonLd(faqLd)}
+  />
+</SiteLayout>
+
+<script>
+  /* Booking a named Gamer Girl works exactly like the Book button on her profile: a signed-in
+     customer saves her to favorites first (booking wins the race after 1.2 s), a signed-out
+     visitor goes straight on and leaves her slug in the pending-favorite cookie, which the
+     sign-in at checkout turns into a favorite. Without JavaScript it is the plain booking link. */
+  const root = document.querySelector<HTMLElement>('[data-egirls]');
+  if (root) {
+    const mode = root.dataset.saveMode ?? 'none';
+    const csrf = root.dataset.csrf ?? '';
+    const cookie = root.dataset.favoriteCookie ?? '';
+    const attributes = root.dataset.favoriteAttributes ?? '';
+    const save = async (slug: string) => {
+      try {
+        const response = await fetch('/api/favorites/by-slug', {
+          method: 'POST',
+          credentials: 'same-origin',
+          redirect: 'error',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ csrf, slug }),
+        });
+        return response.ok;
+      } catch {
+        return false;
+      }
+    };
+    root.addEventListener('click', (event) => {
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>(
+        '[data-egirl-book]',
+      );
+      const slug = link?.dataset.slug ?? '';
+      if (!link || !slug) return;
+      const plainClick =
+        !event.defaultPrevented &&
+        event.button === 0 &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.shiftKey &&
+        !event.altKey;
+      if (!plainClick) return;
+      if (mode === 'customer') {
+        event.preventDefault();
+        const href = link.href;
+        let left = false;
+        const go = () => {
+          if (left) return;
+          left = true;
+          location.href = href;
+        };
+        window.setTimeout(go, 1200);
+        save(slug).then(go, go);
+        return;
+      }
+      if (mode === 'signin' && cookie)
+        document.cookie = `${cookie}=${slug}; ${attributes}`;
+    });
+  }
+</script>

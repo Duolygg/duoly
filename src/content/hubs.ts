@@ -73,7 +73,7 @@ export const socialContent: SocialCopy = {
       ['Karaoke', 'Bring a playlist or pick from hers.'],
     ],
     lobby:
-      'Looking for a gamer girl to play with in your actual lobby? Those sessions live on each game page. Open [League of Legends](/games/league-of-legends), [Pokémon Unite](/games/pokemon-unite) or [any other game](/games) and pick the Gamer Girls tab. She plays on her account, you play on yours.',
+      'Looking for a gamer girl to play with in your actual lobby? Those sessions live on each game page. Open [League of Legends](/games/league-of-legends), [Pokémon Unite](/games/pokemon-unite) or [any other game](/games) and pick the Gamer Girls tab. She plays on her account, you play on yours. To see the Gamer Girls first, with their photos, games and languages, browse [play with an e-girl](/e-girls).',
   },
   audience: {
     heading: 'Who books a Social session',

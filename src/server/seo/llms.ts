@@ -237,6 +237,15 @@ export function llmsBody(): string[] {
           ),
         ]
       : []),
+    ...(INDEXABLE_PATHS.includes('/e-girls')
+      ? [
+          link(
+            'Play with an e-girl',
+            '/e-girls',
+            'Verified Gamer Girls, 18+, with public profiles, the Gamer Girl game sessions and Social hours they offer, and the booking and refund rules.',
+          ),
+        ]
+      : []),
     ...(INDEXABLE_PATHS.includes('/coaching')
       ? [
           link(

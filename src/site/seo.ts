@@ -70,6 +70,8 @@ export const COMPARE_PATHS = [
 /** The two all-games directories: coaching and teammates, across every game. */
 export const COACHING_INDEX_PATH = '/coaching';
 export const BUDDIES_PATH = '/find-gaming-buddies';
+/** The e-girl landing page: Gamer Girl profiles, prices and booking facts. */
+export const EGIRLS_PATH = '/e-girls';
 /**
  * A game hub is indexable once its copy exists (src/content/hub-pages.ts) and
  * at least one registered player covers the game (src/site/supply.ts).
@@ -112,6 +114,7 @@ export const INDEXABLE_PATHS = [
   REPORT_PATH,
   COACHING_INDEX_PATH,
   BUDDIES_PATH,
+  EGIRLS_PATH,
   ...liveIntentPages
     .filter((page) => gameHasSupply(page.gameSlug))
     .map(intentPath),

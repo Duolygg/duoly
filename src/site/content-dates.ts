@@ -81,6 +81,11 @@ export const CONTENT_SOURCES: Record<string, string[]> = {
     'src/pages/find-gaming-buddies.astro',
     'src/server/seo/directories.ts',
   ],
+  '/e-girls': [
+    'src/pages/e-girls.astro',
+    'src/content/e-girls.ts',
+    'src/server/seo/e-girls.ts',
+  ],
   '/compare/e-pal': [
     'src/pages/compare/e-pal.astro',
     'src/content/epal-comparison.ts',
@@ -507,3 +512,15 @@ for (const path of [
   '/blog/free-lfg-or-paid-teammate',
 ])
   CONTENT_UPDATED[path] = '2026-12-02';
+
+/**
+ * 3 December 2026: /e-girls launched, and the pages that now link it in their
+ * copy changed with it: /games/social, /find-gaming-buddies and /compare/e-pal.
+ */
+for (const path of [
+  '/e-girls',
+  '/games/social',
+  '/find-gaming-buddies',
+  '/compare/e-pal',
+])
+  CONTENT_UPDATED[path] = '2026-12-03';

@@ -172,6 +172,7 @@ export async function directoryData(
           id: 'gg',
           title: 'Gamer Girls',
           note: 'Verified Gamer Girls for Social sessions and Gamer Girl games.',
+          link: { href: '/e-girls', label: 'Play with an e-girl' },
           cards: scope.filter((c) => c.gamerGirl).slice(0, ROW_SIZE),
         },
         {
