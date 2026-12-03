@@ -126,7 +126,7 @@ export const egirlAnswer =
   'An e-girl gaming service lets you book a gamer girl to play with you or keep you company on voice. On Duoly she is a verified Gamer Girl, 18 or older, who joins your Discord for a set number of games or hours. You pay once upfront, both of you use your own accounts, and the session is friendly company only.';
 
 export const egirlCostParagraphs = (f: EgirlFacts) => [
-  `Two things set the price: what you do together and how long. Playing is priced per game in most titles. A League of Legends Gamer Girl Duo costs ${f.lolDuo} per game, and Gamer Girl Ranked costs ${f.lolRanked}. The cheapest Gamer Girl game on Duoly is ${f.gameFrom} per game in ${f.gameFromName}, while a few games sold by time, such as Minecraft, are priced per hour.`,
+  `Two things set the price: what you do together and how long. Playing is priced per game in most titles. A League of Legends Gamer Girl Duo costs ${f.lolDuo} per game, and Gamer Girl Ranked costs ${f.lolRanked} per game. The cheapest Gamer Girl game on Duoly is ${f.gameFrom} per game in ${f.gameFromName}, while a few games sold by time, such as Minecraft, are priced per hour.`,
   `Hanging out is priced per hour. Every Social activity, from Just Chat to Karaoke, costs ${f.socialFrom} an hour. Book several games or hours in one order and the quantity discount comes off the total before you pay.`,
 ];
 
