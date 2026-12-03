@@ -218,6 +218,17 @@ export function egirlSchemas(input: {
   return [collection, service, faq] as const;
 }
 
+/** Short game names for the tabs on a card, so four tabs fit a phone. */
+export const EGIRL_TAB_NAMES: Record<string, string> = {
+  'League of Legends': 'League',
+  'Counter-Strike 2': 'CS2',
+  'Teamfight Tactics': 'TFT',
+  'World of Warcraft': 'WoW',
+  'Pokémon Unite': 'Unite',
+  'Marvel Rivals': 'Rivals',
+  'Rocket League': 'Rocket L.',
+};
+
 /** What each card service is, in a few words. Kept to what the catalog promises. */
 const EGIRL_OPTION_NOTES: Record<string, string> = {
   gg1: 'Casual games together',

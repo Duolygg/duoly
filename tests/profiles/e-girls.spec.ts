@@ -132,6 +132,24 @@ test('/e-girls: each card books a named game and service with her', async ({
   );
 });
 
+test('/e-girls: game tabs switch which services a card shows', async ({
+  page,
+}) => {
+  await page.goto('/e-girls');
+  const card = page
+    .locator('[data-egirl]')
+    .filter({ has: page.locator('.eg-tab:nth-child(2)') })
+    .first();
+  const tabs = card.locator('.eg-tab');
+  const panels = card.locator('.eg-opt');
+  await expect(panels.first()).toBeVisible();
+  await expect(panels.nth(1)).toBeHidden();
+  await tabs.nth(1).click();
+  await expect(panels.nth(1)).toBeVisible();
+  await expect(panels.first()).toBeHidden();
+  await expect(panels.nth(1).locator('.eg-opt-btn').first()).toBeVisible();
+});
+
 test('/e-girls: with profiles off the page still sells', async ({ page }) => {
   const response = await page.goto(`http://127.0.0.1:${port + 1}/e-girls`);
   expect(response?.status()).toBe(200);
