@@ -1,6 +1,7 @@
 /**
  * Seasonal events: the homepage banner and the promo code that goes with it (owner decisions
- * 2026-12-02, modelled on tapin.gg's 15XMAS bar).
+ * 2026-12-02): a slim bar across the top of the homepage with the event's name, code and a
+ * countdown to its end.
  *
  * - Every event is 10% off, typed as a code in the checkout code box (the same box as creator
  *   codes), for the customer's next 5 orders during that event.
@@ -193,6 +194,46 @@ export function windowOf(event: SeasonalEvent, year: number): LiveEvent {
   };
 }
 
+const MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+] as const;
+
+/**
+ * The last Vienna day of event `id` in the window that starts in `year` (that day is still
+ * included), so copy like "until Dec 26" follows EVENTS instead of repeating the date.
+ */
+export function eventLastDay(
+  id: EventTheme,
+  year: number = new Date().getUTCFullYear(),
+): Day {
+  const event = EVENTS.find((e) => e.id === id);
+  if (!event) throw new Error('Unknown event: ' + id);
+  return event.days(year)[1];
+}
+
+/**
+ * The last day of event `id` as short English copy, e.g. "Dec 26" for Christmas. No Intl, so the
+ * server and the browser always print the same text.
+ */
+export function eventEndLabel(
+  id: EventTheme,
+  year: number = new Date().getUTCFullYear(),
+): string {
+  const [month, day] = eventLastDay(id, year);
+  return MONTHS[month - 1] + ' ' + day;
+}
+
 /** The event live at `now`, or null. */
 export function liveEvent(now: number = Date.now()): LiveEvent | null {
   const year = new Date(now).getUTCFullYear();
@@ -206,7 +247,7 @@ export function liveEvent(now: number = Date.now()): LiveEvent | null {
 
 /**
  * Secret codes that ride on an event (owner decisions 2026-12-02): SANTA15 is given to whoever
- * catches Santa's sleigh in the homepage hero (src/components/home/XmasSceneFx.jsx), which flies
+ * catches Santa's sleigh in the homepage hero (src/components/home/SantaFlyby.jsx), which flies
  * on about one visit in eight. 15% off, once per customer, only while Christmas is live (so it
  * ends with the event on Dec 26). It is one shared code; the once-per-customer limit is what
  * keeps it fair when it gets passed around. Same rules otherwise: one discount per order, the

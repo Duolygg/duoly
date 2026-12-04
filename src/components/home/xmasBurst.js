@@ -2,8 +2,36 @@
 // the "Queue now" and code "Copy" buttons call it on click. The flakes are drawn in a fixed layer
 // over the page, fly out and fade in under a second, then remove themselves. Nothing happens
 // outside Christmas.
-// It plays for everyone, whatever their system's reduce-motion setting (owner decision 2026-12-02).
+// It plays for everyone (owner decision 2026-12-02) except people who asked their system for
+// reduced motion: for them the button just does its job, with no burst.
+import React from 'react';
 import { liveEvent } from '../../contracts/events';
+
+const REDUCE = '(prefers-reduced-motion: reduce)';
+
+/** True when the visitor asked their system for reduced motion (false on the server). */
+export function prefersReducedMotion() {
+  return !!globalThis.matchMedia?.(REDUCE).matches;
+}
+
+function onReduceChange(cb) {
+  const query = globalThis.matchMedia?.(REDUCE);
+  if (!query?.addEventListener) return () => {};
+  query.addEventListener('change', cb);
+  return () => query.removeEventListener('change', cb);
+}
+
+/**
+ * prefersReducedMotion() for render: false on the server and while hydrating (so the first
+ * render matches the server's HTML), then the real setting, kept current if it changes.
+ */
+export function useReducedMotion() {
+  return React.useSyncExternalStore(
+    onReduceChange,
+    prefersReducedMotion,
+    () => false,
+  );
+}
 
 const SHAPES = ['❄', '❅', '✦', '❄', '✧', '❆'];
 const COLORS = [
@@ -20,6 +48,7 @@ export function xmasBurst(target) {
   const { document } = globalThis;
   if (!document || !target || !target.getBoundingClientRect) return;
   if (liveEvent()?.event.id !== 'christmas') return;
+  if (prefersReducedMotion()) return;
   const r = target.getBoundingClientRect();
   const layer = document.createElement('div');
   layer.setAttribute('aria-hidden', 'true');

@@ -5,7 +5,7 @@
 // Built to sit with that strip: the same slanted edge between the art and the text. Bragging
 // rights only: nothing is paid out and nobody is named.
 import React from 'react';
-import { liveEvent } from '../../contracts/events';
+import { eventEndLabel, liveEvent } from '../../contracts/events';
 
 const GOLD = '#FFD36E',
   RED = '#FF5A6A',
@@ -15,6 +15,9 @@ const GOLD = '#FFD36E',
 const DISPLAY = "'Bricolage Grotesque', 'Bricolage Fallback', sans-serif";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+// Scoped styles for the card. The kicker's pulsing dot uses the keyframes `dlpulse`, which are
+// not defined here but in src/design-reference/globals.css: keep that name in sync if it moves.
+// Under reduced motion every animation here stops (the falling flakes and the floating -1 hide).
 const CSS = `
 .wb{position:relative;display:flex;align-items:stretch;margin-top:20px;min-height:236px;border-radius:20px;overflow:hidden;background:#120b22;border:1px solid rgba(140,203,244,.18);box-shadow:0 22px 50px -26px rgba(120,190,255,.55)}
 .wb-art{position:relative;flex:0 0 40%;display:flex;align-items:flex-end;justify-content:center;padding:18px 56px 22px 18px;overflow:hidden;clip-path:polygon(0 0,100% 0,calc(100% - 40px) 100%,0 100%);background:radial-gradient(70% 60% at 45% 88%,rgba(140,203,244,.45),transparent 70%),radial-gradient(120% 120% at 0% 0%,#1d3f7a 0%,#10224a 45%,#160d2c 100%)}
@@ -62,6 +65,7 @@ const CSS = `
 @keyframes wbDmg{0%{transform:translateY(0) scale(.8);opacity:0}15%{opacity:1;transform:translateY(-6px) scale(1.2)}100%{transform:translateY(-44px) scale(1);opacity:0}}
 @keyframes wbShine{0%{background-position:-60% 0}60%,100%{background-position:160% 0}}
 @keyframes wbFlash{0%{opacity:.75}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.wb-aura,.wb-boss,.wb-boss.is-hit,.wb-kicker i,.wb-fill::after,.wb-flash{animation:none}.wb-flake,.wb-dmg{display:none}.wb-trail,.wb-fill,.wb-cta{transition:none}.wb-cta:hover{transform:none}}
 @media (max-width:760px){.wb{flex-direction:column}.wb-art{flex-basis:auto;min-height:210px;padding:14px;clip-path:none}.wb-art::after{display:none}.wb-aura,.wb-ledge,.wb-stamp{left:50%}.wb-boss{width:150px;height:150px;margin-right:0}.wb-body{padding:18px 18px 20px}.wb-title{font-size:25px}.wb-cta{width:100%;justify-content:center}}
 `;
 
@@ -203,10 +207,17 @@ export default function WinterBoss({ boss }) {
   const hits = Math.min(boss.hits, hp);
   const left = hp - hits;
   const down = !!boss.defeatedAt || left <= 0;
-  const live = liveEvent();
+  // The clock is only read after mount, so the server's HTML and the first render in the browser
+  // are the same; the days-left chip keeps its place until then.
+  const [now, setNow] = React.useState(null);
+  React.useEffect(() => setNow(Date.now()), []);
+  const live = now === null ? null : liveEvent(now);
   const daysLeft = live
-    ? Math.max(0, Math.ceil((live.endsAt - Date.now()) / DAY_MS))
-    : 0;
+    ? Math.max(0, Math.ceil((live.endsAt - now) / DAY_MS))
+    : null;
+  // the day he fell; a defeat without a recorded time counts as today, once the clock is known
+  const fell = boss.defeatedAt || (now === null ? null : new Date(now));
+  const fellOn = fell ? shortDate(fell) : null;
   // The bar drains from full the first time it shows, then on every new hit: the red drops at
   // once and a pale damage trail follows it down, like a fighting game. A new hit also shakes
   // Frostbyte and floats a -1 over him.
@@ -269,10 +280,12 @@ export default function WinterBoss({ boss }) {
         </h3>
         <p className="wb-text">
           {down
-            ? 'The Duoly community beat him on ' +
-              shortDate(boss.defeatedAt || new Date().toISOString()) +
+            ? 'The Duoly community beat him' +
+              (fellOn ? ' on ' + fellOn : '') +
               '. Every order this Christmas landed a hit. GG, everyone.'
-            : 'Every order this Christmas is a hit. Book a session and help the whole community bring him down before Dec 26.'}
+            : 'Every order this Christmas is a hit. Book a session and help the whole community bring him down before ' +
+              eventEndLabel('christmas') +
+              '.'}
         </p>
         <div className="wb-plate">
           <span className="wb-name">FROSTBYTE</span>
@@ -307,17 +320,19 @@ export default function WinterBoss({ boss }) {
               <span className="wb-chip">
                 {chipIcon(FLAG)}
                 <span>
-                  Defeated{' '}
-                  <b>
-                    {shortDate(boss.defeatedAt || new Date().toISOString())}
-                  </b>
+                  Defeated{fellOn ? ' ' : ''}
+                  {fellOn ? <b>{fellOn}</b> : null}
                 </span>
               </span>
             ) : (
-              <span className="wb-chip">
+              <span
+                className="wb-chip"
+                // hidden (but holding its place) until the clock is read after mount
+                style={daysLeft === null ? { visibility: 'hidden' } : undefined}
+              >
                 {chipIcon(SNOW)}
                 <span>
-                  <b>{daysLeft}</b> {daysLeft === 1 ? 'day' : 'days'} left
+                  <b>{daysLeft ?? 0}</b> {daysLeft === 1 ? 'day' : 'days'} left
                 </span>
               </span>
             )}

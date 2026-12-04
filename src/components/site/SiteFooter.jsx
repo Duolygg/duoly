@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { FOOTER_COLUMNS } from '../../site/nav';
 import { GAME_OWNERS_TEXT } from '../../design-reference/lib/games';
 import BundledImage from '../shared/BundledImage';
-import { liveEvent } from '../../contracts/events';
+import { eventLastDay, liveEvent } from '../../contracts/events';
 import './site-footer-xmas.css';
 
 // The one footer for every page (Fabian 2026-10-30): the homepage design with "Made in Vienna",
@@ -43,8 +43,9 @@ export function viennaClock(now) {
   };
 }
 
-// Christmas: how far Christmas Eve is, in Vienna's calendar. Null before the first tick and outside
-// December, so the server render and the first client render match.
+// Christmas: how far Christmas Eve is, in Vienna's calendar. Null before the first tick, outside
+// December and after the Christmas event's last day (src/contracts/events.ts), so the server render
+// and the first client render match.
 export function xmasCountdown(now) {
   if (!now) return null;
   const p = {};
@@ -59,7 +60,11 @@ export function xmasCountdown(now) {
     });
   const month = parseInt(p.month, 10);
   const day = parseInt(p.day, 10);
-  if (month !== 12 || day > 26) return null;
+  const [lastMonth, lastDay] = eventLastDay(
+    'christmas',
+    new Date(now).getUTCFullYear(),
+  );
+  if (month !== lastMonth || day > lastDay) return null;
   if (day < 23) return 24 - day + ' days to Christmas Eve';
   if (day === 23) return 'Christmas Eve is tomorrow';
   if (day === 24) return 'It’s Christmas Eve';

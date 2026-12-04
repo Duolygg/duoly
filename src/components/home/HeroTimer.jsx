@@ -34,9 +34,8 @@ export default function HeroTimer({ xmas = false }) {
             Duo found
           </span>
         </span>
-        <span className="ht-limit" style={{ color: '#7C7199' }}>
-          2:00
-        </span>
+        {/* colour: event-banner.css .ht-limit-ink (readable on the plain hero and the winter scene) */}
+        <span className="ht-limit ht-limit-ink">2:00</span>
       </div>
       <div className="ht-track">
         <span className="ht-fill">
