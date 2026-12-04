@@ -1,8 +1,12 @@
-// Checkout "session mood": four cards (Chill, Tryhard, Teach me, Just for fun), each in its own colour
-// with an icon that comes alive when picked. Optional: tapping the picked card again clears it.
-// The teammate sees the mood before accepting. Moods: shared/moods.jsx; styles: globals.css (mp-*).
+// Checkout "session mood": four cards (Chill, Tryhard, Teach me, Just for fun). Each card has its
+// own little scene on top: an illustrated backdrop (a night sky with an aurora, a blazing arena,
+// a blueprint board, a party with spotlights) with Duoly's own illustration (MoodArt.jsx). Picking a card lights the scene up and
+// sets it moving.
+// Optional: tapping the picked card again clears it. The teammate sees the mood before accepting.
+// Moods: shared/moods.jsx; styles: globals.css (mp-*).
 import React from 'react';
-import { MOODS, MoodIcon, moodOf } from '../shared/moods';
+import { MOODS, moodOf } from '../shared/moods';
+import MoodArt, { MoodScene } from './MoodArt';
 
 export default function MoodPicker({ value, onPick }) {
   const picked = moodOf(value);
@@ -23,13 +27,16 @@ export default function MoodPicker({ value, onPick }) {
             <button
               key={m.id}
               type="button"
-              className={'mp-card' + (on ? ' is-on' : '')}
+              className={'mp-card mp-' + m.id + (on ? ' is-on' : '')}
               aria-pressed={on ? 'true' : 'false'}
               onClick={() => onPick(on ? '' : m.id)}
               style={{ '--mc': m.color }}
             >
-              <span className="mp-ico">
-                <MoodIcon mood={m} />
+              <span className="mp-scene" aria-hidden="true">
+                <MoodScene id={m.id} />
+                <span className="mp-ico">
+                  <MoodArt id={m.id} size={68} />
+                </span>
               </span>
               <span className="mp-name">{m.name}</span>
               <span className="mp-line">{m.line}</span>
