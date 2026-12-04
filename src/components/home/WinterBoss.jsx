@@ -21,7 +21,8 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const CSS = `
 .wb{position:relative;display:flex;align-items:stretch;margin-top:20px;min-height:236px;border-radius:20px;overflow:hidden;background:#120b22;border:1px solid rgba(140,203,244,.18);box-shadow:0 22px 50px -26px rgba(120,190,255,.55)}
 .wb-art{position:relative;flex:0 0 40%;display:flex;align-items:flex-end;justify-content:center;padding:18px 56px 22px 18px;overflow:hidden;clip-path:polygon(0 0,100% 0,calc(100% - 40px) 100%,0 100%);background:radial-gradient(70% 60% at 45% 88%,rgba(140,203,244,.45),transparent 70%),radial-gradient(120% 120% at 0% 0%,#1d3f7a 0%,#10224a 45%,#160d2c 100%)}
-.wb-art::after{content:'';position:absolute;top:0;bottom:0;right:18px;width:6px;background:${ICE};transform:skewX(-19.5deg);box-shadow:0 0 16px rgba(140,203,244,.7)}
+/* The ice edge is the panel's own diagonal cut: same polygon points as .wb-art, so it stays on the edge at any card height. */
+.wb-art::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent calc(100% - 70px),rgba(140,203,244,.35));clip-path:polygon(calc(100% - 6px) 0,100% 0,calc(100% - 40px) 100%,calc(100% - 46px) 100%);background-color:${ICE}}
 .wb-aura{position:absolute;left:calc(50% - 20px);bottom:34px;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:radial-gradient(circle,rgba(170,225,255,.35),transparent 65%);animation:wbAura 3.2s ease-in-out infinite}
 .wb-ledge{position:absolute;left:calc(50% - 20px);bottom:18px;width:210px;height:30px;margin-left:-105px;border-radius:50%;background:radial-gradient(60% 70% at 50% 35%,#eaf7ff,#9fd2f5 55%,#4c8fd6);box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 -6px 10px rgba(40,90,160,.5)}
 .wb-flake{position:absolute;top:-12px;color:rgba(235,247,255,.85);font-size:12px;line-height:1;animation:wbFall linear infinite;pointer-events:none}
@@ -52,7 +53,7 @@ const CSS = `
 .wb-ledge,.wb-scene{animation:wbShake 8.8s linear infinite}
 .wb-aura{animation:wbAura 3.2s ease-in-out infinite,wbShake 8.8s linear infinite}
 .wb-frost{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(60% 70% at 65% 70%,rgba(200,245,255,.55),transparent 70%);box-shadow:inset 0 0 50px 6px rgba(190,240,255,.85);animation:wbFrost 8.8s ease-out infinite}
-.wb-art::before{content:'';position:absolute;z-index:3;top:0;bottom:0;right:14px;width:16px;background:radial-gradient(closest-side,rgba(220,250,255,.95),transparent);transform:skewX(-19.5deg);opacity:0;pointer-events:none;animation:wbEdge 8.8s ease-out infinite}
+.wb-art::before{content:'';position:absolute;z-index:3;inset:0;background:linear-gradient(90deg,transparent calc(100% - 60px),rgba(220,250,255,.95));clip-path:polygon(calc(100% - 22px) 0,100% 0,calc(100% - 40px) 100%,calc(100% - 62px) 100%);opacity:0;pointer-events:none;animation:wbEdge 8.8s ease-out infinite}
 .wb.is-down .wb-art::before,.wb.is-down .wb-ledge,.wb.is-down .wb-scene{animation:none}
 .wb.is-down .wb-frost{display:none}
 .wb-fb .wb-eyes{transform-origin:50% 55%;animation:wbBlink 4.6s ease-in-out infinite}
@@ -127,7 +128,7 @@ const CSS = `
 @keyframes wbDmg{0%{transform:translateY(0) scale(.8);opacity:0}15%{opacity:1;transform:translateY(-6px) scale(1.2)}100%{transform:translateY(-44px) scale(1);opacity:0}}
 @keyframes wbShine{0%{background-position:-60% 0}60%,100%{background-position:160% 0}}
 @keyframes wbFlash{0%{opacity:.75}100%{opacity:0}}
-@media (max-width:760px){.wb{flex-direction:column}.wb-art{flex-basis:auto;min-height:210px;padding:14px;clip-path:none}.wb-art::after{display:none}.wb-aura,.wb-ledge,.wb-stamp{left:50%}.wb-boss{width:150px;height:150px}.wb-body{padding:18px 18px 20px}.wb-title{font-size:25px}.wb-cta{width:100%;justify-content:center}}
+@media (max-width:760px){.wb{flex-direction:column}.wb-art{flex-basis:auto;min-height:210px;padding:14px;clip-path:none}.wb-art::after,.wb-art::before{display:none}.wb-aura,.wb-ledge,.wb-stamp{left:50%}.wb-boss{width:150px;height:150px}.wb-body{padding:18px 18px 20px}.wb-title{font-size:25px}.wb-cta{width:100%;justify-content:center}}
 `;
 
 // a few snowflakes drifting through the art: [left %, seconds to fall, delay]
