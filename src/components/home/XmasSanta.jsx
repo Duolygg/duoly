@@ -2,7 +2,10 @@
 // Santa pops out of a snowdrift and waves, snow falls, and he says something in a speech bubble;
 // the lines take turns every few seconds. It sits inside the card, so the sticky event banner can
 // never cover it. Styles: event-banner.css (xs-*). Santa is drawn inline so his arm can wave.
+// The lines only take turns while the card is on screen and the tab is in front, and not at all
+// for people who asked their system for reduced motion (they keep the first line).
 import React from 'react';
+import { useReducedMotion } from './xmasBurst';
 
 const LINES = [
   'Even I need a duo for ranked.',
@@ -153,11 +156,35 @@ export default function XmasSanta() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
+  const still = useReducedMotion();
   React.useEffect(() => {
-    if (!inView) return undefined;
-    const t = setInterval(() => setAt((i) => (i + 1) % LINES.length), EVERY);
-    return () => clearInterval(t);
-  }, [inView]);
+    const el = root.current;
+    if (!inView || still || !el) return undefined;
+    const { document } = globalThis;
+    const IO = globalThis.IntersectionObserver;
+    let t = 0;
+    let onScreen = !IO;
+    const run = () => {
+      clearInterval(t);
+      t = 0;
+      if (onScreen && !document.hidden)
+        t = setInterval(() => setAt((i) => (i + 1) % LINES.length), EVERY);
+    };
+    const io = IO
+      ? new IO(([e]) => {
+          onScreen = e.isIntersecting;
+          run();
+        })
+      : null;
+    io?.observe(el);
+    document.addEventListener('visibilitychange', run);
+    run();
+    return () => {
+      clearInterval(t);
+      io?.disconnect();
+      document.removeEventListener('visibilitychange', run);
+    };
+  }, [inView, still]);
   return (
     <div ref={root} className={'xs' + (inView ? ' is-in' : '')}>
       <span className="xs-snow" aria-hidden="true">

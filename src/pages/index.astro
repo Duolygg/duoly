@@ -98,7 +98,7 @@ const authMode =
        sets data-live, which stops this one);
     2. the hero's winter scene reaches up behind the header and the banner: --hero-xmas-top is how
        far down the page the hero starts (event-banner.css .hero-xmas), kept current as anything
-       above it changes size.
+       above it changes size (watched with a ResizeObserver, batched into one frame).
   -->
   <script is:inline>
     (function () {
@@ -126,18 +126,37 @@ const authMode =
       }
       const h = document.querySelector('.hero-xmas');
       if (h) {
+        // reads and writes once per frame at most, and only writes when the value changed
+        let f = 0,
+          last = '';
         const m = function () {
-          document.documentElement.style.setProperty(
-            '--hero-xmas-top',
-            Math.round(h.getBoundingClientRect().top + window.scrollY) + 'px',
-          );
+          if (f) return;
+          f = requestAnimationFrame(function () {
+            f = 0;
+            const v =
+              Math.round(h.getBoundingClientRect().top + window.scrollY) + 'px';
+            if (v === last) return;
+            last = v;
+            document.documentElement.style.setProperty('--hero-xmas-top', v);
+          });
         };
         m();
         window.addEventListener('resize', m);
         window.addEventListener('load', m);
         if (window.ResizeObserver) {
+          // only what sits above the hero (the header, the event banner) moves its top: the
+          // siblings before it and before each of its parents
           const r = new ResizeObserver(m);
-          r.observe(document.body);
+          for (let n = h; n && n !== document.body; n = n.parentElement)
+            for (
+              let s = n.previousElementSibling;
+              s;
+              s = s.previousElementSibling
+            )
+              r.observe(s);
+          window.addEventListener('pagehide', function (e) {
+            if (!e.persisted) r.disconnect();
+          });
         }
         if (document.fonts && document.fonts.ready)
           document.fonts.ready.then(m);

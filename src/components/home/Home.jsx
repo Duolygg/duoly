@@ -218,14 +218,18 @@ export default class Home extends React.Component {
       this.props.onAutoCurrency(auto);
   }
   // the Christmas header is see-through at the top of the page and solid once it scrolls
+  // (the header is looked up once on mount; the scroll listener only exists at Christmas)
   fixHeader = () => {
-    const header = document.querySelector('header.hdr-xmas');
-    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (this.xmasHeader)
+      this.xmasHeader.classList.toggle('is-scrolled', window.scrollY > 8);
   };
   componentDidMount() {
     this.fixQty();
-    this.fixHeader();
-    window.addEventListener('scroll', this.fixHeader, { passive: true });
+    this.xmasHeader = document.querySelector('header.hdr-xmas');
+    if (this.xmasHeader) {
+      this.fixHeader();
+      window.addEventListener('scroll', this.fixHeader, { passive: true });
+    }
     this.detectCurrency();
     this.loadFx();
     this.loadWallet();

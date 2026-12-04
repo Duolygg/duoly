@@ -4,11 +4,15 @@
 // Christmas event ends (src/contracts/events.ts SECRET_CODES; the once-per-customer limit is
 // checked at checkout). The flight only starts while its strip of sky is actually on screen and
 // the tab is in front, so a lucky visitor really gets to see it. Styles: event-banner.css (xsf-*).
+// People who asked their system for reduced motion never get the flight: he only exists as a
+// moving target (his CSS flight is the whole egg), and a sleigh racing across the page is exactly
+// what they opted out of. Everything else on the page works the same for them.
 import React from 'react';
 import { createPortal } from 'react-dom';
 import XmasSleigh from './XmasSleigh';
-import { xmasBurst } from './xmasBurst';
-import { SECRET_CODES } from '../../contracts/events';
+import { prefersReducedMotion, xmasBurst } from './xmasBurst';
+import { useCopy } from './useCopy';
+import { SECRET_CODES, eventEndLabel } from '../../contracts/events';
 
 // one visit in eight gets a flight
 const CHANCE = 1 / 8;
@@ -17,6 +21,34 @@ const MIN_WAIT = 6000;
 const MAX_WAIT = 40000;
 const SANTA = SECRET_CODES.find((s) => s.code === 'SANTA15');
 const CAUGHT_KEY = 'duoly:santa-caught';
+// a press that moves further than this is a scroll or a swipe, not a catch, in px
+const TAP_SLOP = 10;
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * What a key does inside the reward dialog: 'close' for Escape, the element Tab should move to
+ * when it would leave the dialog (it wraps around, and pulls focus back in from outside), or null
+ * to let the browser handle it. `items` are the dialog's focusable elements, in order.
+ */
+export function dialogKey(e, items, active) {
+  if (e.key === 'Escape') return 'close';
+  if (e.key !== 'Tab' || !items.length) return null;
+  const first = items[0];
+  const lastItem = items[items.length - 1];
+  if (!items.includes(active)) return e.shiftKey ? lastItem : first;
+  if (e.shiftKey && active === first) return lastItem;
+  if (!e.shiftKey && active === lastItem) return first;
+  return null;
+}
+
+/** Gives focus back to `el` after the dialog closes, if it is still on the page. */
+export function restoreFocus(el) {
+  if (!el || el.isConnected === false || typeof el.focus !== 'function')
+    return false;
+  el.focus({ preventScroll: true });
+  return true;
+}
 
 function storage(get, value) {
   try {
@@ -33,9 +65,12 @@ function storage(get, value) {
 export default function SantaFlyby() {
   const [flying, setFlying] = React.useState(false);
   const [open, setOpen] = React.useState(null); // null | 'new' | 'again'
-  const [copied, setCopied] = React.useState(false);
+  const [copied, copy] = useCopy(1800);
   const track = React.useRef(null);
+  const dialog = React.useRef(null);
   const closeBtn = React.useRef(null);
+  // what had focus before the dialog opened, to give it back on close
+  const returnTo = React.useRef(null);
 
   React.useEffect(() => {
     const { document, location } = globalThis;
@@ -43,6 +78,7 @@ export default function SantaFlyby() {
     const forced =
       /^(localhost|127\.0\.0\.1)$/.test(location.hostname) &&
       new URLSearchParams(location.search).has('santa');
+    if (!forced && prefersReducedMotion()) return undefined;
     if (!forced && Math.random() >= CHANCE) return undefined;
     const IO = globalThis.IntersectionObserver;
     const el = track.current;
@@ -81,22 +117,40 @@ export default function SantaFlyby() {
     };
   }, []);
 
+  // A real modal while it is open: focus moves in, Tab stays inside, Escape closes, and focus
+  // goes back where it was on close.
   React.useEffect(() => {
     if (!open) return undefined;
+    const { document } = globalThis;
     closeBtn.current?.focus();
     const onKey = (e) => {
-      if (e.key === 'Escape') setOpen(null);
+      const box = dialog.current;
+      if (!box) return;
+      const items = Array.from(box.querySelectorAll(FOCUSABLE));
+      const to = dialogKey(e, items, document.activeElement);
+      if (!to) return;
+      e.preventDefault();
+      if (to === 'close') setOpen(null);
+      else to.focus();
     };
-    globalThis.document.addEventListener('keydown', onKey);
-    return () => globalThis.document.removeEventListener('keydown', onKey);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      restoreFocus(returnTo.current);
+      returnTo.current = null;
+    };
   }, [open]);
 
-  // Caught on pointerdown, not click: he is moving, and a click needs the press and the release on
-  // him, which a quick flick or a tap on a phone can miss. Keyboard users still get click.
+  // Caught on the release of a press that stayed on him: he is moving, so the press is captured
+  // and the release counts wherever it lands, as long as the pointer moved less than TAP_SLOP. A
+  // phone user who starts scrolling over him is not catching him (the browser cancels the
+  // pointer). Keyboard users get click (Enter or Space).
   const caught = React.useRef(false);
+  const press = React.useRef(null);
   const catchSanta = (e) => {
     if (caught.current) return;
     caught.current = true;
+    returnTo.current = globalThis.document.activeElement;
     xmasBurst(e.currentTarget);
     setFlying(false);
     const again = storage(true) === 'yes';
@@ -104,12 +158,23 @@ export default function SantaFlyby() {
     setOpen(again ? 'again' : 'new');
   };
 
-  const copy = async () => {
+  const onPointerDown = (e) => {
+    press.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
     try {
-      await globalThis.navigator.clipboard.writeText(SANTA.code);
-    } catch (err) {}
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch (err) {
+      // no capture: the release still counts if it lands on him
+    }
+  };
+  const onPointerUp = (e) => {
+    const p = press.current;
+    press.current = null;
+    if (!p || p.id !== e.pointerId) return;
+    if (Math.hypot(e.clientX - p.x, e.clientY - p.y) < TAP_SLOP) catchSanta(e);
+  };
+  const onClick = (e) => {
+    // a mouse or touch press is handled on release; a click with no press is the keyboard
+    if (e.detail === 0) catchSanta(e);
   };
 
   const useNow = () => {
@@ -128,8 +193,10 @@ export default function SantaFlyby() {
           <button
             type="button"
             className="xsf-sleigh"
-            onPointerDown={catchSanta}
-            onClick={catchSanta}
+            onPointerDown={onPointerDown}
+            onPointerUp={onPointerUp}
+            onPointerCancel={() => (press.current = null)}
+            onClick={onClick}
             // he leaves when his flight ends; it pauses while the pointer is on him
             onAnimationEnd={(e) =>
               e.animationName === 'xsf-fly' && setFlying(false)
@@ -148,6 +215,7 @@ export default function SantaFlyby() {
               onClick={(e) => e.target === e.currentTarget && setOpen(null)}
             >
               <div
+                ref={dialog}
                 className="xsf-dialog"
                 role="dialog"
                 aria-modal="true"
@@ -190,12 +258,17 @@ export default function SantaFlyby() {
                   <span className="xsf-ticket-label">Your secret code</span>
                   <span className="xsf-code">
                     <span className="xsf-code-value">{SANTA.code}</span>
-                    <button type="button" className="xsf-copy" onClick={copy}>
+                    <button
+                      type="button"
+                      className="xsf-copy"
+                      onClick={() => copy(SANTA.code)}
+                    >
                       {copied ? 'Copied!' : 'Copy'}
                     </button>
                   </span>
                   <span className="xsf-ticket-terms">
-                    {SANTA.percent}% off one order · until Dec 26
+                    {SANTA.percent}% off one order · until{' '}
+                    {eventEndLabel(SANTA.event)}
                   </span>
                 </div>
                 <p className="xsf-hint">

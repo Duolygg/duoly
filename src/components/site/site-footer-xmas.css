@@ -339,3 +339,13 @@
     font-size: 40px;
   }
 }
+
+/* reduced motion: no snowfall, the fairy lights glow steadily */
+@media (prefers-reduced-motion: reduce) {
+  .fx-snow {
+    display: none;
+  }
+  .fx-bulb {
+    animation: none;
+  }
+}

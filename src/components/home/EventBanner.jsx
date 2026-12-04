@@ -5,6 +5,7 @@
 // It sticks under the header at full size while you scroll down the page.
 import React from 'react';
 import { xmasBurst } from './xmasBurst';
+import { useCopy } from './useCopy';
 import {
   EVENT_MAX_USES,
   EVENT_PERCENT,
@@ -39,13 +40,20 @@ const PARTICLES = [
 
 const pad = (n) => String(n).padStart(2, '0');
 
-// [value, label] of the four countdown boxes for `left` ms
-const clockUnits = (left) => [
-  [pad(Math.floor(left / 86400000)), 'days'],
-  [pad(Math.floor(left / 3600000) % 24), 'hours'],
-  [pad(Math.floor(left / 60000) % 60), 'min'],
-  [pad(Math.floor(left / 1000) % 60), 'sec'],
-];
+// the seconds only show in the last two days: weeks out, a ticking second reads as fake urgency
+const SECONDS_FROM = 2 * 86400000;
+
+// [value, label] of the countdown boxes for `left` ms (days, hours, min, and sec near the end)
+const clockUnits = (left) => {
+  const units = [
+    [pad(Math.floor(left / 86400000)), 'days'],
+    [pad(Math.floor(left / 3600000) % 24), 'hours'],
+    [pad(Math.floor(left / 60000) % 60), 'min'],
+  ];
+  if (left <= SECONDS_FROM)
+    units.push([pad(Math.floor(left / 1000) % 60), 'sec']);
+  return units;
+};
 
 // The countdown keeps ticking before this component's script has loaded thanks to a small
 // inline script in pages/index.astro; it stops once data-live is set below.
@@ -56,40 +64,38 @@ export default function EventBanner() {
   const live = React.useMemo(() => liveEvent(), []);
   const [now, setNow] = React.useState(() => Date.now());
   const clock = React.useRef(null);
-  const [copied, setCopied] = React.useState(false);
+  const [copied, copyCode] = useCopy(1800);
   React.useEffect(() => {
     if (!live) return undefined;
+    const { document } = globalThis;
     setNow(Date.now());
     // tells the inline ticker to stop: from here on React keeps the digits
     if (clock.current) clock.current.setAttribute('data-live', '1');
-    const timer = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(timer);
+    // ticks only while the tab is in front, and catches up as soon as it is back
+    let timer = 0;
+    const run = () => {
+      clearInterval(timer);
+      timer = 0;
+      if (document.hidden) return;
+      setNow(Date.now());
+      timer = setInterval(() => setNow(Date.now()), 1000);
+    };
+    run();
+    document.addEventListener('visibilitychange', run);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', run);
+    };
   }, [live]);
   if (!live || now >= live.endsAt) return null;
   const { event } = live;
   const units = clockUnits(Math.max(0, live.endsAt - now));
-  const copy = async (e) => {
-    // at Christmas the button bursts into snowflakes
+  const copy = (e) => {
+    // at Christmas the button bursts into snowflakes; "Copied!" only shows if the copy worked
     xmasBurst(e && e.currentTarget);
-    try {
-      await navigator.clipboard.writeText(event.code);
-    } catch (err) {
-      // older browsers: select a hidden field and copy it
-      const field = document.createElement('textarea');
-      field.value = event.code;
-      field.setAttribute('readonly', '');
-      field.style.position = 'fixed';
-      field.style.opacity = '0';
-      document.body.appendChild(field);
-      field.select();
-      try {
-        document.execCommand('copy');
-      } catch (err2) {}
-      field.remove();
-    }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    copyCode(event.code);
   };
+  const timeLeft = units.map(([n, label]) => +n + ' ' + label).join(' ');
   return (
     <aside
       className={'eb eb-' + event.id}
@@ -144,8 +150,10 @@ export default function EventBanner() {
         <div
           ref={clock}
           className="eb-clock"
+          // the label carries the time, a second or two apart on the server and in the browser
+          suppressHydrationWarning
           role="timer"
-          aria-label="Time left"
+          aria-label={'Time left: ' + timeLeft}
           data-ends={live.endsAt}
         >
           {units.map(([n, label], i) => (

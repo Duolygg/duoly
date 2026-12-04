@@ -1,7 +1,8 @@
 /*
  * The seasonal event banner (EventBanner.jsx, src/contracts/events.ts). One layout, six looks:
  * each event sets its colours in custom properties and its own drifting shapes. Everything that
- * moves plays for everyone, whatever the system's reduce-motion setting (owner 2026-12-02).
+ * moves plays for everyone, except people who asked their system for reduced motion: the block at
+ * the end of this file stops the looping effects for them and leaves a still picture.
  */
 .eb {
   --eb-bg: linear-gradient(120deg, #1b1033, #2a1650);
@@ -12,7 +13,9 @@
   --eb-chip: rgba(0, 0, 0, 0.28);
   --eb-fx: rgba(255, 255, 255, 0.7);
   overflow: hidden;
-  max-width: calc(var(--page-max, 1240px) - 48px);
+  /* the same outer edges as the header and the hero's content (globals.css --page-max) */
+  box-sizing: border-box;
+  max-width: var(--page-max, 1240px);
   margin: 16px auto 0;
   border-radius: 22px;
   background: var(--eb-bg);
@@ -262,6 +265,26 @@
   --eb-accent: #ffd36e;
   --eb-glow: rgba(255, 90, 100, 0.45);
   --eb-fx: rgba(255, 255, 255, 0.85);
+  /* a softer red glow under the bar, so it does not bleed into the hero below */
+  box-shadow:
+    0 12px 30px -20px rgba(255, 90, 100, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+/* gold stays on the Copy button and the "10% off": the code itself is white in a softer frame */
+.eb-christmas .eb-code {
+  border-color: rgba(255, 211, 110, 0.5);
+}
+.eb-christmas .eb-code-value {
+  color: #ffffff;
+}
+/* the countdown as dark glass tiles with white digits, not the brightest thing on the page */
+.eb-christmas .eb-unit {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+.eb-christmas .eb-unit small {
+  color: rgba(255, 255, 255, 0.72);
 }
 /* New Year: midnight blue, gold, twinkling stars */
 .eb-newyear {
@@ -401,8 +424,16 @@
   }
   .eb-unit small {
     margin-top: 2px;
-    font-size: 7.5px;
-    letter-spacing: 0.04em;
+    font-size: 10px;
+    letter-spacing: 0.02em;
+  }
+  .eb-unit {
+    min-width: 40px;
+  }
+  /* the drifting shapes fade out before the bottom edge, so none is cut in half there */
+  .eb-fx {
+    -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 88%);
+    mask-image: linear-gradient(180deg, #000 45%, transparent 88%);
   }
 }
 
@@ -769,8 +800,47 @@
       rgba(9, 4, 20, 0.6) 30%,
       rgba(9, 4, 20, 0) 55%
     ),
+    /* a soft dark pool right behind the headline and the buttons (no box, no edge) */
+    radial-gradient(
+        34% 58% at 22% 54%,
+        rgba(9, 4, 20, 0.55),
+        rgba(9, 4, 20, 0.25) 60%,
+        rgba(9, 4, 20, 0) 100%
+      ),
     url('/assets/events/christmas-hero-1774.webp') 62% 100% / cover no-repeat;
   pointer-events: none;
+}
+/* the snow falls behind the text: dimmer on the side of the headline, the buttons and the menu,
+   full strength over the picture (it already sits under the hero's content, z-index -1) */
+.hero-xmas-fx .xfx-snow {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.4) 38%,
+    #000 58%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.4) 38%,
+    #000 58%
+  );
+}
+/* the "2:00" next to the match bar: readable on the plain hero and on the winter scene */
+.ht-limit.ht-limit-ink {
+  color: #a79dc4;
+}
+.hero-xmas .ht-limit.ht-limit-ink {
+  color: #c9bfe6;
+  text-shadow: 0 1px 8px rgba(9, 4, 20, 0.95);
+}
+/* On a computer the review cards drift through the lower half of the scene, over the snow and
+   the logo, not across the mascots' faces, and end inside the page's edge */
+@media (min-width: 901px) {
+  .hero-xmas-art .hq {
+    top: 50%;
+    right: 0;
+  }
 }
 /* the side where the logo usually is: room for the scene's mascots */
 .hero-xmas-art {
@@ -812,6 +882,21 @@
      ticker under it (globals.css lets it hang 16% below the logo on a computer) */
   .hero-xmas-art .hq {
     bottom: 12px;
+  }
+  /* the text runs across the whole width here: the snow stays dim behind it, full below */
+  .hero-xmas-fx .xfx-snow {
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.4) 0,
+      rgba(0, 0, 0, 0.4) 780px,
+      #000 900px
+    );
+    mask-image: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.4) 0,
+      rgba(0, 0, 0, 0.4) 780px,
+      #000 900px
+    );
   }
 }
 
@@ -1685,28 +1770,27 @@ header.hdr-xmas {
 }
 
 /*
- * Christmas snow piles (Home.jsx xs-pile): snow slowly collects on top of every game card and the
- * order bar after the page loads, and stays there.
+ * Christmas snow piles (Home.jsx xs-pile): snow slowly collects on top of every game card after
+ * the page loads, and stays there: one soft, rounded cap, centred, as wide as the card's top edge
+ * between its rounded corners. It only grows upward, so it is the full width at every moment.
  */
 .xs-pile {
   position: absolute;
   z-index: 2;
-  top: -6px;
-  left: 9px;
-  right: 9px;
-  height: 11px;
+  top: -4px;
+  left: 14px;
+  right: 14px;
+  height: 8px;
+  border-radius: 50% 50% 3px 3px / 100% 100% 3px 3px;
   pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M0 10C0 6.5 2.5 5 5.5 5.6C8 2.6 13 2.8 15.5 4.8C19 2 25 2.4 28 4.6C31.5 3.2 36 3.4 38.5 5C42 1.8 49 2 52 4.4C55.5 2.6 61 2.8 64 4.8C67 3 72 3.2 74.5 5C78 2.2 84.5 2.6 87.5 4.8C91 3.8 95.5 4.6 97.5 6.6C99.4 7.6 100 8.6 100 10V11H0Z' fill='%23ffffff'/%3E%3Cpath d='M0 9.6H100V11.4C96 12 92 11.4 89 11.6C88.4 13.6 86.6 13.8 86 11.7C80 11.9 72 11.5 66 11.8C65.6 13 64.4 13.1 64 11.8C55 12 45 11.6 36 11.8C35.4 14 33.4 14 32.8 11.8C25 12 18 11.6 12 11.8C11.6 12.8 10.6 12.9 10.2 11.8C6 11.8 3 11.6 0 11.4Z' fill='%23e7e0f6'/%3E%3C/svg%3E")
-    0 0 / 100% 100% no-repeat;
-  filter: drop-shadow(0 2px 2px rgba(9, 4, 20, 0.4));
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 55%, #e7e0f6 100%);
+  box-shadow: 0 2px 3px rgba(9, 4, 20, 0.35);
   transform-origin: 50% 100%;
   animation: xs-pile-grow 5s ease-out 0.8s both;
 }
+/* not on the order bar: a cap on a floating bar read as a drawing glitch, the bar stays clean */
 .xs-pile-bar {
-  top: -7px;
-  left: 16px;
-  right: 16px;
-  height: 12px;
+  display: none;
 }
 .dl-gcard:has(> .xs-pile),
 .dl-bar-in:has(> .xs-pile) {
@@ -1714,7 +1798,7 @@ header.hdr-xmas {
 }
 @keyframes xs-pile-grow {
   from {
-    scale: 0.6 0;
+    scale: 1 0;
   }
   to {
     scale: 1 1;
@@ -2013,4 +2097,72 @@ header.hdr-xmas {
   border: 1px solid rgba(214, 187, 255, 0.3);
   background: transparent;
   color: #ffffff;
+}
+
+/*
+ * Reduced motion: for people who asked their system for less motion, every looping effect of the
+ * events stops and leaves a still picture (the canvas snow is held still by XmasSceneFx.jsx).
+ * Nothing changes for everyone else.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .eb::before,
+  .eb-icon,
+  .ep-spark,
+  .xfx-aurora span,
+  .xfx-aurora span + span,
+  .xsl,
+  .xsl-front,
+  .xsl-hind,
+  .xsl-bob,
+  .xsl .nose-glow,
+  .xsf-sleigh::before,
+  .xs.is-in .xs-arm,
+  .xs.is-in .xs-mouth,
+  .xs-pile,
+  .xsf-backdrop,
+  .xsf-dialog,
+  .xsf-badge,
+  .xsf-sparkles i {
+    animation: none;
+  }
+  /* the sheen rests off to the side, the shapes and the smoke, star and flakes are not drawn */
+  .eb-fx,
+  .xfx-smoke,
+  .xfx-star,
+  .xs-snow {
+    display: none;
+  }
+  /* the lights glow steadily */
+  .ev-lights i {
+    animation: none;
+    opacity: 0.85;
+  }
+  .xfx-glow {
+    animation: none;
+    opacity: 0.7;
+  }
+  /* Santa is already up out of the snow with his first line showing */
+  .xs-santa,
+  .xs.is-in .xs-santa {
+    animation: none;
+    transform: none;
+  }
+  .xs-bubble,
+  .xs.is-in .xs-bubble {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  /* the hero timer's gift is a one-off burst: it is left out */
+  .ht-gift {
+    display: none;
+  }
+  .eb-copy,
+  header.hdr-xmas,
+  .xfx-img {
+    transition: none;
+  }
+  .eb-copy:hover {
+    transform: none;
+  }
 }
