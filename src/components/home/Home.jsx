@@ -1043,20 +1043,14 @@ export default class Home extends React.Component {
           ? st.rating.toFixed(1)
           : null,
       sessions: st && st.sessions > 0 ? compact(st.sessions) : null,
-      // While nobody is online the globe shows who is on call instead of four zeros.
-      onCallMode: Boolean(
-        st &&
-        st.onCallByRegion &&
-        Number(this.props.onlineNow || 0) === 0 &&
-        st.onCall > 0,
-      ),
+      // The globe counts teammates on call (owner decision 2026-12-04, same as the order
+      // flow): online-this-minute figures stay near zero while orders are matched by hand.
+      onCallMode: Boolean(st && st.onCallByRegion && st.onCall > 0),
       onCall: st && st.onCall ? st.onCall : 0,
       regions: st
         ? (() => {
             const r =
-              Number(this.props.onlineNow || 0) === 0 &&
-              st.onCall > 0 &&
-              st.onCallByRegion
+              st.onCallByRegion && st.onCall > 0
                 ? st.onCallByRegion
                 : st.onlineByRegion;
             return [
@@ -1071,7 +1065,7 @@ export default class Home extends React.Component {
     const gameOnline = Number(g.online || 0);
     const gameOnlineText = !this.props.stats
       ? 'Live numbers are loading.'
-      : gameOnline
+      : gameOnline && !g.onCall
         ? gameOnline +
           (gameOnline === 1 ? ' teammate is' : ' teammates are') +
           ' online for ' +
@@ -3348,9 +3342,9 @@ export default class Home extends React.Component {
                           {g.online === '' ||
                           (Number(g.online) === 0 && !g.onCall)
                             ? ''
-                            : Number(g.online) > 0
-                              ? g.online + ' online'
-                              : g.onCall + ' on call'}
+                            : g.onCall
+                              ? g.onCall + ' on call'
+                              : g.online + ' online'}
                           {g.tagline ? (
                             <span className="dl-tagline">· {g.tagline}</span>
                           ) : null}

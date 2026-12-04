@@ -284,7 +284,7 @@ describe('home live: Home.jsx ticker render', () => {
     expect(html).toContain('24 on call for League of Legends');
     expect(html).not.toContain('0 teammates online');
     expect(html).not.toMatch(/>0 online/);
-    // As soon as someone is online, the live figures come back.
+    // Owner decision: the globe counts on call even when someone is online.
     const live = renderToStaticMarkup(
       React.createElement(Home, {
         onlineNow: 1,
@@ -296,9 +296,10 @@ describe('home live: Home.jsx ticker render', () => {
         },
       }),
     );
-    expect(live).toContain('1 online');
-    expect(live).toContain('1 teammate online, all over the world.');
-    expect(live).toContain('Live right now');
+    expect(live).toContain('25 teammates on call, all over the world.');
+    expect(live).toContain('On call now');
+    expect(live).not.toContain('1 teammate online, all over the world.');
+    expect(live).toContain('24 on call');
     expect(live).toContain('2 on call');
   });
 
