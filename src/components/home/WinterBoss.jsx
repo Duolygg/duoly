@@ -14,15 +14,18 @@ const GOLD = '#FFD36E',
   MUTED = '#A79DC4';
 const DISPLAY = "'Bricolage Grotesque', 'Bricolage Fallback', sans-serif";
 const DAY_MS = 24 * 60 * 60 * 1000;
+const SLANT = Math.tan((19.5 * Math.PI) / 180);
 
 // Scoped styles for the card. The kicker's pulsing dot uses the keyframes `dlpulse`, which are
 // not defined here but in src/design-reference/globals.css: keep that name in sync if it moves.
 // Animations always run for everyone (owner decision): no prefers-reduced-motion switch here.
 const CSS = `
 .wb{position:relative;display:flex;align-items:stretch;margin-top:20px;min-height:236px;border-radius:20px;overflow:hidden;background:#120b22;border:1px solid rgba(140,203,244,.18);box-shadow:0 22px 50px -26px rgba(120,190,255,.55)}
-.wb-art{position:relative;flex:0 0 40%;display:flex;align-items:flex-end;justify-content:center;padding:18px 56px 22px 18px;overflow:hidden;clip-path:polygon(0 0,100% 0,calc(100% - 40px) 100%,0 100%);background:radial-gradient(70% 60% at 45% 88%,rgba(140,203,244,.45),transparent 70%),radial-gradient(120% 120% at 0% 0%,#1d3f7a 0%,#10224a 45%,#160d2c 100%)}
-/* The ice edge is the panel's own diagonal cut: same polygon points as .wb-art, so it stays on the edge at any card height. */
-.wb-art::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent calc(100% - 70px),rgba(140,203,244,.35));clip-path:polygon(calc(100% - 6px) 0,100% 0,calc(100% - 40px) 100%,calc(100% - 46px) 100%);background-color:${ICE}}
+.wb-art{position:relative;flex:0 0 var(--wb-cut,calc(46% + 29px));min-width:0;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;padding:18px 56px 22px 18px;overflow:hidden;background:radial-gradient(70% 60% at 45% 88%,rgba(140,203,244,.45),transparent 70%),radial-gradient(120% 120% at 0% 0%,#1d3f7a 0%,#10224a 45%,#160d2c 100%)}
+/* The slanted edge has the same 19.5deg slant as the Christmas sale strip above (EventPromo) and
+   continues its line: the text panel's dark backing is skewed from its top left corner, and the
+   component measures the strip to place that corner (--wb-cut). The ice stripe is its left border. */
+.wb-body::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:0;width:calc(100% + 200px);background:#120b22;border-left:6px solid ${ICE};box-shadow:-2px 0 16px rgba(140,203,244,.6);transform:skewX(-19.5deg);transform-origin:0 0;pointer-events:none}
 .wb-aura{position:absolute;left:calc(50% - 20px);bottom:34px;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:radial-gradient(circle,rgba(170,225,255,.35),transparent 65%);animation:wbAura 3.2s ease-in-out infinite}
 .wb-ledge{position:absolute;left:calc(50% - 20px);bottom:18px;width:210px;height:30px;margin-left:-105px;border-radius:50%;background:radial-gradient(60% 70% at 50% 35%,#eaf7ff,#9fd2f5 55%,#4c8fd6);box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 -6px 10px rgba(40,90,160,.5)}
 .wb-flake{position:absolute;top:-12px;color:rgba(235,247,255,.85);font-size:12px;line-height:1;animation:wbFall linear infinite;pointer-events:none}
@@ -53,8 +56,8 @@ const CSS = `
 .wb-ledge,.wb-scene{animation:wbShake 8.8s linear infinite}
 .wb-aura{animation:wbAura 3.2s ease-in-out infinite,wbShake 8.8s linear infinite}
 .wb-frost{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(60% 70% at 65% 70%,rgba(200,245,255,.55),transparent 70%);box-shadow:inset 0 0 50px 6px rgba(190,240,255,.85);animation:wbFrost 8.8s ease-out infinite}
-.wb-art::before{content:'';position:absolute;z-index:3;inset:0;background:linear-gradient(90deg,transparent calc(100% - 60px),rgba(220,250,255,.95));clip-path:polygon(calc(100% - 22px) 0,100% 0,calc(100% - 40px) 100%,calc(100% - 62px) 100%);opacity:0;pointer-events:none;animation:wbEdge 8.8s ease-out infinite}
-.wb.is-down .wb-art::before,.wb.is-down .wb-ledge,.wb.is-down .wb-scene{animation:none}
+.wb-body::after{content:'';position:absolute;z-index:2;top:0;bottom:0;left:-10px;width:22px;background:radial-gradient(closest-side,rgba(220,250,255,.95),transparent);transform:skewX(-19.5deg);transform-origin:0 0;opacity:0;pointer-events:none;animation:wbEdge 8.8s ease-out infinite}
+.wb.is-down .wb-body::after,.wb.is-down .wb-ledge,.wb.is-down .wb-scene{animation:none}
 .wb.is-down .wb-frost{display:none}
 .wb-fb .wb-eyes{transform-origin:50% 55%;animation:wbBlink 4.6s ease-in-out infinite}
 .wb-fb .wb-crown{transform-origin:50% 100%;animation:wbCrown 3.2s ease-in-out infinite}
@@ -67,7 +70,7 @@ const CSS = `
 .wb-boss.is-down{animation:none;transform:rotate(-10deg) translateY(10px);filter:grayscale(.8) brightness(.75)}
 .wb-dmg{position:absolute;top:14%;left:62%;font:800 28px/1 ${DISPLAY};color:${RED};text-shadow:0 2px 12px rgba(255,90,106,.7);animation:wbDmg 1.1s ease-out forwards;pointer-events:none}
 .wb-stamp{position:absolute;z-index:2;left:calc(50% - 20px);top:42%;transform:translate(-50%,-50%) rotate(-10deg);padding:6px 16px;border:3px solid ${GOLD};border-radius:10px;color:${GOLD};font:800 20px/1.1 ${DISPLAY};letter-spacing:.16em;background:rgba(18,11,34,.78);box-shadow:0 0 24px rgba(255,211,110,.35)}
-.wb-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:22px 26px 22px 8px}
+.wb-body{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:22px 26px 22px 8px}
 .wb-kicker{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;background:rgba(255,90,106,.14);color:#FF8593;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .wb-kicker i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:dlpulse 1.2s ease-in-out infinite}
 .wb.is-down .wb-kicker{background:rgba(94,234,168,.14);color:${GREEN}}
@@ -128,7 +131,7 @@ const CSS = `
 @keyframes wbDmg{0%{transform:translateY(0) scale(.8);opacity:0}15%{opacity:1;transform:translateY(-6px) scale(1.2)}100%{transform:translateY(-44px) scale(1);opacity:0}}
 @keyframes wbShine{0%{background-position:-60% 0}60%,100%{background-position:160% 0}}
 @keyframes wbFlash{0%{opacity:.75}100%{opacity:0}}
-@media (max-width:760px){.wb{flex-direction:column}.wb-art{flex-basis:auto;min-height:210px;padding:14px;clip-path:none}.wb-art::after,.wb-art::before{display:none}.wb-aura,.wb-ledge,.wb-stamp{left:50%}.wb-boss{width:150px;height:150px}.wb-body{padding:18px 18px 20px}.wb-title{font-size:25px}.wb-cta{width:100%;justify-content:center}}
+@media (max-width:760px){.wb{flex-direction:column}.wb-art{flex-basis:auto;min-height:210px;padding:14px;clip-path:none}.wb-body::after,.wb-body::before{display:none}.wb-aura,.wb-ledge,.wb-stamp{left:50%}.wb-boss{width:150px;height:150px}.wb-body{padding:18px 18px 20px}.wb-title{font-size:25px}.wb-cta{width:100%;justify-content:center}}
 `;
 
 // a few snowflakes drifting through the art: [left %, seconds to fall, delay]
@@ -760,8 +763,39 @@ export default function WinterBoss({ boss }) {
     return () => clearTimeout(t);
   }, [hits, left]);
   const pct = (shown / hp) * 100 + '%';
+  // Place the slanted edge on the extension of the sale strip's slant above (same angle, same
+  // line). Measured, since the strip's width follows its text; without the strip the CSS default
+  // stays. Phones stack the card and have no slant.
+  const card = React.useRef(null);
+  React.useEffect(() => {
+    const el = card.current;
+    const strip =
+      el && el.parentElement && el.parentElement.querySelector('.ep-art');
+    if (!el || !strip || typeof ResizeObserver === 'undefined')
+      return undefined;
+    const place = () => {
+      const art = el.querySelector('.wb-art');
+      if (!art || globalThis.innerWidth <= 760)
+        return el.style.removeProperty('--wb-cut');
+      const s = strip.getBoundingClientRect();
+      const a = art.getBoundingClientRect();
+      // strip edge: top right corner, 40px further left at its bottom; carry on at 19.5deg.
+      // The ice stripe (6px) then sits where the strip's coloured stripe does, just inside the cut.
+      const x = s.right - 40 - (a.top - s.bottom) * SLANT - 5;
+      el.style.setProperty(
+        '--wb-cut',
+        Math.max(0, Math.round(x - a.left)) + 'px',
+      );
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(strip);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   return (
     <aside
+      ref={card}
       className={'wb' + (down ? ' is-down' : '')}
       aria-label={
         down
