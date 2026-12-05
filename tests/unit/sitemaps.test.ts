@@ -53,10 +53,10 @@ describe('per-type sitemaps', () => {
       expect(union.length).toBe(new Set(union).size);
       expect([...union].sort()).toEqual([...main].sort());
       expect(parts.games).toContain(
-        'https://duoly.gg/games/league-of-legends 2026-12-01',
+        'https://duoly.gg/games/league-of-legends 2026-12-05',
       );
       expect(parts.coaching).toContain(
-        'https://duoly.gg/games/minecraft/coaching 2026-12-01',
+        'https://duoly.gg/games/minecraft/coaching 2026-12-05',
       );
       expect(
         parts.guides!.every((line) => /\/(blog|compare|reports)\//.test(line)),

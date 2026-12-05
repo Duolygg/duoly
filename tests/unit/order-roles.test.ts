@@ -109,7 +109,7 @@ it('tells Discord the role and character, escaped', () => {
         game: 'lol',
         title: 'Champion Mastery',
         units: 1,
-        unit: 'hour',
+        unit: 'game',
         rank: null,
         region: 'EUW',
         voice: false,

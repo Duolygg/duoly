@@ -30,7 +30,7 @@ const faq: [string, string][] = [
   ],
   [
     'How much does coaching cost?',
-    `Coaching is ${COACHING_PRICE} per hour or game across all ${COACHABLE_GAMES} coachable games, and bundles do not change a coaching price.`,
+    `Coaching is ${COACHING_PRICE} per game across all ${COACHABLE_GAMES} coachable games, and bundles do not change a coaching price.`,
   ],
   [
     'Do I get a discount for booking several games?',
@@ -116,8 +116,8 @@ const faq: [string, string][] = [
         lesson guide, a play-together link weighs the free communities against a
         paid session, and the Book link beside them opens checkout with the game
         already chosen. Services differ by game, so check the mode and the unit
-        before you pick a quantity: an hourly review and a session priced per
-        game buy very different amounts of play.
+        before you pick a quantity: a session priced per hour and a session
+        priced per game buy very different amounts of play.
       </p>
       <p>
         A Valorant player can compare Competitive, Swiftplay and a VOD Review
@@ -160,9 +160,9 @@ const faq: [string, string][] = [
         A Duoly price depends on the game, the service, the teammate rank and
         how many units you book. The cheapest session is {SHORT_GAME_PRICE} for
         a Valorant Skirmish 2v2 game. Coaching is flat at {COACHING_PRICE} per
-        hour or game in every coachable title, which is why a Grandmaster League
-        of Legends review costs the same as a Valorant aim lesson, and Social
-        holds that same hourly rate.
+        game in every coachable title, which is why a Grandmaster League of
+        Legends review costs the same as a Valorant aim lesson. Social is
+        {SOCIAL_PRICE} per hour.
       </p>
       <p>
         Teammate bundles cut the total by {bundle[0]}% at three units,{' '}
@@ -192,7 +192,7 @@ const faq: [string, string][] = [
         The price will not settle the choice for you, so go by the activity. A
         coach stops the game to explain it; a teammate plays the next round
         beside you. A ten game duo bundle costs {bundle[2]}% less than ten
-        single games, while a tenth coaching hour costs the same as the first.
+        single games, while a tenth coaching game costs the same as the first.
       </p>
     </section>
     <section class="answers" aria-labelledby="which-h">

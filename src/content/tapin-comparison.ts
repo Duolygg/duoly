@@ -103,7 +103,7 @@ export const tapinPairs: {
   {
     session: 'Coaching',
     duoly: 'VOD Review, Grandmaster+ coach',
-    duolyPrice: `${priceOf('vod')} per hour`,
+    duolyPrice: `${priceOf('vod')} per game`,
     tapin: 'Coach',
     tapinPrice: 'USD 12.99 per 45 minutes',
   },

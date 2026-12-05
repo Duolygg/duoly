@@ -198,7 +198,7 @@ const sources = TABLE.flatMap((row) =>
 const faqItems: [string, string][] = [
   [
     'How much does gaming coaching cost in 2026?',
-    `The median verified price is ${HOURLY_COACHING.median} an hour, or ${HOURLY_COACHING.medianEur}, from ${HOURLY_COACHING.count} coach rates read on ${SURVEY_CHECKED_LABEL}. Rates ran ${HOURLY_COACHING.low} to ${HOURLY_COACHING.high}. A Duoly lesson is ${DUOLY.coachingHour} an hour.`,
+    `The median verified price is ${HOURLY_COACHING.median} an hour, or ${HOURLY_COACHING.medianEur}, from ${HOURLY_COACHING.count} coach rates read on ${SURVEY_CHECKED_LABEL}. Rates ran ${HOURLY_COACHING.low} to ${HOURLY_COACHING.high}. A Duoly lesson is ${DUOLY.coachingGame} per game.`,
   ],
   [
     'What does a paid gaming teammate cost per game?',
@@ -382,8 +382,8 @@ const dataset = {
             openly. Our survey median covers {HOURLY_COACHING.count} coach-set
             rates on {HOURLY_COACHING.platforms.join(' and ')}. The cheapest
             hour was {HOURLY_COACHING.low} and the dearest{' '}
-            {HOURLY_COACHING.high}. Duoly charges a flat {DUOLY.coachingHour}{' '}
-            instead.
+            {HOURLY_COACHING.high}. Duoly charges a flat {DUOLY.coachingGame}{' '}
+            per game instead.
           </span>
         </li>
         <li>
@@ -452,7 +452,7 @@ const dataset = {
         being one: {queueup.name} fixes an Instant session at{' '}
         {QUEUEUP_INSTANT.price} for {QUEUEUP_INSTANT.row.unit}, and{' '}
         {sensei.name} sells a skills assessment of {SENSEI_ASSESSMENT.row.unit}{' '}
-        at {SENSEI_ASSESSMENT.price}. Duoly lists {DUOLY.coachingHour} an hour
+        at {SENSEI_ASSESSMENT.price}. Duoly lists {DUOLY.coachingGame} per game
         in all {DUOLY.coachedGames} coached games.
       </p>
       <div
@@ -841,8 +841,8 @@ const dataset = {
 
     <ClosingCta
       heading="Book a session at a price you can read first"
-      text={`The survey median for a coaching hour is ${HOURLY_COACHING.median}, across ${HOURLY_COACHING.count} rates read on ${SURVEY_CHECKED_LABEL}. A Duoly lesson is ${DUOLY.coachingHour} an hour in all ${DUOLY.coachedGames} coached games, and a teammate game starts at ${DUOLY.teammateFrom}.`}
-      extra={`The Duoly side of the table is easy to check against your own total. Every Duoly price here is the one on the price list, last changed on ${DUOLY.pricesUpdated}, and nothing is added on top, so the euro figure is what you pay. A US dollar price uses the daily ECB rate plus ${DUOLY.usdMarginPercent}%. The teammate or coach keeps ${DUOLY.sharePercent}% of a flat-priced hour, a share Duoly publishes. An order nobody accepts cancels and refunds itself after ${DUOLY.autoCancelMinutes} minutes, so you can read a total, compare it with this survey and still walk away before any money moves.`}
+      text={`The survey median for a coaching hour is ${HOURLY_COACHING.median}, across ${HOURLY_COACHING.count} rates read on ${SURVEY_CHECKED_LABEL}. A Duoly lesson is ${DUOLY.coachingGame} per game in all ${DUOLY.coachedGames} coached games, and a teammate game starts at ${DUOLY.teammateFrom}.`}
+      extra={`The Duoly side of the table is easy to check against your own total. Every Duoly price here is the one on the price list, last changed on ${DUOLY.pricesUpdated}, and nothing is added on top, so the euro figure is what you pay. A US dollar price uses the daily ECB rate plus ${DUOLY.usdMarginPercent}%. The teammate or coach keeps ${DUOLY.sharePercent}% of each flat-priced game or hour, a share Duoly publishes. An order nobody accepts cancels and refunds itself after ${DUOLY.autoCancelMinutes} minutes, so you can read a total, compare it with this survey and still walk away before any money moves.`}
       href={bookingHref('val', { service: 'vod' })}
       label="Book a coaching hour"
       art={{ src: '/assets/games/valorant.png', alt: '' }}

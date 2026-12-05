@@ -155,7 +155,7 @@ describe('perk keys pass through existing endpoints', () => {
     service: 'vod',
     title: 'VOD Review',
     units: 1,
-    unit: 'hour',
+    unit: 'game',
     gg: false,
     rank: '',
     region: 'EUW',

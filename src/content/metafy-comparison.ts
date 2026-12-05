@@ -32,7 +32,7 @@ export const metafyExample = {
   amountMinor: quote.customer.amountMinor,
   price: formatPrice(quote.customer.amountMinor, 'EUR'),
   title: 'Overwatch 2 Role Coaching',
-  unit: 'hour',
+  unit: 'game',
   href: '/?game=ow&service=role#modes-h',
 };
 

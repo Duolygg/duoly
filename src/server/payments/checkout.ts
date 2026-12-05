@@ -48,7 +48,7 @@ export const CheckoutRequestSchema = z
     mood: MoodSchema.optional(),
     creatorCode: z.string().max(40).optional(),
     useWallet: z.boolean().default(true),
-    // Platinum and Diamond: this month's free 1-hour coaching (migration 20261026160000).
+    // Platinum and Diamond: this month's free 1-game coaching (migration 20261026160000).
     // The free order pays nothing, so it never takes wallet money, a PRO or creator discount.
     freePerk: z.boolean().optional(),
     // Twitch streaming: the handle of a live streamer from /api/home/streamers. With it,

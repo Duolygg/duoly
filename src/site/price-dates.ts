@@ -17,7 +17,7 @@
  * tests/unit/price-dates.test.ts proves the figures beside it really are the
  * engine's, which is the whole reason one date can speak for every page.
  */
-export const CATALOG_PRICES_UPDATED = '2026-12-02';
+export const CATALOG_PRICES_UPDATED = '2026-12-05';
 
 /**
  * "2 December 2026": the prose form the SEO pages write dates in, derived so a

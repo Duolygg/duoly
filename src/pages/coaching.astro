@@ -41,7 +41,7 @@ const faqItems: [string, string][] = [
   ],
   [
     'How much does a gaming coach cost on Duoly?',
-    `Every lesson costs ${price.replace(/^From /, '')}, in all ${games.length} games, at every rank. Bundles and quantity discounts do not apply to coaching, so a second hour costs the same as the first.`,
+    `Every lesson costs ${price.replace(/^From /, '')}, in all ${games.length} games, at every rank. Bundles and quantity discounts do not apply to coaching, so a second game costs the same as the first.`,
   ],
   [
     'Do I need a recording for my first lesson?',
@@ -53,7 +53,7 @@ const faqItems: [string, string][] = [
   ],
   [
     'What is the difference between a coach and a teammate?',
-    'A coach spends the session on a stated learning goal and a review. A teammate is shared playing time, priced per game or per hour.',
+    'A coach spends the session on a stated learning goal and a review, priced per game. A teammate is shared playing time, priced per game or per hour.',
   ],
   [
     'Which games have a dedicated coaching page?',
@@ -74,7 +74,7 @@ const article = {
 
 <SiteLayout
   title={title}
-  description={`Esports coaching from ${price.replace(/^From /, '').toLowerCase()} on Duoly, in ${games.length} games. Compare live lessons, replay reviews and drill hours, then book a gaming coach.`}
+  description={`Esports coaching from ${price.replace(/^From /, '').toLowerCase()} on Duoly, in ${games.length} games. Compare live lessons, replay reviews and drills, then book a gaming coach.`}
   indexing="index, follow"
   viewer={viewer}
   csrf={csrf}
@@ -89,7 +89,7 @@ const article = {
     <SeoHero
       eyebrow="Esports coaching"
       h1={h1}
-      lead={`Book a gaming coach in ${games.length} games. Choose a live lesson, a review of your own recording or a focused hour on one skill, then meet your coach on Discord.`}
+      lead={`Book a gaming coach in ${games.length} games. Choose a live lesson, a review of your own recording or a focused lesson on one skill, then meet your coach on Discord.`}
       price={price}
       cta={{ href: '#games-h', label: 'Browse coaching by game' }}
       secondary={{ href: '#prices-h', label: 'See what a lesson costs' }}
@@ -106,7 +106,7 @@ const article = {
       facts={[
         'Checked by Duoly before any order',
         'One flat price in every game',
-        'Live lessons, reviews and drill hours',
+        'Live lessons, reviews and drills',
         'Your own account, voice on Discord',
       ]}
       note={`Coaching prices as of ${CATALOG_PRICES_UPDATED_LABEL}.`}
@@ -117,15 +117,15 @@ const article = {
         Esports coaching is a paid lesson with a higher-ranked player of your
         own game, built around one goal you name before the session starts.
         Duoly sells it in three shapes. Play and Learn puts the coach in the
-        match beside you, explaining each decision out loud. A review hour
+        match beside you, explaining each decision out loud. A review lesson
         pauses a recording of your own game and rebuilds the round with you. A
-        drill hour works on one skill only: aim, utility, movement or a
+        drill lesson works on one skill only: aim, utility, movement or a
         rotation.
       </p>
       <p>
         A lesson pays for the explanation, and a teammate booking pays for the
         shared playing time. So if you win your fights and still lose games, a
-        review hour will tell you more than another duo would. Every lesson
+        review lesson will tell you more than another duo would. Every lesson
         costs the same whichever of the {games.length} games you play, it runs
         on your own account, and it uses Discord for voice and screen share.
       </p>
@@ -134,15 +134,13 @@ const article = {
       <h2 id="prices-h">How much does a gaming coach cost?</h2>
       <p class="section-intro">
         A gaming coach on Duoly is {price}, whichever game you play and whatever
-        rank you hold. What changes is the unit. Play and Learn is sold per game
-        in titles where a match has a fixed length, and by the hour in battle
-        royale, extraction and sandbox games where it does not. Review and drill
-        lessons are always hourly, because an hour is what buys the pauses and
-        rewinds a live match cannot give you.
+        rank you hold. The unit is the same everywhere too: every format is sold
+        per game, from a live Play and Learn match to a review or a drill
+        lesson, in battle royale, extraction and sandbox games as well.
       </p>
       <p class="section-intro">
         Nothing is added at checkout, and coaching takes no bundle or quantity
-        discount, so a second hour costs exactly what the first one did. A
+        discount, so a second game costs exactly what the first one did. A
         dollar total follows the daily European Central Bank rate plus 1%. For a
         sense of the wider market, our{' '}
         <a href={REPORT_PATH}>2026 gaming coaching and teammate price survey</a>{' '}
@@ -204,8 +202,8 @@ const article = {
     <Steps
       heading="How do you book a gaming coach?"
       steps={[
-        `Pick the game and the format: a live lesson, a review of a recording of your own, or a drill hour on one skill. Every format costs the same.`,
-        'Pay once, upfront. The figure on the card is the figure you pay, and two hours of review cost twice what one hour does.',
+        `Pick the game and the format: a live lesson, a review of a recording of your own, or a drill lesson on one skill. Every format costs the same.`,
+        'Pay once, upfront. The figure on the card is the figure you pay, and two games of review cost twice what one game does.',
         'Send your region, your rank and one sentence naming the habit you want changed by the end of the session. Your coach reads that first, then you meet in the order chat and move to Discord for voice and screen share.',
       ]}
     >
@@ -221,17 +219,17 @@ const article = {
       label="Coaching"
       sections={[
         {
-          heading: 'What happens in a coaching hour?',
+          heading: 'What happens in a coaching lesson?',
           paragraphs: [
-            'A coaching hour is one goal, one worked example and one habit to take away. The goal gets agreed in the order chat before anyone loads a game. That one step is what keeps an hour from drifting into general chat about the game. The middle of the hour is the worked example: one round, one pull, one rotation or one duel, replayed and explained until the decision behind the result is obvious.',
+            'A coaching lesson is one goal, one worked example and one habit to take away. The goal gets agreed in the order chat before anyone loads a game. That one step is what keeps a lesson from drifting into general chat about the game. The middle of the lesson is the worked example: one round, one pull, one rotation or one duel, replayed and explained until the decision behind the result is obvious.',
             'The last few minutes are the review. A good coach leaves you with three things: the signal to watch for, the change to make, and the drill to repeat before the next session. You stay on your own account the whole time, with voice and screen share on Discord, and nobody at Duoly ever asks for a password.',
           ],
         },
         {
           heading: 'Should you book a coach or a teammate?',
           paragraphs: [
-            'Book a coach when you know something is going wrong and cannot name it. Book a teammate when you want company, a filled seat, or simply a better evening of games. A player who can already describe the losing pattern is ready for a review hour, because an hour of pausing will beat another live match.',
-            `Losing the same site retake every match is a review hour. Being short one player for a five-stack is a Teams service. Coaching holds one price whichever game you pick, while teammate prices follow the mode and, in ranked modes, your own rank. Those sit on each game hub and on the [teammate and LFG pages](/find-gaming-buddies). Both run on your own account with Discord voice.`,
+            'Book a coach when you know something is going wrong and cannot name it. Book a teammate when you want company, a filled seat, or simply a better evening of games. A player who can already describe the losing pattern is ready for a review lesson, because a game of pausing will beat another live match.',
+            `Losing the same site retake every match is a review lesson. Being short one player for a five-stack is a Teams service. Coaching holds one price whichever game you pick, while teammate prices follow the mode and, in ranked modes, your own rank. Those sit on each game hub and on the [teammate and LFG pages](/find-gaming-buddies). Both run on your own account with Discord voice.`,
           ],
         },
       ]}
@@ -243,7 +241,7 @@ const article = {
     <ClosingCta
       heading="What do you bring to a first lesson?"
       text={`One problem you can name, plus a recording if you booked a review format. Choose your game from the grid above, write the goal in the order chat, then meet your coach with Discord voice. You stay on your own account, and nobody here needs a password.`}
-      extra={`Lessons are sold one unit at a time: one hour, or one game in the titles where a match has a fixed length. A Dota 2 Replay Review, for example, ends with three things to fix, written out after the hour. Coaching is`}
+      extra={`Lessons are sold one game at a time, in every game Duoly coaches. A Dota 2 Replay Review, for example, ends with three things to fix, written out after the lesson. Coaching is`}
       href={bookingHref('val', { service: 'vod' })}
       label="Book a coaching session"
       price={price}
@@ -258,7 +256,8 @@ const article = {
           Is gaming coaching worth it?
         </a>
         <a href="/games">All games and services</a>
-        <a href="/compare/e-pal">Duoly vs E-Pal compared</a>
+        <a href="/compare/e-pal">E-Pal alternatives compared</a>
+        <a href="/compare/duoly-vs-e-pal">Duoly vs E-Pal, one on one</a>
         <a href="/compare/metafy">Duoly vs Metafy compared</a>
         <a href="/compare/queueup">Duoly vs QueueUp compared</a>
         <a href="/compare/fiverr">Duoly vs Fiverr compared</a>

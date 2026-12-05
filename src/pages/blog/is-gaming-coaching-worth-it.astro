@@ -65,7 +65,7 @@ const published = '2026-12-01';
 // a study is updated or a published version replaces a preprint.
 const CHECKED = '1 December 2026';
 const lead =
-  'Gaming coaching is worth it when your problem is decisions you cannot see yourself making, the coach can show a checkable rank and a plan for the hour, and you do the homework afterwards. We found no controlled study showing paid coaching raises rank, and poor feedback can make you worse, so free replay review comes first for many players.';
+  'Gaming coaching is worth it when your problem is decisions you cannot see yourself making, the coach can show a checkable rank and a plan for the session, and you do the homework afterwards. We found no controlled study showing paid coaching raises rank, and poor feedback can make you worse, so free replay review comes first for many players.';
 const studies = {
   macnamara: 'https://pubmed.ncbi.nlm.nih.gov/24986855/',
   kluger: 'https://psycnet.apa.org/record/1996-02773-003',
@@ -136,7 +136,7 @@ const worthIt = [
 const faqItems: [string, string][] = [
   [
     'Is gaming coaching worth it?',
-    'It is worth it when your problem is decisions you cannot see yourself making, the coach shows a checkable rank and a plan for the hour, and you practice between sessions. No controlled study shows paid coaching raises rank, so free replay review is the better first step for a new player.',
+    'It is worth it when your problem is decisions you cannot see yourself making, the coach shows a checkable rank and a plan for the session, and you practice between sessions. No controlled study shows paid coaching raises rank, so free replay review is the better first step for a new player.',
   ],
   [
     'Does League of Legends coaching work?',
@@ -152,7 +152,7 @@ const faqItems: [string, string][] = [
   ],
   [
     'How do you choose a gaming coach?',
-    'Check a current rank on a public tracker, ask for a written plan for the hour and the homework that follows, and walk away from any promised rank. Compare the full price with fees, read the refund terms and keep payment inside the platform.',
+    'Check a current rank on a public tracker, ask for a written plan for the session and the homework that follows, and walk away from any promised rank. Compare the full price with fees, read the refund terms and keep payment inside the platform.',
   ],
   [
     'How much does a gaming coach cost?',
@@ -431,9 +431,9 @@ const check = 'M6.5 11.2 3.3 8l1.1-1.1 2.1 2.1 5.1-5.1 1.1 1.1z';
           from several seasons ago tells you less.
         </li>
         <li>
-          <strong>A written plan for the hour.</strong> One goal, the material
-          (a replay, a live game or a drill), and what you will practice
-          afterwards. An hour with no plan turns into a chat.
+          <strong>A written plan for the session.</strong> One goal, the
+          material (a replay, a live game or a drill), and what you will
+          practice afterwards. An hour with no plan turns into a chat.
         </li>
         <li>
           <strong>Homework.</strong> Ask what you will practice between sessions
@@ -488,9 +488,9 @@ const check = 'M6.5 11.2 3.3 8l1.1-1.1 2.1 2.1 5.1-5.1 1.1 1.1z';
         A Duoly lesson costs {lolVod.display} per {lolVod.unit} for replay
         reviews and focused lessons, the same in every game Duoly coaches. Play
         and Learn, where the coach joins a live match with you, is priced per{' '}
-        {lolLearn.unit} in League of Legends, at the same price. Every lesson
-        names the coach’s rank tier, and nothing is added at checkout. Browse
-        every format on the <a href="/coaching">coaching page</a>.
+        {lolLearn.unit} too, at the same price. Every lesson names the coach’s
+        rank tier, and nothing is added at checkout. Browse every format on the{' '}
+        <a href="/coaching">coaching page</a>.
       </p>
     </section>
 
@@ -527,9 +527,9 @@ const check = 'M6.5 11.2 3.3 8l1.1-1.1 2.1 2.1 5.1-5.1 1.1 1.1z';
 
     <ClosingCta
       heading="Bring one question to your first lesson"
-      text="Pick the mistake that keeps costing you games, find the replay where it happens, and book an hour with a coach whose rank and plan you have checked. Leave with homework, play your next games with it, then decide whether a second lesson is worth it."
+      text="Pick the mistake that keeps costing you games, find the replay where it happens, and book a lesson with a coach whose rank and plan you have checked. Leave with homework, play your next games with it, then decide whether a second lesson is worth it."
       href={bookingHref('lol', { service: 'vod' })}
-      label="Book a coaching hour"
+      label="Book a coaching lesson"
       art={{ src: '/assets/games/league-of-legends.png', alt: '' }}
     />
 

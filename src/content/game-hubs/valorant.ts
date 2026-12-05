@@ -25,7 +25,7 @@ export const valorant: HubPageCopy = {
     'After the LFG page? It covers the free Discord routes, what a post should say and the paid duo next to them.',
   format: {
     heading: 'What can you book for Valorant on Duoly?',
-    text: 'A Valorant booking on Duoly is one of three things: a teammate who queues with you, a fill that completes your party, or a lesson by the hour. The teammate tiers are Duo Plus with an Ascendant+ player, Duo Pro with an Immortal+ player and Duo Apex with a Radiant player. Name your region and rank in the order chat before anybody hits Find Match.',
+    text: 'A Valorant booking on Duoly is one of three things: a teammate who queues with you, a fill that completes your party, or a lesson by the game. The teammate tiers are Duo Plus with an Ascendant+ player, Duo Pro with an Immortal+ player and Duo Apex with a Radiant player. Name your region and rank in the order chat before anybody hits Find Match.',
   },
   services: {
     duo1: 'Competitive with an Ascendant+ teammate who plays around your agent and trades every duel.',
@@ -48,8 +48,8 @@ export const valorant: HubPageCopy = {
       'A Premier roster filled with Immortal+ players who run real strats on your match night.',
     learn:
       'One live Competitive game with an Immortal+ coach explaining every decision out loud.',
-    vod: 'One hour on a recent match: positioning, utility and decisions, round by round.',
-    aim: 'One hour on crosshair placement, peeking and counter-strafing, plus a training routine.',
+    vod: 'One lesson on a recent match: positioning, utility and decisions, round by round.',
+    aim: 'One lesson on crosshair placement, peeking and counter-strafing, plus a training routine.',
   },
   intros: {
     teammate:
@@ -100,7 +100,7 @@ export const valorant: HubPageCopy = {
         goal: 'Want to fix one repeatable mistake?',
         service: 'vod',
         answer:
-          'VOD Review is one hour with an Immortal+ coach for {{p_vod}}, round by round.',
+          'VOD Review is one game of coaching with an Immortal+ coach for {{p_vod}}, round by round.',
       },
     ],
   },
@@ -159,7 +159,7 @@ export const valorant: HubPageCopy = {
       ],
       [
         'Where do I book a Valorant coach?',
-        'The Valorant coaching page sells VOD Review and Aim and Crosshair by the hour, plus one live Competitive game in Play and Learn. Coaching gets no quantity or bundle discount.',
+        'The Valorant coaching page sells VOD Review and Aim and Crosshair by the game, plus one live Competitive game in Play and Learn. Coaching gets no quantity or bundle discount.',
       ],
     ],
   },

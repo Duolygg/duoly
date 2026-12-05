@@ -4,7 +4,7 @@ export const leagueOfLegends: HubPageCopy = {
   gameSlug: 'league-of-legends',
   title: 'League of Legends LFG: Teammates and Coaching | Duoly',
   description:
-    'Book a League of Legends teammate, a Ranked Flex five or a coach on Duoly, {{from_lower}}. Compare Solo/Duo, ARAM and Clash prices.',
+    'Book a League of Legends teammate, a Ranked Flex five or a coach on Duoly, {{from_lower}}. Compare Solo/Duo, ARAM, Clash and coaching prices.',
   eyebrow: 'League of Legends teammates',
   h1: 'League of Legends LFG: find teammates for tonight',
   lead: 'Free LFG posts are great for building a regular group. Duoly books a reviewed Diamond, Master or Grandmaster teammate for your next games, fills a Ranked Flex five and sells coaching when you want to learn.',
@@ -25,7 +25,7 @@ export const leagueOfLegends: HubPageCopy = {
     'After the duo partner page? It covers ARAM, normals and ranked duo on their own, with the free routes next to the paid ones.',
   format: {
     heading: 'What can you book for League of Legends on Duoly?',
-    text: 'A League of Legends booking on Duoly is one of three things: a teammate who queues with you, a Teams fill that turns a part-full group into a five, or a lesson by the hour. The teammate tiers are Duo Plus with a Diamond 4+ player, Duo Pro with a Master+ player and Duo Apex with a Grandmaster+ player. Name your server and rank in the order chat before anybody hits Find Match.',
+    text: 'A League of Legends booking on Duoly is one of three things: a teammate who queues with you, a Teams fill that turns a part-full group into a five, or a lesson by the game. The teammate tiers are Duo Plus with a Diamond 4+ player, Duo Pro with a Master+ player and Duo Apex with a Grandmaster+ player. Name your server and rank in the order chat before anybody hits Find Match.',
   },
   services: {
     duo1: 'Ranked Solo/Duo with a Diamond 4+ teammate who plays around your lane and pings objectives.',
@@ -50,9 +50,9 @@ export const leagueOfLegends: HubPageCopy = {
       'A Clash roster filled with Master+ players who know draft and scouting.',
     learn:
       'One live ranked game with a Master+ coach explaining every decision out loud.',
-    vod: 'One hour on a recent game: laning, wave states and map moves, ending with three fixes.',
+    vod: 'One lesson on a recent game: laning, wave states and map moves, ending with three fixes.',
     champ:
-      'One hour on one champion: matchups, combos, builds and power spikes, practiced live.',
+      'One lesson on one champion: matchups, combos, builds and power spikes, practiced live.',
   },
   intros: {
     teammate:
@@ -103,7 +103,7 @@ export const leagueOfLegends: HubPageCopy = {
         goal: 'Want to fix one repeatable mistake?',
         service: 'vod',
         answer:
-          'VOD Review is one hour with a Grandmaster+ coach for {{p_vod}}, ending with three fixes.',
+          'VOD Review is one game of coaching with a Grandmaster+ coach for {{p_vod}}, ending with three fixes.',
       },
     ],
   },
@@ -162,7 +162,7 @@ export const leagueOfLegends: HubPageCopy = {
       ],
       [
         'Where do I book a League of Legends coach?',
-        'The League coaching page sells VOD Review and Champion Mastery by the hour, plus one live ranked game in Play and Learn. Coaching gets no quantity or bundle discount.',
+        'The League coaching page sells VOD Review and Champion Mastery by the game, plus one live ranked game in Play and Learn. Coaching gets no quantity or bundle discount.',
       ],
     ],
   },

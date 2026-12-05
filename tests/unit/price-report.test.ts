@@ -146,15 +146,15 @@ describe('the 2026 price survey data', () => {
 
   it('keeps Duoly prices out of the survey file and in the pricing engine', () => {
     expect(OBSERVATIONS.some((row) => row.platform === 'Duoly')).toBe(false);
-    // The flat coaching hour, re-derived from the engine rather than read back.
+    // The flat coaching game, re-derived from the engine rather than read back.
     const hour = calculateQuote(
       { gameId: 'val', serviceId: 'vod', units: 1, server: 'EU' },
       { customerCurrency: 'EUR', eurToUsd: 1 },
     );
-    expect(DUOLY.coachingHour).toBe(
+    expect(DUOLY.coachingGame).toBe(
       formatPrice(hour.customer.amountMinor, 'EUR'),
     );
-    expect(DUOLY.coachingHourEurMinor).toBe(hour.customer.amountMinor);
+    expect(DUOLY.coachingGameEurMinor).toBe(hour.customer.amountMinor);
     const cheapest = calculateQuote(
       { gameId: 'val', serviceId: 'skirm', units: 1, server: 'EU' },
       { customerCurrency: 'EUR', eurToUsd: 1 },

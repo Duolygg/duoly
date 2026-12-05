@@ -78,7 +78,7 @@ const CHOICES: [string, string][] = [
   ['Game', `${PLAYABLE_GAMES} titles plus the voice-only Social category.`],
   [
     'Service',
-    `One of ${SERVICE_COUNT} bookable session types, from Duo Pro to a VOD Review hour.`,
+    `One of ${SERVICE_COUNT} bookable session types, from Duo Pro to a VOD Review game.`,
   ],
   ['Your rank', 'Ranked play only, because rank sets the price.'],
   ['Server', 'The region your account queues in.'],
@@ -135,7 +135,7 @@ const faq: [string, string][] = [
   ],
   [
     'What does a Duoly session cost?',
-    `Teammate games start at ${SHORT_GAME_PRICE} and coaching is ${COACHING_PRICE} per hour or game in every coachable title. For example, ${SINGLE_GAME.short} costs ${SINGLE_GAME.total}. The pricing page lists every game and service.`,
+    `Teammate games start at ${SHORT_GAME_PRICE} and coaching is ${COACHING_PRICE} per game in every coachable title. For example, ${SINGLE_GAME.short} costs ${SINGLE_GAME.total}. The pricing page lists every game and service.`,
   ],
   [
     'What happens if my teammate never shows up?',
@@ -180,7 +180,7 @@ const faq: [string, string][] = [
           alt: 'Counter-Strike 2 game art',
         },
       ]}
-      chip={`Coaching ${COACHING_PRICE} per hour`}
+      chip={`Coaching ${COACHING_PRICE} per game`}
       facts={[
         'One payment when you queue',
         'Play on your own account',
@@ -211,9 +211,9 @@ const faq: [string, string][] = [
       <p>
         Buying more of the same thing costs less per game: {MAX_QUANTITY} of one
         game take {QUANTITY_PERCENT}% off, and a {BUNDLE_SIZES[2]} game bundle
-        takes {BUNDLE_PERCENTS[2]}% off. Coaching is priced per hour or per game
-        and takes no discount at all. The figure on the booking screen is the
-        figure you pay, which is written into{' '}
+        takes {BUNDLE_PERCENTS[2]}% off. Coaching is priced per game and takes
+        no discount at all. The figure on the booking screen is the figure you
+        pay, which is written into{' '}
         <a href="/terms#payment">the terms of service</a>. And nobody at Duoly
         asks for a password, ever.
       </p>
@@ -240,7 +240,7 @@ const faq: [string, string][] = [
         screen. It opens on the game, from {PLAYABLE_GAMES} titles plus a
         voice-only category, then the service: one session type out of{' '}
         {SERVICE_COUNT}, such as Duo Pro, a League of Legends Ranked 5s or a VOD
-        Review hour. Ranked play asks for your own rank, because rank sets the
+        Review game. Ranked play asks for your own rank, because rank sets the
         price, and every service asks which server or region your account plays
         on.
       </p>
@@ -342,7 +342,7 @@ const faq: [string, string][] = [
         Then the money splits. A teammate earns {SHARE_PERCENT}% of the order
         price, paid weekly from Friday to Friday, and Duoly keeps{' '}
         {100 - SHARE_PERCENT}% for payments, matching, support and running the
-        place. A coach on a VOD Review hour earns the same share. Under the{' '}
+        place. A coach on a VOD Review game earns the same share. Under the{' '}
         <a href="/terms#teammates">teammate terms</a> a payout can be held while
         a report about the order is reviewed, and fake proof ends a teammate’s
         time on Duoly outright. Nobody earns a bonus for a win, which is exactly

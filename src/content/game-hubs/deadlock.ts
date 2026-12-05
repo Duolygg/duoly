@@ -4,7 +4,7 @@ export const deadlock: HubPageCopy = {
   gameSlug: 'deadlock',
   title: 'Deadlock Teammates: Ranked Duos and Coaching | Duoly',
   description:
-    'Book a Deadlock teammate for ranked, a full six or macro coaching on Duoly, {{from_lower}}. Compare ranked and unranked prices.',
+    'Book a Deadlock teammate for ranked, a full six or macro coaching on Duoly, {{from_lower}}. Compare ranked, unranked and coaching lesson prices.',
   eyebrow: 'Deadlock teammates',
   h1: 'Deadlock teammates for ranked and coaching',
   lead: 'Discord LFG channels work for meeting a regular group. Duoly books a reviewed Oracle, Phantom or Ascendant player for your next ranked matches, fills a full six and sells macro coaching.',
@@ -25,7 +25,7 @@ export const deadlock: HubPageCopy = {
     'After the LFG page? It covers lane pairs, soul orbs and the Urn and Mid Boss calls a partner makes.',
   format: {
     heading: 'What can you book for Deadlock on Duoly?',
-    text: 'A Deadlock booking on Duoly is one of three things: one teammate who joins your party on your own account, a 6-Stack Fill for the seats you are missing, or a coaching hour. Name your heroes first.',
+    text: 'A Deadlock booking on Duoly is one of three things: one teammate who joins your party on your own account, a 6-Stack Fill for the seats you are missing, or a coaching game. Name your heroes first.',
   },
   services: {
     duo1: 'Ranked with an Oracle player who lanes with you and secures souls.',
@@ -42,7 +42,7 @@ export const deadlock: HubPageCopy = {
     learn:
       'One live ranked match with a Phantom coach explaining every decision out loud.',
     macro:
-      'One hour on farming patterns, soul economy, item timings and rotations.',
+      'One lesson on farming patterns, soul economy, item timings and rotations.',
   },
   intros: {
     teammate:
@@ -93,7 +93,7 @@ export const deadlock: HubPageCopy = {
         goal: 'Always behind on souls?',
         service: 'macro',
         answer:
-          'Macro and Souls is one hour with an Ascendant coach, at {{p_macro}}.',
+          'Macro and Souls is one game of coaching with an Ascendant coach, at {{p_macro}}.',
       },
     ],
   },

@@ -4,7 +4,7 @@ export const dota2: HubPageCopy = {
   gameSlug: 'dota-2',
   title: 'Dota 2 Teammates: Ranked Duos and Coaching | Duoly',
   description:
-    'Book a Dota 2 teammate for ranked, a full five-stack or replay coaching on Duoly, {{from_lower}}. Compare ranked and Turbo prices.',
+    'Book a Dota 2 teammate for ranked, a full five-stack or replay coaching on Duoly, {{from_lower}}. Compare ranked, Turbo and coaching prices.',
   eyebrow: 'Dota 2 teammates',
   h1: 'Dota 2 teammates for ranked, Turbo and coaching',
   lead: 'Party finder channels work for meeting a regular stack. Duoly books a reviewed Ancient, Divine or Immortal player for your next ranked games, fills a full five and sells replay and hero coaching.',
@@ -23,7 +23,7 @@ export const dota2: HubPageCopy = {
   ],
   format: {
     heading: 'What can you book for Dota 2 on Duoly?',
-    text: 'A Dota 2 booking on Duoly is one of three things: one teammate who joins your party on your own account, a Ranked 5-Stack fill for the seats you are missing, or coaching by the hour. A trio missing two players books two seats. Name your position in the order chat so your teammate drafts around it.',
+    text: 'A Dota 2 booking on Duoly is one of three things: one teammate who joins your party on your own account, a Ranked 5-Stack fill for the seats you are missing, or coaching by the game. A trio missing two players books two seats. Name your position in the order chat so your teammate drafts around it.',
   },
   services: {
     duo1: 'Ranked with an Ancient player who lanes with you, wards and calls when to group.',
@@ -43,8 +43,8 @@ export const dota2: HubPageCopy = {
     learn:
       'One live ranked game with a Divine coach explaining every decision out loud.',
     replay:
-      'One hour going through your replay: laning, farm, map moves and items.',
-    hero: 'One hour on one hero or position: matchups, builds and farming patterns.',
+      'One lesson going through your replay: laning, farm, map moves and items.',
+    hero: 'One lesson on one hero or position: matchups, builds and farming patterns.',
   },
   intros: {
     teammate:
@@ -95,7 +95,7 @@ export const dota2: HubPageCopy = {
         goal: 'Losing the same way every game?',
         service: 'replay',
         answer:
-          'Replay Review is one hour with an Immortal coach on your own match, at {{p_replay}}.',
+          'Replay Review is one game of coaching with an Immortal coach on your own match, at {{p_replay}}.',
       },
     ],
   },

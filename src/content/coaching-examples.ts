@@ -44,24 +44,24 @@ export const sessionExamples: Record<string, Record<string, SessionExample>> = {
       bring: 'A recent full game and your role, champion and patch.',
       steps: [
         {
-          at: '0 min',
+          at: 'Before',
           title: 'Set the question',
           text: 'Share a recent loss on Discord and point out a recall or roam you were unsure about.',
         },
         {
-          at: '10 min',
+          at: 'Start',
           title: 'Pause the lane',
           text: 'Review trading, wave management and jungle tracking before the first important recall.',
         },
         {
-          at: '30 min',
+          at: 'Middle',
           title: 'Follow the map move',
           text: 'Compare a roam or objective rotation with the wave and vision information you had at the time.',
         },
         {
-          at: '50 min',
+          at: 'After',
           title: 'Choose three fixes',
-          text: 'Finish the hour by turning the review into three priorities for your next games.',
+          text: 'Finish the session by turning the review into three priorities for your next games.',
         },
       ],
       takeaways: [
@@ -75,24 +75,24 @@ export const sessionExamples: Record<string, Record<string, SessionExample>> = {
       bring: 'One champion and a matchup you struggle with.',
       steps: [
         {
-          at: '0 min',
+          at: 'Before',
           title: 'Name the matchup',
           text: 'Agree which enemy ability changes when your champion can trade.',
         },
         {
-          at: '10 min',
+          at: 'Start',
           title: 'Connect the tools',
           text: 'Walk through a combo, a build choice and the level or item spike that makes the trade stronger.',
         },
         {
-          at: '30 min',
+          at: 'Middle',
           title: 'Practice live',
           text: 'Apply the matchup plan in a live game, explaining your next trade before committing.',
         },
         {
-          at: '50 min',
+          at: 'After',
           title: 'Review the pattern',
-          text: 'Use the end of the hour to revisit the combo and matchup cues as the game allows.',
+          text: 'Use the end of the session to revisit the combo and matchup cues as the game allows.',
         },
       ],
       takeaways: [
@@ -139,22 +139,22 @@ export const sessionExamples: Record<string, Record<string, SessionExample>> = {
       bring: 'A recent match recording with HUD and audio.',
       steps: [
         {
-          at: '0 min',
+          at: 'Before',
           title: 'Choose the rounds',
           text: 'Share your match on Discord and name an attack or defense problem.',
         },
         {
-          at: '10 min',
+          at: 'Start',
           title: 'Pause before contact',
           text: 'Review positioning and the information you had before a peek. Check who could trade.',
         },
         {
-          at: '30 min',
+          at: 'Middle',
           title: 'Trace the utility',
           text: 'Compare the timing of a smoke, flash or recon tool with the moment your team took space.',
         },
         {
-          at: '50 min',
+          at: 'After',
           title: 'Build the next-game cue',
           text: 'Summarize the positioning and utility decisions you want to check in your next recording.',
         },
@@ -170,22 +170,22 @@ export const sessionExamples: Record<string, Record<string, SessionExample>> = {
       bring: 'Your usual sensitivity and an example of a difficult angle.',
       steps: [
         {
-          at: '0 min',
+          at: 'Before',
           title: 'Check the habit',
           text: 'Show how you clear an angle so the coach can assess crosshair height and movement.',
         },
         {
-          at: '10 min',
+          at: 'Start',
           title: 'Place, then peek',
           text: 'Practice keeping the crosshair at head height and clearing one angle at a time.',
         },
         {
-          at: '30 min',
+          at: 'Middle',
           title: 'Control the stop',
           text: 'Work on peeking and counter-strafing, checking that movement has stopped before the shot.',
         },
         {
-          at: '50 min',
+          at: 'After',
           title: 'Set your routine',
           text: 'Combine the exercises into a training routine that fits your current mechanics.',
         },
@@ -203,22 +203,22 @@ export const sessionExamples: Record<string, Record<string, SessionExample>> = {
       bring: 'Your region, usual rank and one positioning question.',
       steps: [
         {
-          at: '0 min',
+          at: 'Before',
           title: 'Set the focus',
           text: 'Agree to watch your distance behind the first player.',
         },
         {
-          at: '10 min',
+          at: 'Start',
           title: 'Hear the read',
           text: 'Play Doubles while your coach explains challenges, cover and boost routes.',
         },
         {
-          at: '30 min',
+          at: 'Middle',
           title: 'Make your call',
           text: 'Say whether you can challenge or need to cover a clear before committing.',
         },
         {
-          at: '50 min',
+          at: 'After',
           title: 'Quick review',
           text: 'Compare a recoverable position with a double commit between games.',
         },
@@ -234,22 +234,22 @@ export const sessionExamples: Record<string, Record<string, SessionExample>> = {
       bring: 'Your input and an aerial or recovery you struggle with.',
       steps: [
         {
-          at: '0 min',
+          at: 'Before',
           title: 'Show the touch',
           text: 'Demonstrate a simple aerial and how you land afterward.',
         },
         {
-          at: '10 min',
+          at: 'Start',
           title: 'Control the approach',
           text: 'Work on the aerial setup and contact before adding speed.',
         },
         {
-          at: '30 min',
+          at: 'Middle',
           title: 'Link the recovery',
           text: 'Practice landing on your wheels and driving toward a useful position.',
         },
         {
-          at: '50 min',
+          at: 'After',
           title: 'Keep the pack',
           text: 'Choose a training pack and a controlled repetition to use in solo practice.',
         },
@@ -267,22 +267,22 @@ export const sessionExamples: Record<string, Record<string, SessionExample>> = {
       bring: 'Your input, region and Builds or Zero Build preference.',
       steps: [
         {
-          at: '0 min',
+          at: 'Before',
           title: 'Pick the focus',
           text: 'Agree to work on rotations during live Ranked play.',
         },
         {
-          at: '10 min',
+          at: 'Start',
           title: 'Hear the route',
           text: 'Your coach explains the next protected position and when to move.',
         },
         {
-          at: '30 min',
+          at: 'Middle',
           title: 'Call the next cover',
           text: 'Name a route and a fallback before leaving your current position.',
         },
         {
-          at: '50 min',
+          at: 'After',
           title: 'Quick review',
           text: 'Revisit a fight that helped or delayed the rotation between matches.',
         },
@@ -298,22 +298,22 @@ export const sessionExamples: Record<string, Record<string, SessionExample>> = {
       bring: 'Your input and a box-fight situation to practice.',
       steps: [
         {
-          at: '0 min',
+          at: 'Before',
           title: 'Show your edit',
           text: 'Load Creative and demonstrate an edit you use in box fights.',
         },
         {
-          at: '10 min',
+          at: 'Start',
           title: 'Own the setup',
           text: 'Work on piece control and a protected opening before taking the shot.',
         },
         {
-          at: '30 min',
+          at: 'Middle',
           title: 'Repeat the sequence',
           text: 'Edit, shoot and reset slowly enough to check your exposure.',
         },
         {
-          at: '50 min',
+          at: 'After',
           title: 'Set the exercise',
           text: 'Choose a Creative exercise and focus on controlled repetitions before speed.',
         },
@@ -332,22 +332,22 @@ export const sessionExamples: Record<string, Record<string, SessionExample>> = {
         'Your legend, input, platform and region, plus one recent rotation question.',
       steps: [
         {
-          at: '0 min',
+          at: 'Before',
           title: 'Set the question',
           text: 'Agree to focus on the timing of your next rotation.',
         },
         {
-          at: '10 min',
+          at: 'Start',
           title: 'Hear the decision',
           text: 'Play Ranked while your coach explains ring information, cover and fight selection.',
         },
         {
-          at: '30 min',
+          at: 'Middle',
           title: 'Name the fallback',
           text: 'Call the next protected position and an alternative if it is occupied.',
         },
         {
-          at: '50 min',
+          at: 'After',
           title: 'Quick review',
           text: 'Name the signal that made one route safer than another between games.',
         },
@@ -363,22 +363,22 @@ export const sessionExamples: Record<string, Record<string, SessionExample>> = {
       bring: 'Your input and platform, with the Firing Range ready.',
       steps: [
         {
-          at: '0 min',
+          at: 'Before',
           title: 'Check your setup',
           text: 'Show your movement so the coach can choose techniques supported by your input.',
         },
         {
-          at: '10 min',
+          at: 'Start',
           title: 'Build the route',
           text: 'Practice a slide jump toward cover while controlling your aim.',
         },
         {
-          at: '30 min',
+          at: 'Middle',
           title: 'Add a variation',
           text: 'Work on wall bounces or a supported tap-strafe variation in the Firing Range.',
         },
         {
-          at: '50 min',
+          at: 'After',
           title: 'Keep the drill',
           text: 'Link movement and positioning into a short route you can repeat.',
         },
@@ -397,22 +397,22 @@ export const sessionExamples: Record<string, Record<string, SessionExample>> = {
         'A full recording with shop, bench and items, plus the set and patch.',
       steps: [
         {
-          at: '0 min',
+          at: 'Before',
           title: 'Set the question',
           text: 'Find a roll or level decision you want to understand.',
         },
         {
-          at: '10 min',
+          at: 'Start',
           title: 'Read stage two',
           text: 'Compare your board, items, health and economy before committing to a composition.',
         },
         {
-          at: '30 min',
+          at: 'Middle',
           title: 'Compare the spend',
           text: 'Review rolling versus leveling and how a different shop could change the plan.',
         },
         {
-          at: '50 min',
+          at: 'After',
           title: 'Build a checklist',
           text: 'Summarize what to check before saving, rolling or leveling in your next game.',
         },
@@ -461,22 +461,22 @@ export const sessionExamples: Record<string, Record<string, SessionExample>> = {
       bring: 'One hero, your platform and a difficult matchup.',
       steps: [
         {
-          at: '0 min',
+          at: 'Before',
           title: 'Choose the matchup',
           text: 'Name the opponent and the situation that makes your hero uncomfortable.',
         },
         {
-          at: '10 min',
+          at: 'Start',
           title: 'Map your options',
           text: 'Work through ability use and positioning, including an escape route when an engage fails.',
         },
         {
-          at: '30 min',
+          at: 'Middle',
           title: 'Plan the ultimate',
           text: 'Compare using your ultimate to engage, survive or contest, with teammate positions and enemy resources in view.',
         },
         {
-          at: '50 min',
+          at: 'After',
           title: 'Keep a hero checklist',
           text: 'Summarize the matchup cue, ability sequence and ultimate timing to practice next.',
         },
@@ -525,22 +525,22 @@ export const sessionExamples: Record<string, Record<string, SessionExample>> = {
       bring: 'A recent Premier or FACEIT demo, ready to load.',
       steps: [
         {
-          at: '0 min',
+          at: 'Before',
           title: 'Choose the rounds',
           text: 'Share your demo on Discord and name an attacking or defending problem.',
         },
         {
-          at: '10 min',
+          at: 'Start',
           title: 'Pause before contact',
           text: 'Review positioning and crosshair placement before a peek, using X-ray to check what was knowable.',
         },
         {
-          at: '30 min',
+          at: 'Middle',
           title: 'Trace the utility',
           text: 'Compare the timing of a smoke, flash or molotov with the moment your team took space.',
         },
         {
-          at: '50 min',
+          at: 'After',
           title: 'Choose three fixes',
           text: 'Turn the review into three priorities for your next matches.',
         },
@@ -556,22 +556,22 @@ export const sessionExamples: Record<string, Record<string, SessionExample>> = {
       bring: 'Your map pool and whether you play Premier, FACEIT or both.',
       steps: [
         {
-          at: '0 min',
+          at: 'Before',
           title: 'Pick the map',
           text: 'Name the map and the site where your executes keep stalling.',
         },
         {
-          at: '10 min',
+          at: 'Start',
           title: 'Learn the smokes',
           text: 'Work through the smokes that cut the sightlines your entry has to cross.',
         },
         {
-          at: '30 min',
+          at: 'Middle',
           title: 'Add the flashes',
           text: 'Practice pop flashes and molotovs, checking that a teammate can move on each one.',
         },
         {
-          at: '50 min',
+          at: 'After',
           title: 'Keep the set',
           text: 'Write down a short lineup set you can throw without thinking.',
         },
@@ -621,22 +621,22 @@ export const sessionExamples: Record<string, Record<string, SessionExample>> = {
       bring: 'One role, two heroes and a matchup that keeps going wrong.',
       steps: [
         {
-          at: '0 min',
+          at: 'Before',
           title: 'Choose the matchup',
           text: 'Name the opponent and the situation that makes your role uncomfortable.',
         },
         {
-          at: '10 min',
+          at: 'Start',
           title: 'Map the cooldowns',
           text: 'Work through which ability to spend first and which one to hold for an enemy commit.',
         },
         {
-          at: '30 min',
+          at: 'Middle',
           title: 'Fix the positioning',
           text: 'Review sightlines and space so your role can act without being the first target.',
         },
         {
-          at: '50 min',
+          at: 'After',
           title: 'Keep a checklist',
           text: 'Summarize the matchup cue, the cooldown order and the ultimate timing to practice.',
         },
@@ -685,22 +685,22 @@ export const sessionExamples: Record<string, Record<string, SessionExample>> = {
       bring: 'One attacker, one defender and the map you play them on.',
       steps: [
         {
-          at: '0 min',
+          at: 'Before',
           title: 'Pick the pair',
           text: 'Choose the attacker and defender you want to own, and name the site.',
         },
         {
-          at: '10 min',
+          at: 'Start',
           title: 'Learn the gadget',
           text: 'Work through where the gadget goes and what the gadget is supposed to deny.',
         },
         {
-          at: '30 min',
+          at: 'Middle',
           title: 'Time the play',
           text: 'Practice the setup and the timing in a custom game, with the coach calling the clock.',
         },
         {
-          at: '50 min',
+          at: 'After',
           title: 'Keep the setup',
           text: 'Write down one attacking setup and one defending setup you can repeat.',
         },
@@ -716,22 +716,22 @@ export const sessionExamples: Record<string, Record<string, SessionExample>> = {
       bring: 'The map you lose most and the site that goes wrong.',
       steps: [
         {
-          at: '0 min',
+          at: 'Before',
           title: 'Name the map',
           text: 'Pick the map and the site, then walk the approach the attackers usually take.',
         },
         {
-          at: '10 min',
+          at: 'Start',
           title: 'Learn the callouts',
           text: 'Go room by room so every call lands on a name your team will recognize.',
         },
         {
-          at: '30 min',
+          at: 'Middle',
           title: 'Build the setups',
           text: 'Work through a reinforcement plan and a rotation route for each site.',
         },
         {
-          at: '50 min',
+          at: 'After',
           title: 'Keep the notes',
           text: 'Keep a short setup sheet for every site on that one map.',
         },

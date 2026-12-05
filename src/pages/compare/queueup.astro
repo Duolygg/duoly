@@ -48,7 +48,7 @@ const faqItems: [string, string][] = [
   ],
   [
     'Which games does each platform coach?',
-    `QueueUp coaches Counter-Strike 2, Deadlock, League of Legends, Marvel Rivals, Overwatch and Valorant, each with its own coach roster. Duoly sells the same ${price} lesson in ${COACHABLE_GAMES} games, with ${duolyShare} of a flat-priced hour going to the provider.`,
+    `QueueUp coaches Counter-Strike 2, Deadlock, League of Legends, Marvel Rivals, Overwatch and Valorant, each with its own coach roster. Duoly sells the same ${price} lesson in ${COACHABLE_GAMES} games, with ${duolyShare} of each flat-priced game or hour going to the provider.`,
   ],
   [
     'Does Duoly show coach reviews like QueueUp?',
@@ -182,7 +182,9 @@ const webPage = articlePageSchema(
             <img src={game.img} alt="" width="48" height="48" loading="lazy" />
             <div>
               <div class="cmp-label">Duoly</div>
-              <div class="cmp-card-title">{queueupExample.title}, 1 hour</div>
+              <div class="cmp-card-title">
+                {queueupExample.title}, 1 {queueupExample.unit}
+              </div>
             </div>
           </div>
           <div class="cmp-big">{price}</div>
@@ -231,12 +233,12 @@ const webPage = articlePageSchema(
       <p>
         Payment on Duoly is one card payment through Stripe in EUR or USD, and
         the published price is the amount charged. Booking a{' '}
-        {queueupExample.title} hour opens an order chat where you send a replay
-        and agree the time. A coach accepts from the queue, an order nobody
-        accepts within 5 minutes cancels itself, and refunds go to the Duoly
-        balance by default under the <a href="/terms">Duoly terms</a>. Duoly
-        also publishes the share a teammate or coach keeps, which is{' '}
-        {duolyShare} of a flat-priced hour.
+        {queueupExample.title} lesson opens an order chat where you send a
+        replay and agree the time. A coach accepts from the queue, an order
+        nobody accepts within 5 minutes cancels itself, and refunds go to the
+        Duoly balance by default under the <a href="/terms">Duoly terms</a>.
+        Duoly also publishes the share a teammate or coach keeps, which is{' '}
+        {duolyShare} of each flat-priced game or hour.
       </p>
       <p>
         On QueueUp, prices are shown in QueueCoins at 1 QueueCoin per dollar,
@@ -255,11 +257,11 @@ const webPage = articlePageSchema(
         checkout for playing and learning, and there is no single winner.
         QueueUp buys choice and a written guarantee: a named Radiant coach, a
         free 15 minute intro and a refund of up to USD 35 on a first paid
-        session. Duoly buys certainty: one hourly price in every game it
-        coaches, charged through Stripe, with {duolyShare} of a flat-priced hour
-        published as the provider share. So a Valorant player who wants a
-        Radiant coach tonight should use QueueUp, and a player who wants a{' '}
-        <a href="/games/valorant/coaching">Valorant lesson</a> and a{' '}
+        session. Duoly buys certainty: one price per game in every game it
+        coaches, charged through Stripe, with {duolyShare} of each flat-priced
+        game or hour published as the provider share. So a Valorant player who
+        wants a Radiant coach tonight should use QueueUp, and a player who wants
+        a <a href="/games/valorant/coaching">Valorant lesson</a> and a{' '}
         <a href="/games/valorant">Valorant teammate</a> at published prices in
         one place should use Duoly.
       </p>

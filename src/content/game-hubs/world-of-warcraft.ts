@@ -4,10 +4,10 @@ export const worldOfWarcraft: HubPageCopy = {
   gameSlug: 'world-of-warcraft',
   title: 'WoW Mythic+ and Arena Teammates | Duoly',
   description:
-    'Book a World of Warcraft teammate for Mythic+ keys, rated arena or class coaching on Duoly, {{from_lower}}. Compare key and arena prices.',
+    'Book a World of Warcraft teammate for Mythic+ keys, arena or class coaching on Duoly, {{from_lower}}. Compare key and arena prices.',
   eyebrow: 'World of Warcraft teammates',
   h1: 'World of Warcraft teammates for Mythic+ and arena',
-  lead: 'Group finder and guild Discords work for a regular key group. Duoly books a reviewed 2,500+ or 3,000+ rated player for your next keys, a Duelist+ partner for rated arena, and class coaching by the hour.',
+  lead: 'Group finder and guild Discords work for a regular key group. Duoly books a reviewed 2,500+ or 3,000+ rated player for your next keys, a Duelist+ partner for rated arena, and class coaching by the game.',
   cta: 'Book a WoW teammate',
   facts: [
     '2,500+ and 3,000+ rated Mythic+ players',
@@ -25,7 +25,7 @@ export const worldOfWarcraft: HubPageCopy = {
     'After the LFG page? It compares Mythic+ keys, rated arena and Delves, with a route and interrupt checklist.',
   format: {
     heading: 'What can you book for World of Warcraft on Duoly?',
-    text: 'Duoly sells three things for World of Warcraft: one teammate who joins your group on your own account, group fills for Mythic+ keys and 3v3 arena, and class coaching. Everything is booked by the hour, because a key or an arena session has no fixed length. Mythic+ Duo brings a 2,500+ rated player, Mythic+ Pro a 3,000+ rated player who plans the route, and Arena 2v2 a Duelist+ partner. Name your region and role first.',
+    text: 'Duoly sells three things for World of Warcraft: one teammate who joins your group on your own account, group fills for Mythic+ keys and 3v3 arena, and class coaching. Teammate time is booked by the hour, because a key or an arena session has no fixed length, while coaching is priced per game. Mythic+ Duo brings a 2,500+ rated player, Mythic+ Pro a 3,000+ rated player who plans the route, and Arena 2v2 a Duelist+ partner. Name your region and role first.',
   },
   services: {
     duo1: 'Mythic+ keys with a 2,500+ rated player who knows the routes and kicks.',
@@ -45,9 +45,9 @@ export const worldOfWarcraft: HubPageCopy = {
     arena3:
       'One or two Duelist+ players join you for rated 3v3 with a plan per comp.',
     learn:
-      'One hour of live Mythic+ with a 3,000+ coach explaining every pull out loud.',
+      'One live Mythic+ key with a 3,000+ coach explaining every pull out loud.',
     class:
-      'One hour on your class and spec: talents, rotation, cooldowns and positioning.',
+      'One lesson on your class and spec: talents, rotation, cooldowns and positioning.',
   },
   intros: {
     teammate:
@@ -98,7 +98,7 @@ export const worldOfWarcraft: HubPageCopy = {
         goal: 'Unsure your rotation is right?',
         service: 'class',
         answer:
-          'Class and Rotation Coaching is one hour with a Gladiator or 3,000+ coach, at {{p_class}}.',
+          'Class and Rotation Coaching is one game of coaching with a Gladiator or 3,000+ coach, at {{p_class}}.',
       },
     ],
   },

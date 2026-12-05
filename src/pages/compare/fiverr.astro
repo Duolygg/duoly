@@ -112,7 +112,7 @@ const webPage = articlePageSchema(
         <strong>Short answer:</strong> Fiverr is the better choice when you want
         to hand-pick a coach, read their reviews first, or buy a replay review
         on a small budget. Duoly is the better choice when you want a fixed
-        hourly price with no service fee, a coach who has passed a rank check,
+        price per game with no service fee, a coach who has passed a rank check,
         and the option to book a teammate in the same checkout.
       </p>
     </section>
@@ -161,12 +161,14 @@ const webPage = articlePageSchema(
             <img src={game.img} alt="" width="48" height="48" loading="lazy" />
             <div>
               <div class="cmp-label">Duoly</div>
-              <div class="cmp-card-title">{fiverrExample.title}, 1 hour</div>
+              <div class="cmp-card-title">
+                {fiverrExample.title}, 1 {fiverrExample.unit}
+              </div>
             </div>
           </div>
           <div class="cmp-big">{price}</div>
           <div class="cmp-sub">
-            One fixed price per hour in all {COACHABLE_GAMES} coached games, and
+            One fixed price per game in all {COACHABLE_GAMES} coached games, and
             the amount you see is the amount charged.
           </div>
           <a class="btn-sm" href={fiverrExample.href}>
@@ -205,12 +207,13 @@ const webPage = articlePageSchema(
         more than a fifth to the bill.
       </p>
       <p>
-        A Duoly lesson is {price} for a full hour with a Grandmaster+ coach, and
-        a replay review and a live session cost the same. A cheap Fiverr Gig can
-        still cost less in total, so the fair comparison is price per hour of a
-        coach's time, which only the Gig description can tell you. For the wider
-        market, our <a href={REPORT_PATH}>2026 gaming coaching price survey</a>{' '}
-        publishes {HOURLY_COACHING.count} hourly rates with a median of{' '}
+        A Duoly lesson is {price} for one game with a Grandmaster+ coach, and a
+        replay review and a live session cost the same. A cheap Fiverr Gig can
+        still cost less in total, so the fair comparison is how much of a
+        coach's time each price buys, which only the Gig description can tell
+        you. For the wider market, our{' '}
+        <a href={REPORT_PATH}>2026 gaming coaching price survey</a> publishes{' '}
+        {HOURLY_COACHING.count} hourly rates with a median of{' '}
         {HOURLY_COACHING.median}.
       </p>
     </section>
@@ -250,7 +253,7 @@ const webPage = articlePageSchema(
         <div class="cmp-card cmp-duoly">
           <div class="cmp-card-title">Choose Duoly if</div>
           <ul class="checklist">
-            <li>You want one hourly price with no service fee on top.</li>
+            <li>You want one price per game with no service fee on top.</li>
             <li>
               You want a coach whose rank has been checked before they sell.
             </li>
@@ -304,6 +307,7 @@ const webPage = articlePageSchema(
         </a>
         <a href="/compare/metafy">Duoly compared with Metafy</a>
         <a href="/compare/tapin">Duoly compared with Tapin</a>
+        <a href="/compare/duoly-vs-e-pal">Duoly compared with E-Pal</a>
         {HUB_LINKS.map((hub) => (
           <a href={hub.path}>{hub.name} teammates and prices</a>
         ))}

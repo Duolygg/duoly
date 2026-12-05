@@ -29,7 +29,7 @@ describe('E-Pal alternatives and E-Pal vs Duoly', () => {
     expect(comparisonExample.amountMinor).toBe(quote.customer.amountMinor);
     expect(comparisonExample.price).toBe(eur(quote.customer.amountMinor));
     // One League of Legends Duo Pro game at Gold.
-    expect(comparisonExample.price).toBe('€5.99');
+    expect(comparisonExample.price).toBe('€5.49');
     const sample = comparisonRows.find((row) => row.label === 'Sample price')!;
     expect(sample.cells.duoly.text).toContain(comparisonExample.price);
     // Typed money nowhere else: the page and the other rows name no euro

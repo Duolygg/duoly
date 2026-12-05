@@ -4,7 +4,7 @@ export const wildRift: HubPageCopy = {
   gameSlug: 'wild-rift',
   title: 'Wild Rift Duo Partners: Ranked and Coaching | Duoly',
   description:
-    'Book a Wild Rift duo partner for ranked, a full five or champion coaching on Duoly, {{from_lower}}. Compare ranked and ARAM prices.',
+    'Book a Wild Rift duo partner for ranked, a full five or champion coaching on Duoly, {{from_lower}}. Compare ranked, ARAM and coaching prices.',
   eyebrow: 'Wild Rift teammates',
   h1: 'Wild Rift teammates for ranked, ARAM and coaching',
   lead: 'Discord LFG channels work for meeting a regular duo. Duoly books a reviewed Diamond, Master or Grandmaster player for your next ranked games, fills a full five and sells champion coaching.',
@@ -23,7 +23,7 @@ export const wildRift: HubPageCopy = {
   ],
   format: {
     heading: 'What can you book for Wild Rift on Duoly?',
-    text: 'A Wild Rift booking on Duoly is one of three things: one teammate who joins your lobby on your own account, a Ranked 5-Stack fill for the seats you are missing, or a coaching hour. Name your lane first.',
+    text: 'A Wild Rift booking on Duoly is one of three things: one teammate who joins your lobby on your own account, a Ranked 5-Stack fill for the seats you are missing, or a coaching game. Name your lane first.',
   },
   services: {
     duo1: 'Ranked with a Diamond player who tracks the jungler and calls dragons.',
@@ -41,7 +41,7 @@ export const wildRift: HubPageCopy = {
     learn:
       'One live ranked game with a Master coach explaining every decision out loud.',
     champ:
-      'One hour on one champion: combos, builds, matchups and power spikes.',
+      'One lesson on one champion: combos, builds, matchups and power spikes.',
   },
   intros: {
     teammate:
@@ -92,7 +92,7 @@ export const wildRift: HubPageCopy = {
         goal: 'Learning a new main?',
         service: 'champ',
         answer:
-          'Champion Mastery is one hour with a Grandmaster+ coach on one champion, at {{p_champ}}.',
+          'Champion Mastery is one game of coaching with a Grandmaster+ coach on one champion, at {{p_champ}}.',
       },
     ],
   },

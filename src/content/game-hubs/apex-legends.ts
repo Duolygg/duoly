@@ -4,7 +4,7 @@ export const apexLegends: HubPageCopy = {
   gameSlug: 'apex-legends',
   title: 'Apex Legends Duos, Trios and Coaching | Duoly',
   description:
-    'Book an Apex Legends duo, a full trio or a coach on Duoly, {{from_lower}}. Compare Ranked, Duos, Trios, Mixtape and movement lesson prices.',
+    'Book an Apex Legends duo, a full trio or a coach on Duoly, {{from_lower}}. Compare Ranked, Duos, Mixtape and movement lesson prices.',
   eyebrow: 'Apex Legends teammates',
   h1: 'Book an Apex Legends duo, a trio or a coach',
   lead: 'Free LFG Discords work for a casual squad. Duoly books a reviewed Diamond, Master or Apex Predator teammate by the hour, fills your trio and sells a movement course when you want to learn.',
@@ -41,8 +41,8 @@ export const apexLegends: HubPageCopy = {
       'A verified Gamer Girl watches your Discord stream and keeps the mood up after a loss.',
     trio: 'Two high-rank players fill your trio. You play your legend, they handle the rest.',
     learn:
-      'One live hour of Ranked with a Master coach explaining every decision out loud.',
-    move: 'One hour of tap strafes, slide jumps, wall bounces and positioning in the Firing Range.',
+      'One live game of Ranked with a Master coach explaining every decision out loud.',
+    move: 'One lesson of tap strafes, slide jumps, wall bounces and positioning in the Firing Range.',
   },
   intros: {
     teammate:
@@ -93,7 +93,7 @@ export const apexLegends: HubPageCopy = {
         goal: 'Movement holding you back?',
         service: 'move',
         answer:
-          'The Movement Course is one Firing Range hour with a Master coach for {{p_move}}.',
+          'The Movement Course is one game of Firing Range coaching with a Master coach for {{p_move}}.',
       },
     ],
   },
@@ -152,7 +152,7 @@ export const apexLegends: HubPageCopy = {
       ],
       [
         'Where do I book an Apex Legends coach?',
-        'The Apex Legends coaching page sells the Firing Range Movement Course by the hour, plus one live Ranked hour in Play and Learn. Coaching gets no quantity or bundle discount.',
+        'The Apex Legends coaching page sells the Firing Range Movement Course by the game, plus one live Ranked game in Play and Learn. Coaching gets no quantity or bundle discount.',
       ],
     ],
   },

@@ -15,8 +15,8 @@ interface CatalogMode {
 
 /**
  * Pure: the free monthly Play and Learn order is one coaching session (catalog category
- * training) of exactly one unit: 1 hour, or 1 game for the per-game Play and Learn. Bundles are
- * 3, 5 or 10 units, so units === 1 rules them out.
+ * training) of exactly one unit: 1 game, since coaching is always per game (2026-12-05). Bundles
+ * are 3, 5 or 10 units, so units === 1 rules them out.
  */
 export function freeCoachingFits(request: {
   gameId: string;
@@ -53,7 +53,7 @@ export function freeCoachingRefusal(
   if (reason === 'used')
     return 'You already used this month’s free coaching. It comes back on the 1st.';
   if (reason === 'service')
-    return 'Free coaching is one coaching session (1 hour or 1 game).';
+    return 'Free coaching is one coaching session of 1 game.';
   return 'Free monthly coaching unlocks at Platinum.';
 }
 

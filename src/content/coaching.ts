@@ -30,12 +30,12 @@ export const lessons: Record<string, Lesson> = {
     prices:
       'Play and Learn is sold per game: one live Competitive match beside an Immortal+ coach.',
     steps: [
-      'Pick the format for the problem: a live game, an hour of VOD Review or an hour on aim.',
+      'Pick the format for the problem: a live game, a VOD Review or a lesson on aim.',
       'Pay once at checkout. Every format costs the same, so choose by the problem.',
       'Meet your coach in the order chat and start on Discord.',
     ],
     booking:
-      'A Valorant booking is a single checkout for one lesson, so check whether the format is sold per game or by the hour before paying. The order chat is where a lesson gets set up properly: send your region, your agent pool and the round you want to open with. A line saying you lose B site retakes on Ascent saves ten minutes of guessing. Send your Riot ID and your current rank too, so the coach arrives knowing which lobbies you actually queue into. Keep your login private and a coach from Duoly never needs a password, only a call on Discord.',
+      'A Valorant booking is a single checkout for one lesson, and every format is priced per game, so choose by the problem before paying. The order chat is where a lesson gets set up properly: send your region, your agent pool and the round you want to open with. A line saying you lose B site retakes on Ascent saves ten minutes of guessing. Send your Riot ID and your current rank too, so the coach arrives knowing which lobbies you actually queue into. Keep your login private and a coach from Duoly never needs a password, only a call on Discord.',
     sections: [
       {
         heading: 'Why does a missed shot often start before the peek?',
@@ -53,15 +53,15 @@ export const lessons: Record<string, Lesson> = {
       },
     ],
     prepare:
-      'For VOD Review, bring a full match recording with the HUD and audio intact. Add two timestamps where the round felt unclear, like a peek you could not explain and a rotation that arrived late. A close game teaches more than a highlight reel, so pick the match that ended 13-11. Note the patch as well, because Riot Games keeps adjusting agent utility every season. For Aim and Crosshair, keep your usual sensitivity and crosshair so the coach sees real habits. For Play and Learn, send your current rank and the mode you want, because an Immortal+ coach plays the game beside you and explains every decision out loud. Test voice and screen share, then hide private notifications. Never send login details to anyone, including a coach from Duoly. Write one line naming the habit you want changed by the end of the hour.',
+      'For VOD Review, bring a full match recording with the HUD and audio intact. Add two timestamps where the round felt unclear, like a peek you could not explain and a rotation that arrived late. A close game teaches more than a highlight reel, so pick the match that ended 13-11. Note the patch as well, because Riot Games keeps adjusting agent utility every season. For Aim and Crosshair, keep your usual sensitivity and crosshair so the coach sees real habits. For Play and Learn, send your current rank and the mode you want, because an Immortal+ coach plays the game beside you and explains every decision out loud. Test voice and screen share, then hide private notifications. Never send login details to anyone, including a coach from Duoly. Write one line naming the habit you want changed by the end of the session.',
     faq: [
       [
         'Which lesson should I pick?',
-        'Three Valorant lessons are open, and the problem picks the lesson. VOD Review is the choice for players who already know which rounds go wrong, because an hour of pausing beats another live match. Aim and Crosshair suits a crosshair or peeking problem. Play and Learn is for applying a plan during a Competitive game.',
+        'Three Valorant lessons are open, and the problem picks the lesson. VOD Review is the choice for players who already know which rounds go wrong, because a game of pausing beats another live match. Aim and Crosshair suits a crosshair or peeking problem. Play and Learn is for applying a plan during a Competitive game.',
       ],
       [
         'How much does it cost?',
-        'A Valorant lesson from Duoly costs {amount:learn}, whichever format you book. Play and Learn is billed per game, while VOD Review and Aim and Crosshair are billed per hour, so a second hour of review costs the same as the first.',
+        'A Valorant lesson from Duoly costs {amount:learn}, whichever format you book. Play and Learn, VOD Review and Aim and Crosshair are all billed per game, so a second game costs the same as the first.',
       ],
       [
         'Do I need a recording?',
@@ -82,12 +82,12 @@ export const lessons: Record<string, Lesson> = {
     prices:
       'Your rank does not change the price, and you pay once at checkout.',
     steps: [
-      'Pick the format for the problem: a live ranked game, an hour of VOD Review or an hour on one champion.',
+      'Pick the format for the problem: a live ranked game, a VOD Review or a lesson on one champion.',
       'Pay once at checkout. Every format costs the same, so choose by the problem.',
       'Meet your coach in the order chat and start on Discord.',
     ],
     booking:
-      'A League of Legends booking is a single checkout for one lesson, so check whether the format is sold per game or by the hour before paying. The order chat is where a lesson gets set up properly: send your server, your role and the replay you want opened. A line saying the Renekton matchup keeps going wrong as Camille saves ten minutes of guessing. Send your Riot ID and your division too, so a Master+ coach knows which lobbies to expect and a Grandmaster+ coach can open the right replay. Keep your login private and a coach from Duoly never needs a password, only a call on Discord.',
+      'A League of Legends booking is a single checkout for one lesson, and every format is priced per game, so choose by the problem before paying. The order chat is where a lesson gets set up properly: send your server, your role and the replay you want opened. A line saying the Renekton matchup keeps going wrong as Camille saves ten minutes of guessing. Send your Riot ID and your division too, so a Master+ coach knows which lobbies to expect and a Grandmaster+ coach can open the right replay. Keep your login private and a coach from Duoly never needs a password, only a call on Discord.',
     sections: [
       {
         heading: 'Why does wave state decide a lane trade?',
@@ -109,11 +109,11 @@ export const lessons: Record<string, Lesson> = {
     faq: [
       [
         'Which lesson should I pick?',
-        'Three League of Legends lessons are open, and the problem picks the lesson. VOD Review is the choice for wave management, jungle tracking and map decisions. Champion Mastery is an hour on one champion and the matchups around the champion. Play and Learn is for making the calls during a live ranked game.',
+        'Three League of Legends lessons are open, and the problem picks the lesson. VOD Review is the choice for wave management, jungle tracking and map decisions. Champion Mastery is a lesson on one champion and the matchups around the champion. Play and Learn is for making the calls during a live ranked game.',
       ],
       [
         'How much does it cost?',
-        'A League of Legends lesson from Duoly costs {amount:learn}, whichever format you book. Play and Learn is billed per game, while VOD Review and Champion Mastery are billed per hour with a Grandmaster+ coach, so a second hour costs the same as the first.',
+        'A League of Legends lesson from Duoly costs {amount:learn}, whichever format you book. Play and Learn, VOD Review and Champion Mastery are all billed per game with a Grandmaster+ coach, so a second game costs the same as the first.',
       ],
       [
         'What replay should I bring?',
@@ -130,16 +130,16 @@ export const lessons: Record<string, Lesson> = {
     h1: 'Rocket League coaching for decisions and mechanics',
     lead: 'Book Rocket League coaching for live Doubles or a mechanics lesson. Turn a replay problem into a drill you can repeat in free play.',
     format:
-      'One Rocket League match runs about seven minutes, so a booked hour usually covers 6 or 7 Doubles matches. **Mechanics Training** is an hour on aerials, flicks and recoveries, ending with training packs you keep. Decide whether the problem is the execution or the decision before the touch. Missing an aerial after a clean approach is a mechanics question, while jumping for a ball your partner already covered is a rotation question. Boost settles a lot of the argument: a big pad refills the tank to 100, and small pads give 12. Both formats run on your own account over voice and screen share.',
+      'One Rocket League match runs about seven minutes, and every lesson is billed per game. **Mechanics Training** is a lesson on aerials, flicks and recoveries, ending with training packs you keep. Decide whether the problem is the execution or the decision before the touch. Missing an aerial after a clean approach is a mechanics question, while jumping for a ball your partner already covered is a rotation question. Boost settles a lot of the argument: a big pad refills the tank to 100, and small pads give 12. Both formats run on your own account over voice and screen share.',
     prices:
       'Play and Learn runs inside live Doubles, so the coach reacts to real kickoffs, challenges and recoveries. Mechanics Training runs in free play, where one touch can be repeated 20 times with no match on the line. A player who keeps ball-chasing learns more from live Doubles than from another aerial drill.',
     steps: [
-      'Pick the hour that matches the problem: live Doubles or mechanics in free play.',
-      'Pay once at checkout. Both hours cost the same, so choose by the problem.',
+      'Pick the lesson that matches the problem: live Doubles or mechanics in free play.',
+      'Pay once at checkout. Both lessons cost the same, so choose by the problem.',
       'Meet your Grand Champion coach in the order chat and start on Discord.',
     ],
     booking:
-      'A Rocket League booking is a single checkout for one hour, so decide first whether the hour belongs in a live queue or in training. The order chat is where an hour gets set up properly: send your platform, your input, your usual playlist and a replay showing how a goal was conceded. The touch before a double commit explains more than the shot that beat the keeper. Keep your camera and sensitivity settings unchanged, because a coach has to see real habits. Keep your login private and invite the coach from your own account. A Grand Champion coach from Duoly never needs a password, only a call on Discord.',
+      'A Rocket League booking is a single checkout for one game, so decide first whether the session belongs in a live queue or in training. The order chat is where a lesson gets set up properly: send your platform, your input, your usual playlist and a replay showing how a goal was conceded. The touch before a double commit explains more than the shot that beat the keeper. Keep your camera and sensitivity settings unchanged, because a coach has to see real habits. Keep your login private and invite the coach from your own account. A Grand Champion coach from Duoly never needs a password, only a call on Discord.',
     sections: [
       {
         heading: 'How should the second player read a Doubles attack?',
@@ -157,15 +157,15 @@ export const lessons: Record<string, Lesson> = {
       },
     ],
     prepare:
-      'Preparation for Rocket League coaching is one replay, two timestamps and one practice question. Save a close Doubles match showing the approach to a conceded goal. Mark the two moments that matter, like the touch before a double commit and the recovery that never happened. Share your platform, input, region and usual playlist before the hour starts. Keep familiar camera and sensitivity settings. Test voice and screen share, then hide private notifications. Name your rank and the playlist you queue, so a Grand Champion coach from Duoly can pitch the drills at the right level for the 2026 season. Agree on the goal before loading into a drill or a queue. Keep account access private and send the invite from your own account. Repeat the chosen exercise at a controlled pace so the coach sees a habit.',
+      'Preparation for Rocket League coaching is one replay, two timestamps and one practice question. Save a close Doubles match showing the approach to a conceded goal. Mark the two moments that matter, like the touch before a double commit and the recovery that never happened. Share your platform, input, region and usual playlist before the session starts. Keep familiar camera and sensitivity settings. Test voice and screen share, then hide private notifications. Name your rank and the playlist you queue, so a Grand Champion coach from Duoly can pitch the drills at the right level for the 2026 season. Agree on the goal before loading into a drill or a queue. Keep account access private and send the invite from your own account. Repeat the chosen exercise at a controlled pace so the coach sees a habit.',
     faq: [
       [
         'Which lesson should I pick?',
-        'Two Rocket League lessons are open, and the replay usually decides. Mechanics Training is the hour for aerials, flicks and recoveries. Play and Learn is the hour for Doubles rotation, boost management and knowing when to challenge. If the answer is unclear, bring the replay of a conceded goal.',
+        'Two Rocket League lessons are open, and the replay usually decides. Mechanics Training is the session for aerials, flicks and recoveries. Play and Learn is the session for Doubles rotation, boost management and knowing when to challenge. If the answer is unclear, bring the replay of a conceded goal.',
       ],
       [
         'How much does it cost?',
-        'Either Rocket League format from Duoly costs {amount:learn}. Both are hourly, and talking a play through is part of the hour, so a live session has no fixed match count. A second hour costs the same as the first.',
+        'Either Rocket League format from Duoly costs {amount:learn}. Both are priced per game, and talking a play through is part of the session, so a live session has no fixed match count. A second game costs the same as the first.',
       ],
       [
         'Should I change my settings first?',
@@ -182,22 +182,22 @@ export const lessons: Record<string, Lesson> = {
     h1: 'Fortnite coaching for your next practice goal',
     lead: 'Choose a Fortnite coach for live learning or Creative build and edit practice. Set the mode and input first so the lesson fits the fights you play.',
     format:
-      'A battle royale game has no fixed length, so a booked hour usually covers 3 or 4 Ranked games. **Build and Edit Course** is an hour in Creative on piece control, edits and box fights. Say whether you play Builds or Zero Build, and whether you use controller or keyboard. A fast edit still exposes your whole character when the wall opens from the wrong position. A finished wood wall holds 150, and brick and metal take longer to reach full strength, so the material decides how much time an edit costs. Both formats run on your own account over voice and screen share.',
+      'A battle royale game has no fixed length, and every lesson is billed per game, however long that game runs. **Build and Edit Course** is a lesson in Creative on piece control, edits and box fights. Say whether you play Builds or Zero Build, and whether you use controller or keyboard. A fast edit still exposes your whole character when the wall opens from the wrong position. A finished wood wall holds 150, and brick and metal take longer to reach full strength, so the material decides how much time an edit costs. Both formats run on your own account over voice and screen share.',
     prices:
       'Play and Learn runs inside live Ranked, so the coach reads the storm and the rotation. The Build and Edit Course runs in Creative, where one box fight can be rerun 20 times. A Zero Build player gets everything from a live rotation lesson and nothing from edit drills.',
     steps: [
-      'Pick the hour that matches the mode: live Ranked or Creative build and edit practice.',
-      'Pay once at checkout. Both hours cost the same, so choose by the problem.',
+      'Pick the lesson that matches the mode: live Ranked or Creative build and edit practice.',
+      'Pay once at checkout. Both lessons cost the same, so choose by the problem.',
       'Meet your coach in the order chat and start on Discord.',
     ],
     booking:
-      'A Fortnite booking is a single checkout for one hour, so name the mode and the input before paying. The order chat is where an hour gets set up properly: send your region, your platform, your binds and a clip of a fight you lost. The seconds before a lost box fight show the setup and the recovery, which a kill cam never does. A Battle Royale lobby holds 100, so most of a match is rotation. Send your rank as well, because the lobby follows the highest rank in the party. Keep your login private and a coach from Duoly never needs a password, only a call on Discord.',
+      'A Fortnite booking is a single checkout for one game, so name the mode and the input before paying. The order chat is where a lesson gets set up properly: send your region, your platform, your binds and a clip of a fight you lost. The seconds before a lost box fight show the setup and the recovery, which a kill cam never does. A Battle Royale lobby holds 100, so most of a match is rotation. Send your rank as well, because the lobby follows the highest rank in the party. Keep your login private and a coach from Duoly never needs a password, only a call on Discord.',
     sections: [
       {
         heading: 'How do you make an edit safer before adding speed?',
         paragraphs: [
           'A safer edit is an opening that gives you a shot while limiting the angle the opponent gets back. Check piece ownership and your position before opening the wall. Standing too close to the middle exposes your whole character even when the edit is fast. Choose one protected peek and name two things out loud: the angle you open and the route back behind cover.',
-          'Open the same wall 20 times from the same position before adding speed, then reset after the shot and get back behind cover. Keep the same input and sensitivity while the coach watches the setup over screen share. Ask an Unreal coach from Duoly to judge the setup and the recovery alongside the edit, since a clean edit into an open angle still loses the fight. Zero Build players should take the live hour and work on cover, rotations and fight selection instead.',
+          'Open the same wall 20 times from the same position before adding speed, then reset after the shot and get back behind cover. Keep the same input and sensitivity while the coach watches the setup over screen share. Ask an Unreal coach from Duoly to judge the setup and the recovery alongside the edit, since a clean edit into an open angle still loses the fight. Zero Build players should take the live game and work on cover, rotations and fight selection instead.',
         ],
       },
       {
@@ -209,15 +209,15 @@ export const lessons: Record<string, Lesson> = {
       },
     ],
     prepare:
-      'Preparation for Fortnite coaching is a clear mode, your input and one clip of a repeatable problem. Share your region, platform and experience before the hour starts. Bring the seconds before a lost box fight, like the setup you built and the recovery that never came. Name whether the goal belongs in Creative or in live Ranked. Keep familiar settings and binds so the coach sees your usual execution. Epic Games changes the loot pool and the map every season, so name the 2026 season you are playing. Test voice and screen share, then hide private notifications. Load the right mode before the call and keep your account under your own control. Never send login details to anyone, including a coach from Duoly. Practice a simple edit and reset at a controlled speed before trying to go faster.',
+      'Preparation for Fortnite coaching is a clear mode, your input and one clip of a repeatable problem. Share your region, platform and experience before the session starts. Bring the seconds before a lost box fight, like the setup you built and the recovery that never came. Name whether the goal belongs in Creative or in live Ranked. Keep familiar settings and binds so the coach sees your usual execution. Epic Games changes the loot pool and the map every season, so name the 2026 season you are playing. Test voice and screen share, then hide private notifications. Load the right mode before the call and keep your account under your own control. Never send login details to anyone, including a coach from Duoly. Practice a simple edit and reset at a controlled speed before trying to go faster.',
     faq: [
       [
         'Which lesson should I pick?',
-        'Two Fortnite lessons are open, and the mode usually decides. Build and Edit Course is the hour for box fights, piece control and edits in Creative. Play and Learn is the hour for Ranked decisions, including zone rotations and fight selection. A Zero Build player belongs in the live hour, because there is no edit to drill.',
+        'Two Fortnite lessons are open, and the mode usually decides. Build and Edit Course is the session for box fights, piece control and edits in Creative. Play and Learn is the session for Ranked decisions, including zone rotations and fight selection. A Zero Build player belongs in the live game, because there is no edit to drill.',
       ],
       [
         'How much does it cost?',
-        'Either Fortnite format from Duoly costs {amount:learn}. Both are hourly, so pick the mode and the input you actually play before booking. A second hour costs the same as the first.',
+        'Either Fortnite format from Duoly costs {amount:learn}. Both are priced per game, so pick the mode and the input you actually play before booking. A second game costs the same as the first.',
       ],
       [
         'Can I take a lesson on controller?',
@@ -234,12 +234,12 @@ export const lessons: Record<string, Lesson> = {
     h1: 'TFT coaching for economy and decisions',
     lead: 'Book TFT coaching to review when you level, roll and commit to a board. Build a decision process that adapts when the shop does not cooperate.',
     format:
-      'Bring a full recording with the shop, bench, items and augment choices visible, because a final-board screenshot hides every decision that spent your gold or health. A reroll comp can fall behind if you spend too early, hold the wrong pairs or contest another board. Interest pays 10% of the gold you hold at the end of a round, capped at 5 gold, so a bank above 50 gold earns nothing extra. A greedy save and a weak board therefore rarely survive together. Note the set and patch, since unit costs, traits and viable boards change. The hour runs over voice and screen share, with time to pause, compare lines and rebuild the spending plan.',
+      'Bring a full recording with the shop, bench, items and augment choices visible, because a final-board screenshot hides every decision that spent your gold or health. A reroll comp can fall behind if you spend too early, hold the wrong pairs or contest another board. Interest pays 10% of the gold you hold at the end of a round, capped at 5 gold, so a bank above 50 gold earns nothing extra. A greedy save and a weak board therefore rarely survive together. Note the set and patch, since unit costs, traits and viable boards change. The session runs over voice and screen share, with time to pause, compare lines and rebuild the spending plan.',
     prices:
-      'A full Teamfight Tactics game takes over half an hour to play and far longer to understand, and the hour buys the pauses at stage transitions, where gold, health and level get decided. A fourth place with a clean econ plan teaches more than a first place handed over by a lucky augment.',
+      'A full Teamfight Tactics game takes over half an hour to play and far longer to understand, and the session buys the pauses at stage transitions, where gold, health and level get decided. A fourth place with a clean econ plan teaches more than a first place handed over by a lucky augment.',
     steps: [
       'Pick the game you want opened and record the full match, not the final board.',
-      'Pay once at checkout and the hour is yours.',
+      'Pay once at checkout and the session is yours.',
       'Meet your Master+ coach in the order chat and start on Discord.',
     ],
     booking:
@@ -265,11 +265,11 @@ export const lessons: Record<string, Lesson> = {
     faq: [
       [
         'Which lesson should I pick?',
-        'Comp and Econ Review is the one Teamfight Tactics lesson from Duoly, and the hour follows your composition, gold and spending choices through a full game. Board Coach on the game hub is separate live help sold per game. Pick the review when you want time to pause and compare lines, and Board Coach when you want the call while the lobby happens.',
+        'Comp and Econ Review is the one Teamfight Tactics lesson from Duoly, and the session follows your composition, gold and spending choices through a full game. Board Coach on the game hub is separate live help sold per game. Pick the review when you want time to pause and compare lines, and Board Coach when you want the call while the lobby happens.',
       ],
       [
         'How much does it cost?',
-        'Comp and Econ Review from Duoly costs {amount:econ}. The booking is one hour of review, and a second hour costs the same as the first. Board Coach has its own per-game price on the game hub.',
+        'Comp and Econ Review from Duoly costs {amount:econ}. The booking is one game of review, and a second game costs the same as the first. Board Coach has its own per-game price on the game hub.',
       ],
       [
         'Is a screenshot of my final board enough?',
@@ -286,16 +286,16 @@ export const lessons: Record<string, Lesson> = {
     h1: 'Apex Legends coaching for movement and rotations',
     lead: 'Choose Apex coaching for live Ranked learning or focused movement practice. Work on reaching the next position with enough options to take the fight.',
     format:
-      'A Ranked game can end in 4 minutes or run to the last ring, so the hour has no fixed game count. **Movement Course** is an hour in the Firing Range on tap-strafes, slide jumps, wall bounces and positioning. Share your input, platform and preferred legends, because a technique from a keyboard clip rarely transfers to a controller. A clean slide into an open crossing still leaves the squad exposed when another team holds the angle. Apex Ranked plays in squads of 3, so movement only one player can run is movement the squad cannot follow. Both formats run on your own account over voice and screen share.',
+      'A Ranked game can end in 4 minutes or run to the last ring, so the session has no fixed game count. **Movement Course** is a lesson in the Firing Range on tap-strafes, slide jumps, wall bounces and positioning. Share your input, platform and preferred legends, because a technique from a keyboard clip rarely transfers to a controller. A clean slide into an open crossing still leaves the squad exposed when another team holds the angle. Apex Ranked plays in squads of 3, so movement only one player can run is movement the squad cannot follow. Both formats run on your own account over voice and screen share.',
     prices:
       'Play and Learn runs inside live Ranked or Mixtape, so the coach talks through the ring and the rotation before the fight starts. The Movement Course runs in the Firing Range, where the same route can be run 20 times. A player who dies to third parties needs rotation reads.',
     steps: [
-      'Pick the hour that matches the problem: live Ranked or Firing Range movement.',
-      'Pay once at checkout. Both hours cost the same, so choose by the problem.',
+      'Pick the lesson that matches the problem: live Ranked or Firing Range movement.',
+      'Pay once at checkout. Both lessons cost the same, so choose by the problem.',
       'Meet your coach in the order chat and start on Discord.',
     ],
     booking:
-      'An Apex Legends booking is a single checkout for one hour, so decide first whether the hour belongs in Ranked or in the Firing Range. The order chat is where an hour gets set up properly: send your region, your platform, your input and the legends you queue. A clip showing the approach to a crossing explains more than the final knock. A live hour has no fixed match count, since a Ranked game can end in 4 minutes or run to the last ring. Send your rank as well, so the coach arrives knowing which lobbies you actually drop into. Keep your login private and a coach from Duoly never needs a password, only a call on Discord.',
+      'An Apex Legends booking is a single checkout for one game, so decide first whether the session belongs in Ranked or in the Firing Range. The order chat is where a lesson gets set up properly: send your region, your platform, your input and the legends you queue. A clip showing the approach to a crossing explains more than the final knock. A live game has no fixed match count, since a Ranked game can end in 4 minutes or run to the last ring. Send your rank as well, so the coach arrives knowing which lobbies you actually drop into. Keep your login private and a coach from Duoly never needs a password, only a call on Discord.',
     sections: [
       {
         heading: 'How should movement connect to cover in Apex Legends?',
@@ -313,15 +313,15 @@ export const lessons: Record<string, Lesson> = {
       },
     ],
     prepare:
-      'Preparation for Apex Legends coaching is your region, platform, input and one clear goal for the hour. Name your preferred legends and the fight or rotation you want to understand. Bring a clip showing the approach, like the route your squad took and the moment the third party arrived. A clip starting at the knock hides the decision that caused the knock. Respawn Entertainment reworks legends and the map rotation every season, so name the 2026 split you are playing. Choose live Ranked or Firing Range practice before the call starts, because the two hours use completely different drills. Test voice and screen share, then hide private notifications. Send your rank and the mode you want, because a Master coach plays the hour beside you and explains every decision out loud. Never send login details to anyone, including a coach from Duoly. Rehearse one simple move toward cover before asking for a harder variation.',
+      'Preparation for Apex Legends coaching is your region, platform, input and one clear goal for the session. Name your preferred legends and the fight or rotation you want to understand. Bring a clip showing the approach, like the route your squad took and the moment the third party arrived. A clip starting at the knock hides the decision that caused the knock. Respawn Entertainment reworks legends and the map rotation every season, so name the 2026 split you are playing. Choose live Ranked or Firing Range practice before the call starts, because the two lessons use completely different drills. Test voice and screen share, then hide private notifications. Send your rank and the mode you want, because a Master coach plays the session beside you and explains every decision out loud. Never send login details to anyone, including a coach from Duoly. Rehearse one simple move toward cover before asking for a harder variation.',
     faq: [
       [
         'Which lesson should I pick?',
-        'Two Apex Legends lessons are open, and the cause of death usually decides. Movement Course is the hour for control and movement in the Firing Range. Play and Learn is the hour for rotations, legend roles and third-party risk, beside a Master coach in live Ranked.',
+        'Two Apex Legends lessons are open, and the cause of death usually decides. Movement Course is the session for control and movement in the Firing Range. Play and Learn is the session for rotations, legend roles and third-party risk, beside a Master coach in live Ranked.',
       ],
       [
         'How much does it cost?',
-        'Either Apex Legends format from Duoly costs {amount:learn}. Both are hourly, and a live hour has no fixed match count because game length and review time vary. A second hour costs the same as the first.',
+        'Either Apex Legends format from Duoly costs {amount:learn}. Both are priced per game, and a live game has no fixed match count because game length and review time vary. A second game costs the same as the first.',
       ],
       [
         'What kind of clip should I bring?',
@@ -338,16 +338,16 @@ export const lessons: Record<string, Lesson> = {
     h1: 'Marvel Rivals coaching for your hero and role',
     lead: 'Book Marvel Rivals coaching for live learning or a focused hero lesson. Learn when to use your abilities and when your team is ready to follow.',
     format:
-      'Play and Learn is sold per match, so a 3-0 sweep and a seven-round decider cost the same. **Hero Coaching** is an hour on one hero: abilities, ultimate timing, positioning and matchups. Bring the role you actually queue, whether Vanguard, Duelist or Strategist. A Strategist who spends a defensive cooldown just before a dive and a Vanguard who engages before the team can follow have very different problems. Marvel Rivals Competitive is 6 versus 6. A strong combo still needs five other players in position to use the opening. Bring the current patch and your hero pool so Team-Ups stay relevant. Both formats run on your own account over voice and screen share.',
+      'Play and Learn is sold per match, so a 3-0 sweep and a seven-round decider cost the same. **Hero Coaching** is a lesson on one hero: abilities, ultimate timing, positioning and matchups. Bring the role you actually queue, whether Vanguard, Duelist or Strategist. A Strategist who spends a defensive cooldown just before a dive and a Vanguard who engages before the team can follow have very different problems. Marvel Rivals Competitive is 6 versus 6. A strong combo still needs five other players in position to use the opening. Bring the current patch and your hero pool so Team-Ups stay relevant. Both formats run on your own account over voice and screen share.',
     prices:
-      'Play and Learn is sold per match: one live Competitive game beside a Grandmaster+ coach. Hero Coaching is sold by the hour, which buys the matchup talk and the ability sequences a live match never waits for.',
+      'Play and Learn is sold per match: one live Competitive game beside a Grandmaster+ coach. Hero Coaching is sold per match too, and its focus buys the matchup talk and the ability sequences a live match never waits for.',
     steps: [
-      'Pick the format for the problem: one live Competitive match or an hour on one hero.',
+      'Pick the format for the problem: one live Competitive match or a lesson on one hero.',
       'Pay once at checkout. Every format costs the same, so choose by the problem.',
       'Meet your coach in the order chat and start on Discord.',
     ],
     booking:
-      'A Marvel Rivals booking is a single checkout for one lesson, so check whether the format is sold per match or by the hour before paying. The order chat is where a lesson gets set up properly: send your platform, your region, your hero pool and the patch you are playing. A line naming one hero and one lost team fight is enough to start. NetEase Games has shipped new heroes and Team-Ups every season since the launch in 2024. Send your rank as well, so a Grandmaster+ coach knows which lobbies to expect. Keep your login private and a coach from Duoly never needs a password, only a call on Discord.',
+      'A Marvel Rivals booking is a single checkout for one lesson, and every format is priced per match, so choose by the problem before paying. The order chat is where a lesson gets set up properly: send your platform, your region, your hero pool and the patch you are playing. A line naming one hero and one lost team fight is enough to start. NetEase Games has shipped new heroes and Team-Ups every season since the launch in 2024. Send your rank as well, so a Grandmaster+ coach knows which lobbies to expect. Keep your login private and a coach from Duoly never needs a password, only a call on Discord.',
     sections: [
       {
         heading: 'How does your role change a Marvel Rivals team fight?',
@@ -366,15 +366,15 @@ export const lessons: Record<string, Lesson> = {
       },
     ],
     prepare:
-      'Preparation for Marvel Rivals coaching is context: hero, role, patch and one problem. Bring your platform, region, hero pool and the current patch before the call. A recording should include the lead-up to the fight, teammate positions and the objective. Pick two timestamps where the call was unclear, like an engage you regret and an ultimate nobody followed. NetEase Games adds heroes and Team-Ups every season, so name the 2026 season you are playing. For Hero Coaching, choose one hero and the matchup that keeps going wrong. For Play and Learn, send your rank and the mode you want, because a Grandmaster+ coach plays the match beside you and explains every decision out loud. Test voice and screen share, then hide private notifications. Stay on your own account and never send login details, including to a coach from Duoly. Write your main role in one line so the hour starts with the right questions.',
+      'Preparation for Marvel Rivals coaching is context: hero, role, patch and one problem. Bring your platform, region, hero pool and the current patch before the call. A recording should include the lead-up to the fight, teammate positions and the objective. Pick two timestamps where the call was unclear, like an engage you regret and an ultimate nobody followed. NetEase Games adds heroes and Team-Ups every season, so name the 2026 season you are playing. For Hero Coaching, choose one hero and the matchup that keeps going wrong. For Play and Learn, send your rank and the mode you want, because a Grandmaster+ coach plays the match beside you and explains every decision out loud. Test voice and screen share, then hide private notifications. Stay on your own account and never send login details, including to a coach from Duoly. Write your main role in one line so the session starts with the right questions.',
     faq: [
       [
         'Which lesson should I pick?',
-        'Two Marvel Rivals lessons are open, and the problem picks the lesson. Hero Coaching is the hour for one hero, including matchups, Team-Ups and ultimate timing. Play and Learn is one live Competitive match with feedback as it happens, beside a Grandmaster+ coach. Bring the role you actually queue: Vanguard, Duelist or Strategist.',
+        'Two Marvel Rivals lessons are open, and the problem picks the lesson. Hero Coaching is the session for one hero, including matchups, Team-Ups and ultimate timing. Play and Learn is one live Competitive match with feedback as it happens, beside a Grandmaster+ coach. Bring the role you actually queue: Vanguard, Duelist or Strategist.',
       ],
       [
         'How much does it cost?',
-        'A Marvel Rivals lesson from Duoly costs {amount:learn}, whichever format you book. Play and Learn is billed per match, while Hero Coaching is billed per hour with a Grandmaster+ coach, so a second hour costs the same as the first.',
+        'A Marvel Rivals lesson from Duoly costs {amount:learn}, whichever format you book. Play and Learn and Hero Coaching are both billed per match with a Grandmaster+ coach, so a second game costs the same as the first.',
       ],
       [
         'What should I bring to Hero Coaching?',
@@ -389,13 +389,13 @@ export const lessons: Record<string, Lesson> = {
   'counter-strike-2': {
     title: 'CS2 Coaching, Demo Review and Lineups | Duoly',
     h1: 'CS2 coaching for your demos and your map pool',
-    lead: 'Book a CS2 coach for a live Premier match, an hour of demo review or a lineup session for your map pool. Fix one mid-round habit before adding more utility.',
+    lead: 'Book a CS2 coach for a live Premier match, a demo review or a lineup session for your map pool. Fix one mid-round habit before adding more utility.',
     format:
       'Decide whether the round died on the buy, the execute or the retake. A lost 5v4 often starts with a flash thrown before anyone could use the opening. Valve prices an AK-47 at 2700 and an AWP at 4750, so a force buy and a full buy are different plans. Premier is first to 13, with half-time after 12 rounds. Every lesson runs on your own Steam account over voice and screen share.',
     prices:
-      'Play and Learn is sold per match: one live match beside your coach. Demo Review and Utility and Lineups are sold by the hour, which buys the pauses a live round cannot. Review a lost Mirage retake or rehearse the smoke that protects your entry.',
+      'Play and Learn is sold per match: one live match beside your coach. Demo Review and Utility and Lineups are sold per game too, and they buy the pauses a live round cannot. Review a lost Mirage retake or rehearse the smoke that protects your entry.',
     steps: [
-      'Pick the format for the problem: a live match, an hour of demo review or an hour on utility.',
+      'Pick the format for the problem: a live match, a demo review or a lesson on utility.',
       'Pay once at checkout. Every format costs the same, so choose by the problem.',
       'Meet your coach in the order chat and start on Discord.',
     ],
@@ -406,7 +406,7 @@ export const lessons: Record<string, Lesson> = {
         heading: 'Why does a lost round usually start on the buy screen?',
         paragraphs: [
           'A buy is a plan for the whole round, and the plan decides the fight. Count the money on both teams before choosing a weapon. Valve prices an AK-47 at 2700 and an AWP at 4750, so a rifle with no utility is often a worse buy than a cheaper gun plus a smoke and two flashes. Valve prices a flashbang at 200 and a smoke at 300.',
-          'Agree the round type out loud: full buy, force or save. A team that saves two rifles starts the next round with real utility instead of pistols. Premier is first to 13, so half-time arrives after 12 rounds and the side you struggle on gets a second chance. A FACEIT 10 coach from Duoly ties every buy to your own demo over screen share, and the same hour can compare 3 buys from the same half.',
+          'Agree the round type out loud: full buy, force or save. A team that saves two rifles starts the next round with real utility instead of pistols. Premier is first to 13, so half-time arrives after 12 rounds and the side you struggle on gets a second chance. A FACEIT 10 coach from Duoly ties every buy to your own demo over screen share, and the same session can compare 3 buys from the same half.',
         ],
       },
       {
@@ -422,11 +422,11 @@ export const lessons: Record<string, Lesson> = {
     faq: [
       [
         'Which lesson should I pick?',
-        'Three Counter-Strike 2 lessons are open, and the problem picks the lesson. Demo Review is the choice for players who already know which rounds go wrong, because an hour of pausing beats another Premier queue. Utility and Lineups suits a map pool with holes in it.',
+        'Three Counter-Strike 2 lessons are open, and the problem picks the lesson. Demo Review is the choice for players who already know which rounds go wrong, because a game of pausing beats another Premier queue. Utility and Lineups suits a map pool with holes in it.',
       ],
       [
         'How much does it cost?',
-        'A Counter-Strike 2 lesson from Duoly costs {amount:learn}, whichever format you book. Play and Learn is billed per game, while Demo Review and Utility and Lineups are billed per hour with a FACEIT 10 coach, so a second hour of review costs the same as the first.',
+        'A Counter-Strike 2 lesson from Duoly costs {amount:learn}, whichever format you book. Play and Learn, Demo Review and Utility and Lineups are all billed per game with a FACEIT 10 coach, so a second game costs the same as the first.',
       ],
       [
         'Do I need a demo?',
@@ -441,18 +441,18 @@ export const lessons: Record<string, Lesson> = {
   'overwatch-2': {
     title: 'Overwatch 2 Coaching and Role Coaching | Duoly',
     h1: 'Overwatch 2 coaching for your role and your rank',
-    lead: 'Book an Overwatch 2 coach for a live Competitive match or an hour on your role. Learn when to take space and when your team is ready to follow.',
+    lead: 'Book an Overwatch 2 coach for a live Competitive match or a lesson on your role. Learn when to take space and when your team is ready to follow.',
     format:
       'Play and Learn is sold per match, so a fast two-round push and a full five-round grind cost the same. Bring the role you actually queue. A support who spends a defensive cooldown just before a dive and a tank who engages before the team can follow have very different problems. Role Queue fills one tank, two damage and two support, so Overwatch 2 is 5 versus 5 and a strong engage still needs four teammates in position. Both formats run on your own account over voice and screen share.',
     prices:
-      'Play and Learn is sold per match: one live Competitive game beside a Grandmaster+ coach. Role Coaching is sold by the hour, which buys the matchup talk a live match never waits for.',
+      'Play and Learn is sold per match: one live Competitive game beside a Grandmaster+ coach. Role Coaching is sold per match too, and its focus buys the matchup talk a live match never waits for.',
     steps: [
-      'Pick the format for the problem: one live Competitive match or an hour on your role.',
+      'Pick the format for the problem: one live Competitive match or a lesson on your role.',
       'Pay once at checkout. Every format costs the same, so choose by the problem.',
       'Meet your Grandmaster+ coach in the order chat and start on Discord.',
     ],
     booking:
-      'An Overwatch 2 booking is a single checkout for one lesson, so check whether the format is sold per match or by the hour before paying. The order chat is where a lesson gets set up properly: send your platform, your region, your role and the hero pool you queue. A line naming one hero and one lost team fight is enough to start. Send your BattleTag too, so the invite does not become a search. Say whether the live match is Competitive or Quick Play, because the two read very differently. Keep your login private and a coach from Duoly never needs a password, only a call on Discord.',
+      'An Overwatch 2 booking is a single checkout for one lesson, and every format is priced per match, so choose by the problem before paying. The order chat is where a lesson gets set up properly: send your platform, your region, your role and the hero pool you queue. A line naming one hero and one lost team fight is enough to start. Send your BattleTag too, so the invite does not become a search. Say whether the live match is Competitive or Quick Play, because the two read very differently. Keep your login private and a coach from Duoly never needs a password, only a call on Discord.',
     sections: [
       {
         heading: 'How does your role change an Overwatch 2 team fight?',
@@ -470,19 +470,19 @@ export const lessons: Record<string, Lesson> = {
       },
     ],
     prepare:
-      'Preparation for Overwatch 2 coaching is context: role, hero pool, rank and one problem. Bring your platform, region and BattleTag before the call. A recording should include the lead-up to the fight, teammate positions and the objective. Pick two timestamps where the call was unclear, like an engage you regret and an ultimate nobody followed. Blizzard ships new heroes and balance changes every season, so name the 2026 season you are playing. For Role Coaching, choose one role and the matchup that keeps going wrong. For Play and Learn, say whether you want the live match in Competitive or in Quick Play, where no rank is on the line. Test voice and screen share, then hide private notifications. Stay on your own account and never send login details, including to a coach from Duoly. Write your main role in one line so the hour starts with the right questions.',
+      'Preparation for Overwatch 2 coaching is context: role, hero pool, rank and one problem. Bring your platform, region and BattleTag before the call. A recording should include the lead-up to the fight, teammate positions and the objective. Pick two timestamps where the call was unclear, like an engage you regret and an ultimate nobody followed. Blizzard ships new heroes and balance changes every season, so name the 2026 season you are playing. For Role Coaching, choose one role and the matchup that keeps going wrong. For Play and Learn, say whether you want the live match in Competitive or in Quick Play, where no rank is on the line. Test voice and screen share, then hide private notifications. Stay on your own account and never send login details, including to a coach from Duoly. Write your main role in one line so the session starts with the right questions.',
     faq: [
       [
         'Which lesson should I pick?',
-        'Two Overwatch 2 lessons are open, and the problem picks the lesson. Role Coaching is the hour for one role: positioning, cooldown use and the matchups around your hero pool. Play and Learn is one live Competitive match with feedback as it happens.',
+        'Two Overwatch 2 lessons are open, and the problem picks the lesson. Role Coaching is the session for one role: positioning, cooldown use and the matchups around your hero pool. Play and Learn is one live Competitive match with feedback as it happens.',
       ],
       [
         'How much does it cost?',
-        'An Overwatch 2 lesson from Duoly costs {amount:learn}, whichever format you book. Play and Learn is billed per match, while Role Coaching is billed per hour with a Grandmaster+ coach, so a second hour costs the same as the first.',
+        'An Overwatch 2 lesson from Duoly costs {amount:learn}, whichever format you book. Play and Learn and Role Coaching are both billed per match with a Grandmaster+ coach, so a second game costs the same as the first.',
       ],
       [
         'Which coach tier comes with an Overwatch 2 lesson?',
-        'Yes: Play and Learn is one live Competitive match with a Grandmaster+ coach, and Role Coaching is an hour on tank, damage or support. Both cost the same, because coaching is one flat price.',
+        'Yes: Play and Learn is one live Competitive match with a Grandmaster+ coach, and Role Coaching is a lesson on tank, damage or support. Both cost the same, because coaching is one flat price.',
       ],
       [
         'Can I work on support?',
@@ -493,18 +493,18 @@ export const lessons: Record<string, Lesson> = {
   'rainbow-six-siege': {
     title: 'Rainbow Six Siege Coaching and Operator Lab | Duoly',
     h1: 'Rainbow Six Siege coaching for your maps and operators',
-    lead: 'Book an R6 coach for a live Ranked match, an hour on two operators or a room-by-room pass on your weakest map. Turn one lost site into a setup you can repeat.',
+    lead: 'Book an R6 coach for a live Ranked match, a lesson on two operators or a room-by-room pass on your weakest map. Turn one lost site into a setup you can repeat.',
     format:
       'Play and Learn is sold per match, so a 4-0 and a 7-6 overtime cost the same. Decide whether the round died in the prep phase or in the fight. A lost site often starts with a reinforcement spent on a wall nobody was going to attack. Each defender carries 2 reinforcements, so a team has 10 walls to spend. Every lesson runs on your own account over voice and screen share.',
     prices:
-      'Play and Learn is sold per game: one live Ranked match beside a Champion coach. Operator Lab and Map and Callouts are hours, which buy the custom game a live round cannot.',
+      'Play and Learn is sold per game: one live Ranked match beside a Champion coach. Operator Lab and Map and Callouts are focused lessons, which buy the custom game a live round cannot.',
     steps: [
-      'Pick the format for the problem: a live match, an hour on two operators or an hour on one map.',
+      'Pick the format for the problem: a live match, a lesson on two operators or a lesson on one map.',
       'Pay once at checkout. Every format costs the same, so choose by the problem.',
       'Meet your coach in the order chat and start on Discord.',
     ],
     booking:
-      'A Rainbow Six Siege booking is a single checkout for one lesson, so check whether the format is sold per game or by the hour before paying. The order chat is where a lesson gets set up properly: send your platform, your operator pool and the map you keep losing. A line saying you cannot hold Clubhouse basement saves ten minutes of guessing. Send your Ubisoft name and your rank too, so the coach arrives knowing which lobbies you actually queue into. Keep your login private and a coach from Duoly never needs a password, only a call on Discord.',
+      'A Rainbow Six Siege booking is a single checkout for one lesson, and every format is priced per game, so choose by the problem before paying. The order chat is where a lesson gets set up properly: send your platform, your operator pool and the map you keep losing. A line saying you cannot hold Clubhouse basement saves ten minutes of guessing. Send your Ubisoft name and your rank too, so the coach arrives knowing which lobbies you actually queue into. Keep your login private and a coach from Duoly never needs a password, only a call on Discord.',
     sections: [
       {
         heading: 'Why does a defence usually break during the prep phase?',
@@ -522,19 +522,19 @@ export const lessons: Record<string, Lesson> = {
       },
     ],
     prepare:
-      'Preparation for Rainbow Six Siege coaching is your platform, your rank and one map you keep losing. For Map and Callouts, name the map and the site that goes wrong most often. Bring a recording with the prep phase included, like the reinforcements you placed and the rotation that never happened. A clip starting at the plant hides the setup that caused the plant. Ubisoft reworks operators and the map rotation every season, so name the 2026 season you are playing. For Operator Lab, pick one attacker and one defender. For Play and Learn, send your rank and the mode you want, because a Champion coach plays the match beside you and explains every call out loud. Test voice and screen share, then hide private notifications. Never send login details to anyone, including a coach from Duoly. Write one line naming the habit you want changed by the end of the hour.',
+      'Preparation for Rainbow Six Siege coaching is your platform, your rank and one map you keep losing. For Map and Callouts, name the map and the site that goes wrong most often. Bring a recording with the prep phase included, like the reinforcements you placed and the rotation that never happened. A clip starting at the plant hides the setup that caused the plant. Ubisoft reworks operators and the map rotation every season, so name the 2026 season you are playing. For Operator Lab, pick one attacker and one defender. For Play and Learn, send your rank and the mode you want, because a Champion coach plays the match beside you and explains every call out loud. Test voice and screen share, then hide private notifications. Never send login details to anyone, including a coach from Duoly. Write one line naming the habit you want changed by the end of the session.',
     faq: [
       [
         'Which lesson should I pick?',
-        'Three Rainbow Six Siege lessons are open, and the problem picks the lesson. Map and Callouts is the hour for a map you keep losing, room by room. Operator Lab suits one attacker and one defender you want to use properly. Play and Learn is for calling drones and rotations during a live match.',
+        'Three Rainbow Six Siege lessons are open, and the problem picks the lesson. Map and Callouts is the session for a map you keep losing, room by room. Operator Lab suits one attacker and one defender you want to use properly. Play and Learn is for calling drones and rotations during a live match.',
       ],
       [
         'How much does it cost?',
-        'A Rainbow Six Siege lesson from Duoly costs {amount:learn}, whichever format you book. Play and Learn is billed per game, while Operator Lab and Map and Callouts are billed per hour with a Champion coach, so a second hour costs the same as the first.',
+        'A Rainbow Six Siege lesson from Duoly costs {amount:learn}, whichever format you book. Play and Learn, Operator Lab and Map and Callouts are all billed per game with a Champion coach, so a second game costs the same as the first.',
       ],
       [
         'Which coach tier comes with a Siege lesson?',
-        'Play and Learn is one live Ranked match with a Champion coach, and the Operator Lab and Map and Callouts are hours with the same tier. Send your rank in the order chat so the lesson starts on the right map.',
+        'Play and Learn is one live Ranked match with a Champion coach, and the Operator Lab and Map and Callouts are focused lessons with the same tier. Send your rank in the order chat so the lesson starts on the right map.',
       ],
       [
         'Can I work on just one site?',
@@ -545,18 +545,18 @@ export const lessons: Record<string, Lesson> = {
   'call-of-duty': {
     title: 'Call of Duty Coaching: Warzone and Loadouts | Duoly',
     h1: 'Call of Duty coaching for Warzone and your loadouts',
-    lead: 'Book a Call of Duty coach for a live Warzone hour or an hour on loadouts and movement. Fix one habit at a time, from the drop to the final circle.',
+    lead: 'Book a Call of Duty coach for a live Warzone game or a lesson on loadouts and movement. Fix one habit at a time, from the drop to the final circle.',
     format:
-      'Decide which half of Call of Duty the hour belongs to: Warzone, where rotations and the circle decide games, or multiplayer Ranked Play, where spawns and an objective do. A player who wins most gunfights and still finishes 20th has a rotation problem. Every lesson runs on your own Activision account over voice and screen share.',
+      'Decide which half of Call of Duty the session belongs to: Warzone, where rotations and the circle decide games, or multiplayer Ranked Play, where spawns and an objective do. A player who wins most gunfights and still finishes 20th has a rotation problem. Every lesson runs on your own Activision account over voice and screen share.',
     prices:
-      'An hour of Play and Learn usually covers about 2 full battle royale games including queue time. A weapon list unchanged in 3 seasons belongs in the loadout hour.',
+      'Play and Learn is billed per game, so one booking covers one full battle royale game, however long it runs. A weapon list unchanged in 3 seasons belongs in the loadout lesson.',
     steps: [
-      'Pick the format for the problem: a live hour in Warzone or Ranked Play, or an hour on loadouts and movement.',
-      'Pay once at checkout. Both hours cost the same, so choose by the problem.',
-      'Meet your coach in the order chat and start the hour.',
+      'Pick the format for the problem: a live game in Warzone or Ranked Play, or a lesson on loadouts and movement.',
+      'Pay once at checkout. Both lessons cost the same, so choose by the problem.',
+      'Meet your coach in the order chat and start the session.',
     ],
     booking:
-      'The order chat is where a lesson gets set up properly: send your platform, your input, your region and the mode the hour should cover. A line saying you keep dying on the rotation into the second circle on Resurgence saves ten minutes of guessing. Send your Activision ID as well, because a live hour is a real party invite. Keep your login private, since a coach from Duoly never needs a password and only needs a call on Discord.',
+      'The order chat is where a lesson gets set up properly: send your platform, your input, your region and the mode the session should cover. A line saying you keep dying on the rotation into the second circle on Resurgence saves ten minutes of guessing. Send your Activision ID as well, because a live game is a real party invite. Keep your login private, since a coach from Duoly never needs a password and only needs a call on Discord.',
     sections: [
       {
         heading: 'Why does a lost Warzone game usually start before the fight?',
@@ -566,48 +566,48 @@ export const lessons: Record<string, Lesson> = {
         ],
       },
       {
-        heading: 'Example hour: what makes a rotation late?',
+        heading: 'Example session: what makes a rotation late?',
         paragraphs: [
           'A late rotation is a move starting after the circle has already decided who holds the ground. A squad finishes a contract, loots 3 bodies, then leaves with 20 seconds left. Mark the moment your coach says to go and compare with the moment the squad actually left. Note what happened in between, because looting one more crate is the usual answer.',
-          'A take-home exercise is to call the next rotation out loud 3 times in the hour, before your coach does. Compare each call with the circle timer and with where the squad ended up. Pick one building or one ridge per game, commit early, then review whether the plan survived contact, reviewed over screen share.',
+          'A take-home exercise is to call the next rotation out loud 3 times in the session, before your coach does. Compare each call with the circle timer and with where the squad ended up. Pick one building or one ridge per game, commit early, then review whether the plan survived contact, reviewed over screen share.',
         ],
       },
     ],
     prepare:
-      'Name your platform and your input first, because a controller player and a keyboard player move differently. Send your region too, since ping decides how a peek feels. Decide the mode before the hour starts, like Warzone battle royale, Resurgence or multiplayer Ranked Play. Bring the weapon list you actually use, attachments included, so the loadout hour starts from a real build. Have your Activision ID ready, because a live hour is a real party invite. Test voice and screen share, then hide private notifications. Never send login details to anyone, including a coach from Duoly.',
+      'Name your platform and your input first, because a controller player and a keyboard player move differently. Send your region too, since ping decides how a peek feels. Decide the mode before the session starts, like Warzone battle royale, Resurgence or multiplayer Ranked Play. Bring the weapon list you actually use, attachments included, so the loadout lesson starts from a real build. Have your Activision ID ready, because a live game is a real party invite. Test voice and screen share, then hide private notifications. Never send login details to anyone, including a coach from Duoly.',
     faq: [
       [
         'Which Call of Duty lesson should I pick?',
-        'Two lessons are open. Play and Learn is the live hour for rotations, plates and fight selection. Loadouts and Movement is the hour for builds, slide cancels and positioning.',
+        'Two lessons are open. Play and Learn is the live game for rotations, plates and fight selection. Loadouts and Movement is the session for builds, slide cancels and positioning.',
       ],
       [
         'How much does Call of Duty coaching cost?',
-        'A Call of Duty lesson from Duoly is {amount:learn}, sold by the hour. Bundles and quantity discounts do not apply, so a second hour costs the same as the first.',
+        'A Call of Duty lesson from Duoly is {amount:learn}, sold per game. Bundles and quantity discounts do not apply, so a second game costs the same as the first.',
       ],
       [
-        'Can we work on Warzone and multiplayer in one hour?',
-        'You can, and a narrow goal works better. Name Resurgence rotations for the first hour and Ranked Play spawns for a second one.',
+        'Can we work on Warzone and multiplayer in one game?',
+        'You can, and a narrow goal works better. Name Resurgence rotations for the first game and Ranked Play spawns for a second one.',
       ],
       [
         'Do I need a recording?',
-        'No recording is needed, because both formats are live. Bring your current loadouts instead, plus a note of the minute your games usually fall apart, so the hour opens on the rotation.',
+        'No recording is needed, because both formats are live. Bring your current loadouts instead, plus a note of the minute your games usually fall apart, so the session opens on the rotation.',
       ],
       [
         'Is coaching the same as booking a Warzone duo?',
-        'No. A duo is shared playing time by the hour. Coaching is an hour with a stated learning goal and a review.',
+        'No. A duo is shared playing time by the hour. Coaching is a session with a stated learning goal and a review.',
       ],
     ],
   },
   'dota-2': {
     title: 'Dota 2 Coaching: Replay Review and Hero Lessons | Duoly',
     h1: 'Dota 2 coaching for your position and hero pool',
-    lead: 'Book a Dota 2 coach for a live ranked game, an hour of replay review or an hour on one hero. Work on laning, farming patterns and item timings.',
+    lead: 'Book a Dota 2 coach for a live ranked game, a replay review or a lesson on one hero. Work on laning, farming patterns and item timings.',
     format:
       'Bring the position you actually queue, because position 1 and position 5 fail for completely different reasons across a 40-minute game. A mid player dying after the first rune usually needs lane equilibrium. Every lesson runs on your own Steam account over voice and screen share.',
     prices:
       'Play and Learn is sold per game, which buys one full ranked match beside your coach. A Dota 2 match runs about 40 minutes, so one live game is already a long lesson.',
     steps: [
-      'Pick the format for the problem: a live ranked game, an hour of replay review or an hour on one hero.',
+      'Pick the format for the problem: a live ranked game, a replay review or a lesson on one hero.',
       'Pay once at checkout. Every format costs the same, so choose by the problem.',
       'Meet your coach in the order chat and start the lesson.',
     ],
@@ -634,11 +634,11 @@ export const lessons: Record<string, Lesson> = {
     faq: [
       [
         'Which Dota 2 lesson should I pick?',
-        'Three lessons are open. Replay Review suits laning, farm and map decisions. Hero and Position Coaching is an hour on one hero. A player who already knows which lane went wrong takes Replay Review.',
+        'Three lessons are open. Replay Review suits laning, farm and map decisions. Hero and Position Coaching is a lesson on one hero. A player who already knows which lane went wrong takes Replay Review.',
       ],
       [
         'How much does Dota 2 coaching cost?',
-        'A Dota 2 lesson from Duoly costs {amount:learn}, whichever format you book. Play and Learn is billed per game, while the 2 hourly lessons are billed by the hour, so a second hour costs the same as the first.',
+        'A Dota 2 lesson from Duoly costs {amount:learn}, whichever format you book. Play and Learn and the 2 focused lessons are all billed per game, so a second game costs the same as the first.',
       ],
       [
         'What replay should I bring?',
@@ -657,31 +657,31 @@ export const lessons: Record<string, Lesson> = {
   minecraft: {
     title: 'Minecraft PvP Coaching: Sword, Bedwars, UHC | Duoly',
     h1: 'Minecraft PvP coaching that starts with your mode',
-    lead: 'Sword duels, Bedwars, UHC and crystal fights each reward different hands, and 1.8 combat plays differently from 1.9+. Book an hour with a top PvPer or a 1000 star Bedwars coach and spend all of it on the game you queue.',
+    lead: 'Sword duels, Bedwars, UHC and crystal fights each reward different hands, and 1.8 combat plays differently from 1.9+. Book a lesson with a top PvPer or a 1000 star Bedwars coach and spend all of it on the game you queue.',
     format:
-      "Minecraft PvP coaching works once two facts are on the table: the mode you play and the combat version it runs on. MCTiers, the community tier list that serves as the game's unofficial PvP ranking, tests eight modes one by one: Vanilla, UHC, Pot, NethOP, SMP, Sword, Axe and Mace. Tiers are awarded per mode, so one player can hold a different tier in each. The version splits things again. Java 1.9 added an attack meter that refills after every swing, while 1.8 servers fight without it. Tell your coach both facts in the first minute, and the hour goes to your game.",
+      "Minecraft PvP coaching works once two facts are on the table: the mode you play and the combat version it runs on. MCTiers, the community tier list that serves as the game's unofficial PvP ranking, tests eight modes one by one: Vanilla, UHC, Pot, NethOP, SMP, Sword, Axe and Mace. Tiers are awarded per mode, so one player can hold a different tier in each. The version splits things again. Java 1.9 added an attack meter that refills after every swing, while 1.8 servers fight without it. Tell your coach both facts in the first minute, and the session goes to your game.",
     prices:
-      'A PvP Coaching hour runs on repetition: the same duel, replayed with one change each round. A Bedwars Coaching hour runs on real games, with a short review between them.',
+      'A PvP Coaching lesson runs on repetition: the same duel, replayed with one change each round. A Bedwars Coaching lesson runs on a real game, with a short review after it.',
     steps: [
-      'Pick the hour that matches your mode: PvP Coaching for duels, Bedwars Coaching for bed modes.',
+      'Pick the lesson that matches your mode: PvP Coaching for duels, Bedwars Coaching for bed modes.',
       'Pay once at checkout. You play on your own account the whole time.',
       'Send your mode, version and server in the order chat, then meet your coach on Discord.',
     ],
     booking:
-      'The order chat sets the hour up, and one line does most of the work: "Java 1.8, Bedwars solos on Hypixel, I lose my bed to the first rush." Add your Minecraft name so your coach can party you or join a whitelisted world. Your login stays with you, because a coach only needs your name and a call.',
+      'The order chat sets the session up, and one line does most of the work: "Java 1.8, Bedwars solos on Hypixel, I lose my bed to the first rush." Add your Minecraft name so your coach can party you or join a whitelisted world. Your login stays with you, because a coach only needs your name and a call.',
     sections: [
       {
-        heading: 'What a PvP Coaching hour drills',
+        heading: 'What a PvP Coaching lesson drills',
         paragraphs: [
           'Most lost duels go wrong a step before the first hit. Backing up in a straight line hands your opponent free hits, while a strafe that keeps a block edge behind you makes them whiff. Your coach replays the same fight and changes one thing per round: the strafe direction, the moment the rod comes out, the spot for the retreat block.',
-          'PvP has precise words for these habits, so the drills can be precise too. An S-tap is a quick press of S right after your hit lands, which stops your forward movement. A W-tap restarts your sprint, so the next hit carries sprint knockback again. On 1.9+ kits, a swing thrown before the meter refills can deal as little as a fifth of its full damage, and timing wins more fights than clicking. Keep your own sensitivity and keybinds for the hour, so the habit you build is the one you use.',
+          'PvP has precise words for these habits, so the drills can be precise too. An S-tap is a quick press of S right after your hit lands, which stops your forward movement. A W-tap restarts your sprint, so the next hit carries sprint knockback again. On 1.9+ kits, a swing thrown before the meter refills can deal as little as a fifth of its full damage, and timing wins more fights than clicking. Keep your own sensitivity and keybinds for the session, so the habit you build is the one you use.',
         ],
       },
       {
         heading: 'Bedwars rushes that land',
         paragraphs: [
           'A Bedwars rush usually fails on timing. You bridge to the nearest island with a stack of wool, arrive alone and find the bed already buried in blocks. Count what you carried, decide whether the sword upgrade was worth the wait, and look at your own bed before you leave it.',
-          'A Bedwars Coaching hour runs several rushes and changes one thing each time: when you leave, the bridge angle, the block you defend with. Each run is checked against what happened to your own bed.',
+          'A Bedwars Coaching lesson runs several rushes and changes one thing each time: when you leave, the bridge angle, the block you defend with. Each run is checked against what happened to your own bed.',
         ],
       },
       {
@@ -719,7 +719,7 @@ export const lessons: Record<string, Lesson> = {
       ],
       [
         'How do you S-tap in Minecraft PvP?',
-        'Tap S the moment your hit lands. The press stops your forward movement for an instant, which helps you hold spacing between hits. It is one of the first habits a PvP Coaching hour drills.',
+        'Tap S the moment your hit lands. The press stops your forward movement for an instant, which helps you hold spacing between hits. It is one of the first habits a PvP Coaching lesson drills.',
       ],
       [
         'Does coaching work on Bedrock?',
@@ -727,13 +727,13 @@ export const lessons: Record<string, Lesson> = {
       ],
       [
         'Is coaching the same as booking a PvP duo?',
-        'No. PvP Duo Pro is an hour of play with a top PvPer beside you. Coaching is an hour of drills aimed at one habit.',
+        'No. PvP Duo Pro is an hour of play with a top PvPer beside you. Coaching is a lesson of drills aimed at one habit.',
       ],
     ],
     headings: {
       cover: 'Minecraft PvP is several games, so start with yours',
       book: 'Book a Minecraft PvP lesson in three steps',
-      prepare: 'Bring these to your first hour',
+      prepare: 'Bring these to your first lesson',
       faq: 'Minecraft PvP coaching questions',
     },
     sourcesChecked: '1 December 2026',
@@ -779,18 +779,18 @@ export const lessons: Record<string, Lesson> = {
   'world-of-warcraft': {
     title: 'WoW Coaching: Class, Rotation and Mythic+ | Duoly',
     h1: 'World of Warcraft coaching for your class and keys',
-    lead: 'Book a WoW coach for a live Mythic+ hour or an hour on your class and rotation. Work on talents, cooldowns, interrupts and the route that times a key.',
+    lead: 'Book a WoW coach for a live Mythic+ key or a lesson on your class and rotation. Work on talents, cooldowns, interrupts and the route that times a key.',
     format:
       'Decide where the problem sits: a key dying to one pull is a route and defensive problem, while a key timed with low damage is a rotation problem. A Restoration Druid names the spec first. Every lesson runs on your own Battle.net account over voice and screen share.',
     prices:
-      'An hour of Play and Learn usually covers more than one key, depending on the key level and the route. Class and Rotation Coaching spends part of the hour on a target dummy, where a rotation can be measured without a timer running. Damage that is the weak link belongs in the class hour.',
+      'Play and Learn is billed per game, and in Mythic+ one game is one key, whatever its level and route. Class and Rotation Coaching spends part of the session on a target dummy, where a rotation can be measured without a timer running. Damage that is the weak link belongs in the class lesson.',
     steps: [
-      'Pick the format for the problem: a live hour of keys, or an hour on your class and rotation.',
-      'Pay once at checkout. Both hours cost the same, so choose by the problem.',
-      'Meet your coach in the order chat and start the hour.',
+      'Pick the format for the problem: a live game of keys, or a lesson on your class and rotation.',
+      'Pay once at checkout. Both lessons cost the same, so choose by the problem.',
+      'Meet your coach in the order chat and start the session.',
     ],
     booking:
-      'The order chat is where a lesson gets set up properly: send your region, your realm, your class and spec, and the dungeon going wrong. A line saying the key dies on the second pull of one dungeon saves ten minutes of guessing. Send your BattleTag as well, because a live hour needs a real group invite. Keep your login private, since a coach from Duoly never needs a password and only needs a call on Discord.',
+      'The order chat is where a lesson gets set up properly: send your region, your realm, your class and spec, and the dungeon going wrong. A line saying the key dies on the second pull of one dungeon saves ten minutes of guessing. Send your BattleTag as well, because a live game needs a real group invite. Keep your login private, since a coach from Duoly never needs a password and only needs a call on Discord.',
     sections: [
       {
         heading: 'Why does a key die to one pull?',
@@ -800,48 +800,48 @@ export const lessons: Record<string, Lesson> = {
         ],
       },
       {
-        heading: 'Example hour: what makes a rotation lose damage?',
+        heading: 'Example session: what makes a rotation lose damage?',
         paragraphs: [
           'A rotation loses damage in 3 places: a cooldown held too long, a filler pressed during a proc window and movement spent where standing still was safe. A cooldown saved for a boss dying before the cast is damage nobody ever had. Measure the opener on a target dummy, where nothing interrupts the sequence. Repeat the same opener in a real pull, where the sequence meets movement and interrupts.',
-          'A take-home exercise is to run the opener 3 times and write down what changed between the dummy and the pull. Add the moment movement became unavoidable. Keep your own keybinds and addons, so the hour practices what you will press in your next key.',
+          'A take-home exercise is to run the opener 3 times and write down what changed between the dummy and the pull. Add the moment movement became unavoidable. Keep your own keybinds and addons, so the session practices what you will press in your next key.',
         ],
       },
     ],
     prepare:
-      'Preparation for World of Warcraft coaching is one spec and one honest question about your keys. Name your region and realm first, because EU, US, KR and TW keep separate realms and separate ladders. Send your class, spec and the talent build you actually play, so the hour starts from real bars. Have your BattleTag ready, since a live hour is a real group invite. Bring a keystone and a note of the dungeon going wrong, like the pull where the key dies and the pull you always skip. Test voice and screen share, then hide private chat and notifications. Never send login details to anyone, including a coach from Duoly. Write one line naming the habit you want changed.',
+      'Preparation for World of Warcraft coaching is one spec and one honest question about your keys. Name your region and realm first, because EU, US, KR and TW keep separate realms and separate ladders. Send your class, spec and the talent build you actually play, so the session starts from real bars. Have your BattleTag ready, since a live game is a real group invite. Bring a keystone and a note of the dungeon going wrong, like the pull where the key dies and the pull you always skip. Test voice and screen share, then hide private chat and notifications. Never send login details to anyone, including a coach from Duoly. Write one line naming the habit you want changed.',
     faq: [
       [
         'Which WoW lesson should I pick?',
-        'Two lessons are open. Play and Learn is the live hour for routes, pulls, interrupts and defensives. Class and Rotation Coaching is the hour for talents and cooldowns.',
+        'Two lessons are open. Play and Learn is the live game for routes, pulls, interrupts and defensives. Class and Rotation Coaching is the session for talents and cooldowns.',
       ],
       [
         'How much does WoW coaching cost?',
-        'A World of Warcraft lesson from Duoly is {amount:learn}, sold by the hour. Bundles and quantity discounts do not apply, so a second hour costs the same as the first.',
+        'A World of Warcraft lesson from Duoly is {amount:learn}, sold per game. Bundles and quantity discounts do not apply, so a second game costs the same as the first.',
       ],
       [
         'Can we work on rated arena instead of keys?',
-        'Yes. Name arena in the order chat, and the hour covers swaps, crowd control chains and cooldown use.',
+        'Yes. Name arena in the order chat, and the session covers swaps, crowd control chains and cooldown use.',
       ],
       [
-        'Do I need a keystone for the live hour?',
-        'Bring one if you want your own key timed. Otherwise the hour runs on the coach keystone, and the lesson stays the same.',
+        'Do I need a keystone for the live game?',
+        'Bring one if you want your own key timed. Otherwise the session runs on the coach keystone, and the lesson stays the same.',
       ],
       [
         'Is coaching the same as booking a Mythic+ teammate?',
-        'No. A teammate hour is shared playing time. Coaching is an hour with a stated learning goal and a review, like on interrupt order.',
+        'No. A teammate hour is shared playing time. Coaching is a session with a stated learning goal and a review, like on interrupt order.',
       ],
     ],
   },
   deadlock: {
     title: 'Deadlock Coaching: Macro, Souls and Items | Duoly',
     h1: 'Deadlock coaching for macro, souls and item timings',
-    lead: 'Book a Deadlock coach for a live ranked match or an hour on macro and souls. Work on farming patterns, soul economy, item timings and rotations.',
+    lead: 'Book a Deadlock coach for a live ranked match or a lesson on macro and souls. Work on farming patterns, soul economy, item timings and rotations.',
     format:
-      'Decide where the problem sits: a player losing lane needs the live match, while a player winning lane and losing at 30 minutes needs the macro hour. A Phantom player farming well and never joining the Urn run books the macro hour. A Deadlock match runs about 35 minutes, so one live match is already a long lesson. Every lesson runs on your own Steam account over voice and screen share.',
+      'Decide where the problem sits: a player losing lane needs the live match, while a player winning lane and losing at 30 minutes needs the macro lesson. A Phantom player farming well and never joining the Urn run books the macro lesson. A Deadlock match runs about 35 minutes, so one live match is already a long lesson. Every lesson runs on your own Steam account over voice and screen share.',
     prices:
       'Play and Learn is sold per match, which buys one full ranked game beside your coach. A player who already knows which 10 minutes go wrong learns more from Macro and Souls than from another ranked queue.',
     steps: [
-      'Pick the format for the problem: a live ranked match, or an hour on macro and souls.',
+      'Pick the format for the problem: a live ranked match, or a lesson on macro and souls.',
       'Pay once at checkout. Every format costs the same, so choose by the problem.',
       'Meet your coach in the order chat and start the lesson.',
     ],
@@ -868,11 +868,11 @@ export const lessons: Record<string, Lesson> = {
     faq: [
       [
         'Which Deadlock lesson should I pick?',
-        'Two lessons are open. Play and Learn is the live match for lane decisions, Urn runs and Mid Boss calls. Macro and Souls is the hour for farming and item timings.',
+        'Two lessons are open. Play and Learn is the live match for lane decisions, Urn runs and Mid Boss calls. Macro and Souls is the session for farming and item timings.',
       ],
       [
         'How much does Deadlock coaching cost?',
-        'A Deadlock lesson from Duoly costs {amount:learn}, whichever format you book. Play and Learn is billed per match, while Macro and Souls is billed by the hour, so a second hour costs the same as the first.',
+        'A Deadlock lesson from Duoly costs {amount:learn}, whichever format you book. Play and Learn and Macro and Souls are both billed per match, so a second game costs the same as the first.',
       ],
       [
         'How long is a live Deadlock lesson?',

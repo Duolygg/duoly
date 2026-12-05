@@ -69,7 +69,7 @@ export const fiverrExample = {
   amountMinor: heroQuote.customer.amountMinor,
   price: formatPrice(heroQuote.customer.amountMinor, 'EUR'),
   title: 'League of Legends VOD Review',
-  unit: 'hour',
+  unit: 'game',
   href: '/?game=lol&service=vod#modes-h',
 };
 
@@ -92,7 +92,7 @@ export const fiverrRows: CompareRow[] = [
     label: 'Who sets the price',
     duoly: 'neutral',
     rival: 'neutral',
-    duolyNote: `Duoly fixes the price. A coaching hour is ${COACHING_PRICE} in each of the ${COACHABLE_GAMES} games it coaches.`,
+    duolyNote: `Duoly fixes the price. A coaching game is ${COACHING_PRICE} in each of the ${COACHABLE_GAMES} games it coaches.`,
     rivalNote:
       'Each freelancer sets a USD price per package, up to three packages per Gig, from a minimum of USD 5.',
     rivalSource: creatingGig,
@@ -184,7 +184,7 @@ export const fiverrRows: CompareRow[] = [
     label: 'Published provider share',
     duoly: 'yes',
     rival: 'unknown',
-    duolyNote: `A coach or teammate keeps ${SHARE_PERCENT}% of a flat-priced hour.`,
+    duolyNote: `A coach or teammate keeps ${SHARE_PERCENT}% of each flat-priced game or hour.`,
     rivalNote:
       'Seller earnings clear for withdrawal 14 days after an order completes. The seller fee is not stated on the pages we read.',
     rivalSource: paymentTerms,
@@ -266,7 +266,7 @@ export const fiverrFaq: [string, string][] = [
   ],
   [
     'Is Fiverr or Duoly cheaper for coaching?',
-    `For a short session, a low-priced Fiverr Gig can cost less than a Duoly hour at ${COACHING_PRICE}, even after the fees. Duoly gives you a full hour with a high-ranked coach at a fixed price, while a Fiverr price depends on the package and its length, so compare what each one includes.`,
+    `For a short session, a low-priced Fiverr Gig can cost less than a Duoly lesson at ${COACHING_PRICE}, even after the fees. Duoly gives you one game with a high-ranked coach at a fixed price, while a Fiverr price depends on the package and its length, so compare what each one includes.`,
   ],
   [
     'What happens if a Fiverr order is cancelled?',

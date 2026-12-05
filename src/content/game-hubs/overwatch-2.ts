@@ -4,10 +4,10 @@ export const overwatch2: HubPageCopy = {
   gameSlug: 'overwatch-2',
   title: 'Overwatch 2 Teammates, 5-Stacks and Coaching | Duoly',
   description:
-    'Book an Overwatch 2 teammate, a 5-stack fill or role coaching on Duoly, {{from_lower}}. Compare Competitive and Stadium prices.',
+    'Book an Overwatch 2 teammate, a 5-stack fill or role coaching on Duoly, {{from_lower}}. Compare Competitive, Stadium and coaching lesson prices.',
   eyebrow: 'Overwatch 2 teammates',
   h1: 'Book Overwatch 2 teammates, a 5-stack or a role coach',
-  lead: 'Free LFG Discords work for a casual five. Duoly books a reviewed Diamond, Master, Grandmaster or Champion teammate for Role Queue, fills the empty seats of a five and sells role coaching by the hour.',
+  lead: 'Free LFG Discords work for a casual five. Duoly books a reviewed Diamond, Master, Grandmaster or Champion teammate for Role Queue, fills the empty seats of a five and sells role coaching by the game.',
   facts: [
     'Diamond+ to Grandmaster teammates',
     'Role Queue, Stadium and Quick Play',
@@ -25,7 +25,7 @@ export const overwatch2: HubPageCopy = {
     'Hunting for free Discords, or a teammate chosen by role? The dedicated page sets the free routes next to the paid Role Queue sessions.',
   format: {
     heading: 'What can you book for Overwatch 2 on Duoly?',
-    text: 'An Overwatch 2 booking on Duoly is a single reviewed teammate, a 5-stack fill or a coaching hour. The Competitive tiers are Duo Plus with a Diamond+ player, Duo Pro with a Master+ player and Duo Apex with a Grandmaster or Champion player. Name your region and role first.',
+    text: 'An Overwatch 2 booking on Duoly is a single reviewed teammate, a 5-stack fill or a coaching game. The Competitive tiers are Duo Plus with a Diamond+ player, Duo Pro with a Master+ player and Duo Apex with a Grandmaster or Champion player. Name your region and role first.',
   },
   services: {
     duo1: 'Role Queue Competitive with a Diamond player who complements your role and plays around you.',
@@ -43,7 +43,7 @@ export const overwatch2: HubPageCopy = {
     five: 'Bring your friends and we fill your five on the roles you need for a real comp night.',
     learn:
       'One live Competitive game with a Grandmaster+ coach explaining every decision.',
-    role: 'One hour on tank, damage or support: positioning, cooldowns and when to take space.',
+    role: 'One lesson on tank, damage or support: positioning, cooldowns and when to take space.',
   },
   intros: {
     teammate:
@@ -94,7 +94,7 @@ export const overwatch2: HubPageCopy = {
         goal: 'One role holding you back?',
         service: 'role',
         answer:
-          'Role Coaching is one hour with a Grandmaster+ coach for {{p_role}}.',
+          'Role Coaching is one game of coaching with a Grandmaster+ coach for {{p_role}}.',
       },
     ],
   },

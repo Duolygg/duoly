@@ -46,7 +46,7 @@ export const FACT_SHEET: readonly [string, string][] = [
   ['Bookable services', String(SERVICE_COUNT)],
   ['Games with coaching', String(COACHABLE_GAMES)],
   ['Lowest listed price', `${SHORT_GAME_PRICE} per game`],
-  ['Coaching rate', `${COACHING_PRICE} per hour or game`],
+  ['Coaching rate', `${COACHING_PRICE} per game`],
   ['Matchmaking areas', SERVED_AREAS.join(', ')],
   ['Payment', 'Card and wallet payment through Stripe, one upfront charge'],
   ['Voice', 'Discord'],

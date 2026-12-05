@@ -25,7 +25,7 @@ export const rocketLeague: HubPageCopy = {
     'After the duo page? It covers rotation, boost calls and the casual modes next to Ranked Doubles.',
   format: {
     heading: 'What can you book for Rocket League on Duoly?',
-    text: 'A Rocket League booking on Duoly is a single reviewed partner, a 3v3 Standard fill or a coaching hour. Doubles sells by the hour, because one match runs about seven minutes. Agree kickoff positions first.',
+    text: 'A Rocket League booking on Duoly is a single reviewed partner, a 3v3 Standard fill or a coaching game. Doubles sells by the hour, because one match runs about seven minutes. Agree kickoff positions first.',
   },
   services: {
     duo1: 'An hour of Ranked Doubles with a Champion partner who rotates instead of chasing.',
@@ -44,8 +44,8 @@ export const rocketLeague: HubPageCopy = {
     three:
       'Ranked Standard with your friend and one or two Grand Champions filling the team.',
     learn:
-      'One live hour of Doubles with a Grand Champion coach explaining every decision.',
-    mech: 'One hour of aerials, flicks and recoveries, with training packs to keep practicing.',
+      'One live game of Doubles with a Grand Champion coach explaining every decision.',
+    mech: 'One lesson of aerials, flicks and recoveries, with training packs to keep practicing.',
   },
   intros: {
     teammate:
@@ -96,7 +96,7 @@ export const rocketLeague: HubPageCopy = {
         goal: 'Mechanics holding you back?',
         service: 'mech',
         answer:
-          'Mechanics Training is one hour with a Grand Champion coach for {{p_mech}}.',
+          'Mechanics Training is one game of coaching with a Grand Champion coach for {{p_mech}}.',
       },
     ],
   },
@@ -155,7 +155,7 @@ export const rocketLeague: HubPageCopy = {
       ],
       [
         'Where do I book a Rocket League coach?',
-        'The Rocket League coaching page sells Mechanics Training by the hour, plus one live Doubles hour in Play and Learn. Coaching gets no quantity or bundle discount.',
+        'The Rocket League coaching page sells Mechanics Training by the game, plus one live Doubles game in Play and Learn. Coaching gets no quantity or bundle discount.',
       ],
     ],
   },

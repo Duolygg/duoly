@@ -101,7 +101,7 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
     roles: BUYERS,
     match:
       /loyal|cashback|level|bronze|silver|gold|platinum|diamond|reward|perk|gift/,
-    text: 'Loyalty levels by completed orders: Bronze from 0 (1% cashback), Silver from 100 (2%, €5 gift), Gold from 250 (3%, €15 gift, 4 re-rolls per order instead of 2), Platinum from 500 (5%, €40 gift, one free 1-hour or 1-game coaching order every month), Diamond from 1000 (7%, €100 gift, and Duoly PRO free for as long as you stay Diamond). Cashback is on the card-paid part of each completed order and lands in your balance 14 days later. Gifts are added automatically. Your dashboard Rewards card shows your level.',
+    text: 'Loyalty levels by completed orders: Bronze from 0 (1% cashback), Silver from 100 (2%, €5 gift), Gold from 250 (3%, €15 gift, 4 re-rolls per order instead of 2), Platinum from 500 (5%, €40 gift, one free 1-game coaching order every month), Diamond from 1000 (7%, €100 gift, and Duoly PRO free for as long as you stay Diamond). Cashback is on the card-paid part of each completed order and lands in your balance 14 days later. Gifts are added automatically. Your dashboard Rewards card shows your level.',
   },
   {
     id: 'social',

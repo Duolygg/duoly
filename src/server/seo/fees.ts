@@ -144,18 +144,18 @@ export const TEN_GAME_BUNDLE = example(
   'Gold',
   true,
 );
-/** A coaching hour, which carries no quantity discount at all. */
-export const COACHING_HOUR = example(
-  'one Valorant VOD Review hour with an Immortal+ coach',
-  'Valorant VOD Review, 1 hour',
+/** One coaching game, which carries no quantity discount at all. */
+export const COACHING_GAME = example(
+  'one Valorant VOD Review game with an Immortal+ coach',
+  'Valorant VOD Review, 1 game',
   'val',
   'vod',
   1,
 );
-/** Five coaching hours, to show the flat rule rather than assert it. */
-export const FIVE_COACHING_HOURS = example(
-  'five coaching hours',
-  'Valorant VOD Review, 5 hours',
+/** Five coaching games, to show the flat rule rather than assert it. */
+export const FIVE_COACHING_GAMES = example(
+  'five coaching games',
+  'Valorant VOD Review, 5 games',
   'val',
   'vod',
   MAX_QUANTITY,
@@ -166,8 +166,8 @@ export const PRICE_EXAMPLES: readonly PriceExample[] = [
   SINGLE_GAME,
   FIVE_GAMES,
   TEN_GAME_BUNDLE,
-  COACHING_HOUR,
-  FIVE_COACHING_HOURS,
+  COACHING_GAME,
+  FIVE_COACHING_GAMES,
 ];
 
 /**

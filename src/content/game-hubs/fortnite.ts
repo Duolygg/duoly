@@ -4,7 +4,7 @@ export const fortnite: HubPageCopy = {
   gameSlug: 'fortnite',
   title: 'Fortnite Teammates, Squads and Coaching | Duoly',
   description:
-    'Book a Fortnite teammate, a squad fill or a coach on Duoly, {{from_lower}}. Compare Ranked, Zero Build, Reload and tournament cup prices.',
+    'Book a Fortnite teammate, a squad fill or a coach on Duoly, {{from_lower}}. Compare Ranked, Zero Build, Reload and cup prices.',
   eyebrow: 'Fortnite teammates',
   h1: 'Book a Fortnite teammate or a squad fill by the hour',
   lead: 'Free LFG Discords work for a casual squad. Duoly books a reviewed Champion or Unreal teammate by the hour, fills a trio or squad and sells build coaching when you want to learn.',
@@ -45,16 +45,16 @@ export const fortnite: HubPageCopy = {
     squad:
       'Bring a friend or two and we fill your trio or squad with Unreal players who call rotations.',
     learn:
-      'One live hour of Ranked with an Unreal coach explaining every decision out loud.',
+      'One live game of Ranked with an Unreal coach explaining every decision out loud.',
     build:
-      'One hour of piece control, edits and box fights in Creative, with drills to keep going.',
+      'One lesson of piece control, edits and box fights in Creative, with drills to keep going.',
   },
   intros: {
     teammate:
       'Teammate prices are per hour, because a battle royale match has no fixed length. Zero Build, Reload, Creative Box Fights and the Gamer Girl sessions hold one price for everybody. Pick the mode, because the mode decides whether the rank list on a card matters. Agree the drop spot before hour 1.',
     team: 'A Fortnite squad fill is one order that hires several players at once, so a part-full party becomes a trio or a squad. Both are flat hourly prices, because a cup lobby is set by the bracket. Count the seats you actually need, because every seat is priced on its own. Matchmaking still reads the highest rank in the party, a rule from Epic Games read, so expect harder lobbies. A duo short one player books 1 seat.',
     coaching:
-      'Let the problem pick the format. A player who loses every box fight books the Creative hour instead of a fourth Ranked hour. Screen share runs on Discord, and no lesson from Duoly promises a rank.',
+      'Let the problem pick the format. A player who loses every box fight books the Creative lesson instead of a fourth Ranked hour. Screen share runs on Discord, and no lesson from Duoly promises a rank.',
   },
   steps: {
     heading: 'How does booking a Fortnite duo work?',
@@ -98,7 +98,7 @@ export const fortnite: HubPageCopy = {
         goal: 'Losing every build fight?',
         service: 'build',
         answer:
-          'Build and Edit Course is one Creative hour with an Unreal coach for {{p_build}}.',
+          'Build and Edit Course is one game of Creative coaching with an Unreal coach for {{p_build}}.',
       },
     ],
   },
@@ -157,7 +157,7 @@ export const fortnite: HubPageCopy = {
       ],
       [
         'Where do I book a Fortnite coach?',
-        'The Fortnite coaching page sells the Build and Edit Course by the hour, plus one live Ranked hour in Play and Learn, with screen share.',
+        'The Fortnite coaching page sells the Build and Edit Course by the game, plus one live Ranked game in Play and Learn, with screen share.',
       ],
     ],
   },

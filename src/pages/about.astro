@@ -29,7 +29,7 @@ import {
   BUNDLE_PERCENTS,
   BUNDLE_SIZES,
   CATALOG_PRICES_UPDATED_LABEL,
-  COACHING_HOUR,
+  COACHING_GAME,
   SINGLE_GAME,
   USD_MARGIN_PERCENT,
 } from '../server/seo/fees';
@@ -254,7 +254,7 @@ const NOT_DUOLY: [string, string][] = [
       </p>
       <p>
         Try <a href={SINGLE_GAME.href}>{SINGLE_GAME.short}</a> or{' '}
-        <a href={COACHING_HOUR.href}>{COACHING_HOUR.short}</a>.{' '}
+        <a href={COACHING_GAME.href}>{COACHING_GAME.short}</a>.{' '}
         <a href="/how-it-works">How Duoly works step by step</a> explains what{' '}
         happens from choosing a session to meeting your teammate.
       </p>
@@ -310,8 +310,8 @@ const NOT_DUOLY: [string, string][] = [
       <h2 id="pay-h">What does a Duoly session cost, and how do you pay?</h2>
       <p>
         Teammate games start at {SHORT_GAME_PRICE}. Coaching costs{' '}
-        {COACHING_PRICE} per hour or game. You see the full total before paying{' '}
-        by card through Stripe or from your Duoly balance.
+        {COACHING_PRICE} per game. You see the full total before paying by card
+        through Stripe or from your Duoly balance.
       </p>
       <p>
         Bundles of {BUNDLE_SIZES[0]}, {BUNDLE_SIZES[1]} and {BUNDLE_SIZES[2]}{' '}

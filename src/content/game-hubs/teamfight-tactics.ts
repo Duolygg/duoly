@@ -4,7 +4,7 @@ export const teamfightTactics: HubPageCopy = {
   gameSlug: 'teamfight-tactics',
   title: 'TFT Double Up Partners, Duos and Coaching | Duoly',
   description:
-    'Book a Teamfight Tactics Double Up partner, a duo or a live board coach on Duoly, {{from_lower}}. Compare every TFT session price.',
+    'Book a Teamfight Tactics Double Up partner, a duo or a live board coach on Duoly, {{from_lower}}. Compare every TFT session and lesson price.',
   eyebrow: 'Teamfight Tactics partners',
   h1: 'Book TFT Double Up partners, duos or coaching',
   lead: 'Free LFG Discords work for finding a Double Up buddy. Duoly books a reviewed Master+ partner for your next games, or a Master+ player who watches your board live and tells you what to roll.',
@@ -35,7 +35,7 @@ export const teamfightTactics: HubPageCopy = {
       'A patient Gamer Girl plays Normals or Hyper Roll and explains the basics as you go.',
     gghype:
       'A verified Gamer Girl watches your Discord stream and keeps the mood up after a loss.',
-    econ: 'One hour on comps that suit you, roll and level timing, and gold from stage two.',
+    econ: 'One lesson on comps that suit you, roll and level timing, and gold from stage two.',
   },
   intros: {
     teammate:
@@ -79,7 +79,7 @@ export const teamfightTactics: HubPageCopy = {
         goal: 'Keep misplaying your economy?',
         service: 'econ',
         answer:
-          'Comp and Econ Review is one hour with a Master+ coach for {{p_econ}}.',
+          'Comp and Econ Review is one game of coaching with a Master+ coach for {{p_econ}}.',
       },
       {
         goal: 'New to the set?',
@@ -136,7 +136,7 @@ export const teamfightTactics: HubPageCopy = {
       ],
       [
         'Is there a session where nobody joins my game?',
-        'Yes: Board Coach is {{p_duo2}} per game and Comp and Econ Review is {{p_econ}} per hour. In both, a Master+ player works on your own board.',
+        'Yes: Board Coach is {{p_duo2}} per game and Comp and Econ Review is {{p_econ}} per game. In both, a Master+ player works on your own board.',
       ],
       [
         'What is Board Coach exactly?',

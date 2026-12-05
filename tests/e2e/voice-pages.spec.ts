@@ -55,6 +55,7 @@ const VOICE_PAGES = [
   '/compare/queueup',
   '/compare/tapin',
   '/compare/fiverr',
+  '/compare/duoly-vs-e-pal',
   '/reports/gaming-coaching-and-teammate-prices-2026',
   '/trust-and-safety',
   '/pricing',

@@ -182,7 +182,7 @@ it('labels coaching totals and includes budget, descriptions and a checklist', a
   expect(app.innerHTML).not.toContain('per hour');
   expect(app.innerHTML).not.toContain('Review remaining options');
   runInContext("state.service = 'aim'; render()", context);
-  expect(app.innerHTML).toContain('Total · 1 hour');
+  expect(app.innerHTML).toContain('Total · 1 game');
 });
 it('reports document scroll height rather than only the app rectangle', () => {
   const { context } = view({ isError: true });

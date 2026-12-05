@@ -48,7 +48,7 @@ import HeroQuotes from './HeroQuotes';
 import { servicesFor } from '../../design-reference/lib/catalog';
 import {
   ranksOf,
-  defaultRank,
+  startRank,
   isRanked,
   isTierPriced,
   rankPrice,
@@ -75,6 +75,10 @@ import {
   fixedEvent,
   quantityDiscountPercent,
 } from '../../contracts/pricing';
+
+// The booking form starts on the most the picker sells (owner decision 2026-12-05): the
+// discounted top step, games or hours alike. A customer's own pick or a link's qty still wins.
+const MAX_QTY = QUANTITIES[QUANTITIES.length - 1];
 import { characterLabel, rolesFor } from '../../contracts/roles';
 
 const ORDINAL = ['', '1st', '2nd', '3rd', '4th', '5th', '6th'];
@@ -113,7 +117,7 @@ export default class Home extends React.Component {
       game: 'lol',
       mode: 'duo2',
       tab: 'duo',
-      qty: 3,
+      qty: MAX_QTY,
       rank: '',
       useWallet: true,
       wallet: 0,
@@ -353,7 +357,7 @@ export default class Home extends React.Component {
       mcEdition: 'Java',
       queued: false,
       bundle: null,
-      ...(m ? { tab: m.cat, mode: m.id, qty: 1 } : {}),
+      ...(m ? { tab: m.cat, mode: m.id, qty: MAX_QTY } : {}),
       ...values,
       ...(qty !== undefined ? { bundle } : {}),
     };
@@ -774,8 +778,7 @@ export default class Home extends React.Component {
     // Some modes have their own ladder (League Arena, CS2 Wingman), so the ranks come from the chosen service.
     const ranks = ranksOf(g.id, sel.id);
     const ranked = ranks.length > 0;
-    const rank =
-      ranks.indexOf(s.rank) >= 0 ? s.rank : defaultRank(g.id, sel.id);
+    const rank = ranks.indexOf(s.rank) >= 0 ? s.rank : startRank(g.id, sel.id);
     const priceOf = (m) => rankPrice(g.id, m.id, m.price, rank);
     const team = this.seatsOf(g.id, sel.id, s);
     // the customer's role (owner-approved 2026-11-06): Fill/Flex/Any, the last one, is preselected
@@ -870,7 +873,7 @@ export default class Home extends React.Component {
           this.setState({
             mode: m.id,
             bundle: null,
-            qty: m.unit === 'hour' ? 1 : s.qty,
+            qty: s.qty,
             // a new service starts at its own default number of teammates
             seats: null,
             character: '',
@@ -1389,7 +1392,7 @@ export default class Home extends React.Component {
     const total = creatorPreview
       ? creatorPreview.amountMinor / 100
       : sub - save - proOff;
-    // Free monthly coaching (Platinum and Diamond): one coaching session of 1 game or 1 hour.
+    // Free monthly coaching (Platinum and Diamond): one coaching session of 1 game.
     const perks = s.perks;
     const fc = perks && perks.freeCoaching;
     const freeReady = !!(fc && fc.available);
@@ -4337,7 +4340,7 @@ export default class Home extends React.Component {
                         }}
                       >
                         Your free monthly coaching is ready. Pick one coaching
-                        session (1 game or 1 hour) under Coaching to use it.
+                        game under Coaching to use it.
                       </div>
                     ) : null}
                   </div>

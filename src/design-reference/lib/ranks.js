@@ -108,6 +108,15 @@ export const rankTitle = (game, service) => (isTierPriced(game, service) ? 'Your
 // The rank names for a service and the one preselected (the listed-price rank).
 export const ranksOf = (game, service) => ladder(game, service).map((r) => r[0]);
 export const defaultRank = (game, service) => { const r = ladder(game, service).find((x) => x[1] === 1); return r ? r[0] : ''; };
+// The rank the booking form starts on (owner decision 2026-12-05): mid elo, so Gold where the ladder
+// has it, otherwise the rank one step below the base-price rank. A customer's own pick always wins.
+export const startRank = (game, service) => {
+  const l = ladder(game, service);
+  if (!l.length) return '';
+  if (l.some((x) => x[0] === 'Gold')) return 'Gold';
+  const i = l.findIndex((x) => x[1] === 1);
+  return i > 0 ? l[i - 1][0] : l[0][0];
+};
 
 // Price per unit (EUR) of a service for a rank. Not ranked, or a rank from another ladder → the catalog price.
 // Duo tiers: Plus (duo1) < Pro (duo2) < Apex (duo3). At any rank a higher tier costs at least

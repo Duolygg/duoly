@@ -4,10 +4,10 @@ export const rainbowSixSiege: HubPageCopy = {
   gameSlug: 'rainbow-six-siege',
   title: 'Rainbow Six Siege Coaching, Duos and Stacks | Duoly',
   description:
-    'Book Rainbow Six Siege coaching, a duo or a 5-stack fill on Duoly, {{from_lower}}. Compare Ranked, Quick Match and lesson prices.',
+    'Book Rainbow Six Siege coaching, a ranked duo or a 5-stack fill on Duoly, {{from_lower}}. Compare Ranked, Quick Match and coaching lesson prices.',
   eyebrow: 'Rainbow Six Siege teammates',
   h1: 'Book Rainbow Six Siege coaching, a duo or a stack',
-  lead: 'Free LFG Discords work for a casual five. Duoly books a reviewed Emerald, Diamond or Champion-level teammate for Ranked, fills a five and sells operator and map lessons by the hour.',
+  lead: 'Free LFG Discords work for a casual five. Duoly books a reviewed Emerald, Diamond or Champion-level teammate for Ranked, fills a five and sells operator and map lessons by the game.',
   cta: 'Book a Siege teammate',
   facts: [
     'Emerald+ to Champion teammates',
@@ -25,7 +25,7 @@ export const rainbowSixSiege: HubPageCopy = {
     'Only after teammates for tonight, free or paid? The dedicated page sets the free Discords next to the paid Ranked sessions, rank by rank.',
   format: {
     heading: 'What can you book for Rainbow Six Siege on Duoly?',
-    text: 'A Rainbow Six Siege booking on Duoly is a single reviewed teammate, a 5-stack fill or a coaching hour. The Ranked tiers are Duo Plus with an Emerald+ teammate, Duo Pro with a Diamond+ caller and Duo Apex with a Champion-level player. Name your data centre and rank first.',
+    text: 'A Rainbow Six Siege booking on Duoly is a single reviewed teammate, a 5-stack fill or a coaching game. The Ranked tiers are Duo Plus with an Emerald+ teammate, Duo Pro with a Diamond+ caller and Duo Apex with a Champion-level player. Name your data centre and rank first.',
   },
   services: {
     duo1: 'Ranked with an Emerald player who drones, calls and takes anchor or entry as needed.',
@@ -44,15 +44,15 @@ export const rainbowSixSiege: HubPageCopy = {
       'Bring your friends and we fill your five with Diamond+ players who run real utility.',
     learn:
       'One live Ranked match with a Champion coach explaining every decision out loud.',
-    ops: 'One hour on one attacker and one defender: gadgets, setups and exact timings.',
-    maps: 'One hour on your weakest map, room by room: callouts, rotations and site setups.',
+    ops: 'One lesson on one attacker and one defender: gadgets, setups and exact timings.',
+    maps: 'One lesson on your weakest map, room by room: callouts, rotations and site setups.',
   },
   intros: {
     teammate:
       'Teammate prices are per match, and Ranked follows your own rank, so a higher lobby costs more than a lower one. Quick Match, Arcade and Deathmatch, plus the Gamer Girl sessions, hold one price for everybody, because none of them have a ladder to climb. Pick the mode, because the mode decides whether the rank list on a card matters. Agree the site setup before match 1.',
     team: 'A stack fill is one order that hires several players at once, so a part-full party becomes a real five. Count the seats you actually need, because every seat is priced on its own. Name the jobs, because a five wants a hard breach, a drone, an anchor and a roamer covered. A trio short 2 players books 2 seats.',
     coaching:
-      'Let the problem pick the format. A player who loses the same site every match books the map hour instead of a fourth Ranked queue. Screen share runs on Discord, and no lesson from Duoly promises a rank, which the Player Protection rules from Ubisoft prohibit outright.',
+      'Let the problem pick the format. A player who loses the same site every match books the map lesson instead of a fourth Ranked queue. Screen share runs on Discord, and no lesson from Duoly promises a rank, which the Player Protection rules from Ubisoft prohibit outright.',
   },
   steps: {
     heading: 'How does booking a Siege duo work?',
@@ -96,7 +96,7 @@ export const rainbowSixSiege: HubPageCopy = {
         goal: 'One map ruining your rank?',
         service: 'maps',
         answer:
-          'Map and Callouts is one hour with a Champion coach for {{p_maps}}, room by room.',
+          'Map and Callouts is one game of coaching with a Champion coach for {{p_maps}}, room by room.',
       },
     ],
   },

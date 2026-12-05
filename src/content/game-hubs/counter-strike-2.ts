@@ -4,7 +4,7 @@ export const counterStrike2: HubPageCopy = {
   gameSlug: 'counter-strike-2',
   title: 'CS2 Coaching and LFG: Premier and FACEIT Duos | Duoly',
   description:
-    'Book Counter-Strike 2 coaching, a Premier duo or a FACEIT stack on Duoly, {{from_lower}}. Compare Premier, Wingman and retake prices.',
+    'Book Counter-Strike 2 coaching, a Premier duo or a FACEIT stack on Duoly, {{from_lower}}. Compare Premier, Wingman, retake and coaching prices.',
   eyebrow: 'Counter-Strike 2 teammates',
   h1: 'CS2 coaching and LFG: find a Premier or FACEIT duo',
   lead: 'Free LFG servers and Discord channels are fine for a casual five. Duoly books a reviewed Premier or FACEIT teammate for your next matches, fills a stack and sells demo review when you want to learn.',
@@ -25,7 +25,7 @@ export const counterStrike2: HubPageCopy = {
     'After the team finder page? It compares Premier, FACEIT, Wingman and retake servers, with a map pool checklist.',
   format: {
     heading: 'What can you book for Counter-Strike 2 on Duoly?',
-    text: 'A Counter-Strike 2 booking on Duoly is one of three things: a teammate who queues with you, a stack fill for the seats you are missing, or coaching by the hour. Duo Plus brings a Premier 15,000+ teammate, Duo Pro a Premier 20,000+ caller and FACEIT Duo a Level 10 player for the third-party ladder. Share your region and rating in the order chat first.',
+    text: 'A Counter-Strike 2 booking on Duoly is one of three things: a teammate who queues with you, a stack fill for the seats you are missing, or coaching by the game. Duo Plus brings a Premier 15,000+ teammate, Duo Pro a Premier 20,000+ caller and FACEIT Duo a Level 10 player for the third-party ladder. Share your region and rating in the order chat first.',
   },
   services: {
     duo1: 'Premier or Competitive with a 15,000+ teammate who trades you and throws the right utility.',
@@ -47,8 +47,8 @@ export const counterStrike2: HubPageCopy = {
       'A FACEIT stack of Level 8+ players who communicate and play for the round win.',
     learn:
       'One live Premier match with a FACEIT Level 10 coach explaining every decision.',
-    demo: 'One hour on your demo: positioning, crosshair placement and mid-round decisions.',
-    util: 'One hour of smokes, flashes and molotovs for your map pool, with reusable lineups.',
+    demo: 'One lesson on your demo: positioning, crosshair placement and mid-round decisions.',
+    util: 'One lesson of smokes, flashes and molotovs for your map pool, with reusable lineups.',
   },
   intros: {
     teammate:
@@ -99,7 +99,7 @@ export const counterStrike2: HubPageCopy = {
         goal: 'Keep losing the same mid-round?',
         service: 'demo',
         answer:
-          'Demo Review is one hour with a FACEIT Level 10 coach for {{p_demo}}, ending with clear fixes.',
+          'Demo Review is one game of coaching with a FACEIT Level 10 coach for {{p_demo}}, ending with clear fixes.',
       },
     ],
   },

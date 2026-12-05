@@ -39,7 +39,8 @@ describe('self-contained SEO answers use checkout prices', () => {
         const offers = seoOffers(game, 'training', context);
         const answer = pricesAnswer(game, offers, true);
         expect(answer).not.toMatch(/0%|We found|checked on|EUR \d|USD \d/);
-        expect(answer).toMatch(/hourly|by the hour|an hour/);
+        expect(answer).toMatch(/per game|one game/);
+        expect(answer).not.toMatch(/hourly|by the hour|an hour/);
         for (const offer of offers) {
           const quote = calculateQuote(offer.selection, context);
           const price = `${quote.customer.currency} ${quote.customer.amountMinor / 100} per ${quote.unit}`;

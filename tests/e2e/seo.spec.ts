@@ -20,6 +20,7 @@ const pages = [
   '/compare/queueup',
   '/compare/tapin',
   '/compare/fiverr',
+  '/compare/duoly-vs-e-pal',
   '/get-paid-to-play-games',
   // The two all-games directories. They render no price grid of their own, so
   // they only reach the shared copy and structured-data checks below.

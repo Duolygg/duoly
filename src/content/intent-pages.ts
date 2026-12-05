@@ -200,7 +200,7 @@ export const intentPages: IntentPage[] = [
       ],
       [
         'Is a duo the same as Hero Coaching?',
-        'No. A duo is shared playing time, and Hero Coaching is a focused hourly lesson on abilities and positioning.',
+        'No. A duo is shared playing time, and Hero Coaching is a focused lesson, priced per game, on abilities and positioning.',
       ],
     ],
     closing:
@@ -982,7 +982,7 @@ export const intentPages: IntentPage[] = [
       ],
       [
         'Is a duo session the same as CS2 coaching?',
-        'No: a duo is shared playing time at {{cs2Pro}} per game at a 10,000 to 14,999 rating, with {{pct5}} off 5. Demo Review and Utility and Lineups are the hourly lessons on the coaching page.',
+        'No: a duo is shared playing time at {{cs2Pro}} per game at a 10,000 to 14,999 rating, with {{pct5}} off 5. Demo Review and Utility and Lineups are the focused lessons on the coaching page, priced per game.',
       ],
       [
         'How do I find free CS2 teammates?',
@@ -1091,7 +1091,7 @@ export const intentPages: IntentPage[] = [
       ],
       [
         'Can I learn aerials in a duo session?',
-        'A partner explains each touch as you play. Mechanics Training is the separate hourly lesson with training packs on the Rocket League coaching page.',
+        'A partner explains each touch as you play. Mechanics Training is the separate lesson, priced per game, with training packs on the Rocket League coaching page.',
       ],
       [
         'How do I find a free Rocket League duo?',
@@ -1264,7 +1264,7 @@ export const intentPages: IntentPage[] = [
         heading: 'How does a Minecraft PvP duo actually practice?',
         paragraphs: [
           'A PvP duo is 2 players drilling one situation until the habit changes, rather than queueing random games. Pick the situation: a Bedwars rush, a bed defence, a SkyWars mid fight or a Duels combo. Play the same scenario several times in the hour and let your partner name what went wrong after each one, which is the part a random teammate never does. Bridging speed, block placement and rod timing all improve faster with somebody watching the same thing.',
-          'A pair can replay a four-team Bedwars rush 6 times in an hour and change one thing each time: the bridge angle, the block choice, then the retreat. A booking is shared playing time. PvP Coaching and Bedwars Coaching are the separate hourly lessons, and both run over screen share.',
+          'A pair can replay a four-team Bedwars rush 6 times in an hour and change one thing each time: the bridge angle, the block choice, then the retreat. A booking is shared playing time. PvP Coaching and Bedwars Coaching are the separate lessons, priced per game, and both run over screen share.',
         ],
       },
       {
@@ -1367,7 +1367,7 @@ export const intentPages: IntentPage[] = [
         heading: 'How much does an ARC Raiders duo cost?',
         paragraphs: [
           'Every ARC Raiders service on Duoly is a flat hourly price, because the game has no ladder to price against. Learn the Maps is {{arcLearn}} per hour, Duo Plus is {{arcPlus}} with an experienced raider, Duo Pro is {{arcPro}} with a Veteran and Duo Apex is {{arcTop}} with an elite raider. We read every number, and the line under the price cards carries the exact date.',
-          'Bundles cut the total on the main service. Prices in US dollars follow the daily rate from the European Central Bank plus 1%, so the dollar figure moves a little day to day. ARC Raiders coaching has separate prices: PvP and Extraction is the hourly lesson.',
+          'Bundles cut the total on the main service. Prices in US dollars follow the daily rate from the European Central Bank plus 1%, so the dollar figure moves a little day to day. ARC Raiders coaching has separate prices: PvP and Extraction is the lesson, priced per game.',
         ],
       },
     ],
@@ -1403,7 +1403,7 @@ export const intentPages: IntentPage[] = [
       ],
       [
         'Is a duo hour the same as ARC Raiders coaching?',
-        'No: a duo hour is shared raiding time. PvP and Extraction is the hourly lesson on fights, third parties and clean extractions.',
+        'No: a duo hour is shared raiding time. PvP and Extraction is the lesson, priced per game, on fights, third parties and clean extractions.',
       ],
       [
         'How do I find free ARC Raiders teammates?',
@@ -1507,7 +1507,7 @@ export const intentPages: IntentPage[] = [
       ],
       [
         'Is a duo the same as Deadlock coaching?',
-        'No: a duo is shared playing time at {{dlPro}} per match at Emissary, with {{pct3}} off 3 matches and {{pct5}} off 5. Macro and Souls is the separate hourly lesson.',
+        'No: a duo is shared playing time at {{dlPro}} per match at Emissary, with {{pct3}} off 3 matches and {{pct5}} off 5. Macro and Souls is the separate lesson, priced per game.',
       ],
       [
         'How do I find free Deadlock teammates?',

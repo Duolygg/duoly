@@ -1,0 +1,300 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { articlePageSchema } from '../../server/seo/official';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+import CompareTable from '../../components/seo/CompareTable.astro';
+import Faq from '../../components/seo/Faq.astro';
+import '../../components/seo/seo.css';
+import '../../components/seo/compare.css';
+import { gameBySlug } from '../../site/games';
+import { pageViewer } from '../../site/viewer';
+import { hubChips, serializeJsonLd } from '../../site/seo';
+import { faqSchema } from '../../server/seo/offers';
+import { FREE_REROLLS, REROLL_MINUTES } from '../../server/seo/booking';
+import { AUTO_CANCEL_MINUTES } from '../../server/seo/fees';
+import { SHARE_PERCENT } from '../../server/seo/teammate-facts';
+import {
+  EPAL_VS_CHECKED,
+  EPAL_VS_CHECKED_LABEL as CHECKED,
+  EPAL_VS_PATH as path,
+  EPAL_VS_PUBLISHED,
+  epalVsExample,
+  epalVsFaq,
+  epalVsPairs,
+  epalVsRows,
+  epalVsSources,
+} from '../../content/epal-vs-duoly';
+
+const { viewer, csrf } = await pageViewer(Astro);
+const game = gameBySlug('league-of-legends')!;
+// Additive related links, so the hubs this page names keep editorial inbound links.
+const HUB_LINKS = hubChips(['league-of-legends', 'valorant', 'fortnite']);
+const title = 'Duoly vs E-Pal: Prices, Fees and Refunds | Duoly';
+const description =
+  'Duoly vs E-Pal from epal.gg pages read in December 2026: who sets the price, Buff top-up fees, picking a player, social sessions, disputes and refunds.';
+const { price } = epalVsExample;
+const webPage = articlePageSchema(
+  path,
+  'Duoly vs E-Pal',
+  title,
+  description,
+  EPAL_VS_PUBLISHED,
+  EPAL_VS_CHECKED,
+  Astro.site!,
+);
+---
+
+<SiteLayout
+  title={title}
+  description={description}
+  indexing="index, follow"
+  viewer={viewer}
+  csrf={csrf}
+>
+  <article class="seo-page cmp-page" data-compare-page>
+    <Breadcrumbs
+      items={[
+        { name: 'Home', path: '/' },
+        { name: 'Duoly vs E-Pal', path },
+      ]}
+    />
+    <section class="cmp-hero">
+      <div>
+        <span class="eyebrow">Platform comparison</span>
+        <h1>Duoly vs E-Pal</h1>
+        <p class="lead">
+          E-Pal and Duoly both put another player on voice with you, for a
+          ranked game or just for company. They work in opposite ways. On E-Pal
+          you browse profiles, pick a person and pay in Buff at the price that
+          ePal sets. On Duoly you pick a game, a service and your rank, pay one
+          listed price, and the first verified teammate to accept joins you. On
+          Duoly, {epalVsExample.title} at Gold rank costs {price} per{' '}
+          {epalVsExample.unit}.
+        </p>
+        <div class="cmp-actions">
+          <a class="cta" href={epalVsExample.href}>
+            Book a {price} duo game
+          </a>
+          <a class="cta-ghost" href="#table-h">
+            See the comparison
+          </a>
+        </div>
+        <div class="cmp-checked">
+          E-Pal pages last checked {CHECKED}. Published by Duoly.
+        </div>
+      </div>
+      <div class="cmp-hero-card">
+        <img
+          src={game.img}
+          alt="League of Legends game art"
+          width="96"
+          height="96"
+          loading="eager"
+        />
+        <div>
+          <div class="cmp-label">Example Duoly price</div>
+          <div class="cmp-big">{price}</div>
+          <div class="cmp-sub">
+            {epalVsExample.title}, 1 {epalVsExample.unit}, Master+ teammate,
+            Gold rank
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cmp-answer" aria-label="Short answer">
+      <p>
+        <strong>Short answer:</strong> E-Pal wins on choice: more games and
+        social services, a named person you pick yourself, ratings to read first
+        and a free first order on many listings. Duoly wins on a known total:
+        one fixed price per game, service and rank, paid once with nothing added
+        on top, and free re-rolls if the match is not right.
+      </p>
+    </section>
+
+    <section aria-labelledby="well-h">
+      <h2 id="well-h">What does E-Pal do well?</h2>
+      <p>
+        E-Pal is built around choice. Its homepage counts 100+ games and
+        lifestyle services, from ranked play to chat, karaoke and watching films
+        together, and says over 1,000,000 users have tried them. You read an
+        ePal's profile, ratings and reviews before you pay, and many listings
+        offer the first order free, so trying someone new costs little.
+      </p>
+      <p>
+        It also has rules in writing. Staff review every service application,
+        usually within 2 to 3 business days, the terms require every user to be
+        18 or over, and a paid order can be disputed within 72 hours after the
+        ePal accepts it. Duoly is new and has no review history of its own yet,
+        so if picking a proven person matters most to you, E-Pal has the edge.
+      </p>
+    </section>
+
+    <section aria-labelledby="table-h">
+      <h2 id="table-h">How do Duoly and E-Pal compare side by side?</h2>
+      <p>
+        The table below marks E-Pal ahead wherever it is ahead, including
+        picking a named person, ratings, its user base and free first orders. A
+        neutral dot marks a different model or a plain fact, and Not stated
+        means the E-Pal pages we read do not cover it. Each E-Pal cell links to
+        the page its fact came from.
+      </p>
+      <CompareTable
+        rival="E-Pal"
+        rows={epalVsRows}
+        sources={epalVsSources}
+        sourceId="epal-vs-source"
+        checked={EPAL_VS_CHECKED}
+      />
+    </section>
+
+    <section aria-labelledby="price-h">
+      <h2 id="price-h">What does a session cost on each?</h2>
+      <p>
+        E-Pal has no single price list, because each ePal sets their own. The
+        homepage listings we read ran from 2.00 to 3.00 Buff, and 1 Buff is
+        worth 1 USD. Duoly prices come from the live checkout in euro, and the
+        ranked one is quoted at Gold.
+      </p>
+      <div class="cmp-table-wrap">
+        <table class="cmp-table">
+          <caption class="sr-only">Sessions on Duoly and E-Pal</caption>
+          <thead>
+            <tr>
+              <th scope="col">Session</th>
+              <th scope="col">Duoly</th>
+              <th scope="col">E-Pal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {epalVsPairs.map((pair) => (
+              <tr>
+                <th scope="row">{pair.session}</th>
+                <td>
+                  {pair.duoly}: <strong>{pair.duolyPrice}</strong>
+                </td>
+                <td>
+                  {pair.epal}: <strong>{pair.epalPrice}</strong>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        A cheap ePal listing can cost less than a Duoly game, so E-Pal can win
+        on price if you find the right person. Add the fees before you compare:
+        every Buff top-up carries a 10% service fee, plus a 3% to 4.5% web
+        wallet fee or a 15% to 30% fee in the app, and Buff you buy cannot be
+        withdrawn. On Duoly the listed price is the charge, and a USD total uses
+        the daily European Central Bank rate plus 1%.
+      </p>
+    </section>
+
+    <section aria-labelledby="pay-h">
+      <h2 id="pay-h">How do payment, disputes and refunds work?</h2>
+      <p>
+        Duoly takes one payment when the order is queued, through Stripe in EUR
+        or USD. You can cancel free until a teammate accepts, and an order
+        nobody accepts within {AUTO_CANCEL_MINUTES} minutes cancels and refunds
+        itself. After a teammate accepts, you get {FREE_REROLLS} free re-rolls
+        in the first {REROLL_MINUTES} minutes. If a session goes wrong, a person
+        reviews your report, and refunds land in your Duoly balance or go back
+        to your card on request, as the <a href="/terms">Duoly terms</a> set
+        out. A teammate keeps {SHARE_PERCENT}% of each flat-priced game or hour.
+      </p>
+      <p>
+        On E-Pal you top up Buff first and pay the ePal from it. A paid order
+        can be disputed within 72 hours after the ePal accepts, and the outcome
+        can be a full refund, a partial one or none, paid back to your E-Pal
+        account. Free orders cannot be disputed. The dispute page also asks you
+        to keep evidence and says staff cannot verify identities on outside
+        platforms such as Discord, so confirm who you are talking to in E-Pal
+        chat before you order.
+      </p>
+    </section>
+
+    <section aria-labelledby="fit-h">
+      <h2 id="fit-h">Which one fits you?</h2>
+      <div class="cmp-two">
+        <div class="cmp-card">
+          <div class="cmp-card-title">Choose E-Pal if</div>
+          <ul class="checklist">
+            <li>You want to pick a specific person from their profile.</li>
+            <li>You want to read ratings and reviews before you pay.</li>
+            <li>You want to try someone with a free first order.</li>
+            <li>Your game or activity is on E-Pal but not on Duoly.</li>
+          </ul>
+        </div>
+        <div class="cmp-card cmp-duoly">
+          <div class="cmp-card-title">Choose Duoly if</div>
+          <ul class="checklist">
+            <li>You want one fixed price per game, service and rank.</li>
+            <li>You want nothing added on top and no currency to buy first.</li>
+            <li>You want free re-rolls if the first match is not right.</li>
+            <li>
+              You want coaching at one price per game in every coached game.
+            </li>
+          </ul>
+          <a class="btn-sm" href={epalVsExample.href}>
+            Book a League of Legends duo
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <Faq heading="Questions about Duoly and E-Pal" items={epalVsFaq} />
+
+    <section aria-labelledby="sources-h">
+      <h2 id="sources-h">Where do these facts come from?</h2>
+      <p>
+        Every E-Pal fact here comes from {epalVsSources.length} public E-Pal
+        pages, read on {CHECKED} and listed below. Nothing comes from
+        third-party reviews or directories. Duoly facts come from the{' '}
+        <a href="/terms">Duoly terms</a>, the{' '}
+        <a href="/trust-and-safety">trust and safety page</a> and the live price
+        list, so the prices above always match checkout. Duoly publishes this
+        comparison, so it is not independent. E-Pal is a trademark of its owner
+        and is named here for comparison only. Prices and policies change, so
+        open the source pages before you book.
+      </p>
+      <ol class="cmp-sources">
+        {epalVsSources.map((source, index) => (
+          <li id={`epal-vs-source-${index}`}>
+            <a href={source.url} rel="nofollow noopener">
+              {source.title}
+            </a>{' '}
+            <span class="cmp-sub">(accessed {source.accessed})</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <nav class="related" aria-label="Related pages">
+      <h2>Related Duoly pages</h2>
+      <div class="chips">
+        <a href="/compare/e-pal">More E-Pal alternatives</a>
+        <a href="/pricing">Duoly prices</a>
+        <a href="/fees-and-refunds">Fees and refunds</a>
+        <a href="/trust-and-safety">Trust and safety</a>
+        <a href="/e-girls">Gamer Girls on Duoly</a>
+        <a href="/compare/tapin">Duoly compared with Tapin</a>
+        <a href="/compare/fiverr">Duoly compared with Fiverr</a>
+        {HUB_LINKS.map((hub) => (
+          <a href={hub.path}>{hub.name} teammates and prices</a>
+        ))}
+        <a href="/blog">All Duoly guides</a>
+      </div>
+    </nav>
+  </article>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={serializeJsonLd(webPage)}
+  />
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={serializeJsonLd(faqSchema(epalVsFaq, path, Astro.site!))}
+  />
+</SiteLayout>

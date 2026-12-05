@@ -97,7 +97,14 @@ it.each([1, 2])(
   async (quantity) => {
     const result = await callTool(
       'get_quote',
-      { game: 'val', service: 'vod', server: 'EU', quantity, currency: 'EUR' },
+      // Zero Build is a flat hourly service; coaching is per game since 2026-12-05.
+      {
+        game: 'fn',
+        service: 'zb',
+        server: 'Europe',
+        quantity,
+        currency: 'EUR',
+      },
       { fx },
     );
     expect(result.content[0]!.text).toContain(

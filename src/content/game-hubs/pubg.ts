@@ -4,7 +4,7 @@ export const pubg: HubPageCopy = {
   gameSlug: 'pubg',
   title: 'PUBG Teammates: Ranked Squads and Coaching | Duoly',
   description:
-    'Book a PUBG: Battlegrounds teammate for Ranked, a squad fill or recoil coaching on Duoly, {{from_lower}}. Compare Ranked and Duos prices.',
+    'Book a PUBG: Battlegrounds teammate for Ranked, a squad fill or coaching on Duoly, {{from_lower}}. Compare Ranked and Duos prices.',
   eyebrow: 'PUBG teammates',
   h1: 'PUBG teammates for Ranked, Duos and squads',
   lead: 'Discord LFG channels work for finding a regular squad. Duoly books a reviewed Diamond or Master player for your next hour of Ranked, fills your squad and sells recoil and positioning coaching.',
@@ -23,7 +23,7 @@ export const pubg: HubPageCopy = {
   ],
   format: {
     heading: 'What can you book for PUBG on Duoly?',
-    text: 'Duoly sells three things for PUBG: Battlegrounds: one teammate who joins your squad on your own account, a Squad Fill for the seats you are missing, and coaching. Everything is booked by the hour, because a match ends whenever you die or win. Duo Plus brings a Diamond+ player who calls the drop, Duo Pro a Master player who reads the zone, and Normal Duos a Master partner for the two-player mode. Name your perspective first.',
+    text: 'Duoly sells three things for PUBG: Battlegrounds: one teammate who joins your squad on your own account, a Squad Fill for the seats you are missing, and coaching. Teammate time is booked by the hour, because a match ends whenever you die or win, while coaching is priced per game. Duo Plus brings a Diamond+ player who calls the drop, Duo Pro a Master player who reads the zone, and Normal Duos a Master partner for the two-player mode. Name your perspective first.',
   },
   services: {
     duo1: 'An hour of Ranked with a Diamond player who calls drops and rotations.',
@@ -40,9 +40,9 @@ export const pubg: HubPageCopy = {
     squad:
       'Fill your squad with Master players who call rotations and trade properly.',
     learn:
-      'One live hour of Ranked with a Master coach explaining every decision.',
+      'One live game of Ranked with a Master coach explaining every decision.',
     spray:
-      'One hour on spray control, attachments and where to stand in every circle.',
+      'One lesson on spray control, attachments and where to stand in every circle.',
   },
   intros: {
     teammate:
@@ -93,7 +93,7 @@ export const pubg: HubPageCopy = {
         goal: 'Losing every long range fight?',
         service: 'spray',
         answer:
-          'Recoil and Positioning is one hour with a Master coach, at {{p_spray}}.',
+          'Recoil and Positioning is one game of coaching with a Master coach, at {{p_spray}}.',
       },
     ],
   },

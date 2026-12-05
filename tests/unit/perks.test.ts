@@ -21,7 +21,7 @@ const MIGRATION = readFileSync(
 const ORDER = '00000000-0000-4000-8000-0000000000aa';
 
 describe('freeCoachingFits', () => {
-  it('accepts one hour of a training service', () => {
+  it('accepts one game of a training service', () => {
     expect(
       freeCoachingFits({ gameId: 'lol', serviceId: 'vod', units: 1 }),
     ).toBe(true);
@@ -77,7 +77,8 @@ describe('freeCoachingRefusal', () => {
     );
     expect(copy[0]).toMatch(/Platinum/);
     expect(copy[1]).toMatch(/already used/);
-    expect(copy[2]).toMatch(/1 hour or 1 game/);
+    expect(copy[2]).toMatch(/1 game/);
+    expect(copy[2]).not.toMatch(/hour/);
     expect(copy[3]).toBe(copy[0]);
     for (const text of copy) expect(text).not.toMatch(/[\u2013\u2014&]/);
   });

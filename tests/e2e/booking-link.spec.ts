@@ -82,8 +82,8 @@ test('invalid booking values preserve the service defaults and clear only bookin
     '/?game=val&service=duo2&rank=gold&region=eu&qty=2.5&agent=chatgpt',
   );
   await expect(page).toHaveURL('/?agent=chatgpt');
-  await expect(page.locator('.dl-bar')).toContainText('Duo Pro · 1 game');
-  await expect(page.locator('.dl-bar')).toContainText('from Platinum');
+  await expect(page.locator('.dl-bar')).toContainText('Duo Pro · 5 games');
+  await expect(page.locator('.dl-bar')).toContainText('from Gold');
   await expect(page.locator('.dl-bar-total')).toHaveText(defaultTotal);
   await page.locator('.dl-bar-cta').dispatchEvent('click');
   await expect(page.locator('[aria-labelledby="qc-server-l"]')).toContainText(
@@ -96,8 +96,8 @@ test('out-of-range booking quantity is ignored without changing the service', as
 }) => {
   await page.goto('/?game=val&service=duo2&qty=999');
   await expect(page).toHaveURL('/');
-  await expect(page.locator('.dl-bar')).toContainText('Duo Pro · 1 game');
+  await expect(page.locator('.dl-bar')).toContainText('Duo Pro · 5 games');
   await page.goto('/?game=val&service=vod&qty=999');
   await expect(page).toHaveURL('/');
-  await expect(page.locator('.dl-bar')).toContainText('VOD Review · 1 hour');
+  await expect(page.locator('.dl-bar')).toContainText('VOD Review · 5 games');
 });

@@ -25,7 +25,7 @@ export const minecraft: HubPageCopy = {
     'After the LFG page? It covers Bedwars and SkyWars practice, SMP sessions and the Java or Bedrock choice.',
   format: {
     heading: 'What can you book for Minecraft on Duoly?',
-    text: 'A Minecraft booking on Duoly is a single reviewed teammate, a Server Squad or a coaching hour. The servers page from Mojang describes community servers setting their own rules, read, so a server rank is the only rank anybody here can gate on. Name the server and edition first.',
+    text: 'A Minecraft booking on Duoly is a single reviewed teammate, a Server Squad or a coaching game. The servers page from Mojang describes community servers setting their own rules, read, so a server rank is the only rank anybody here can gate on. Name the server and edition first.',
   },
   services: {
     duo1: 'An hour of PvP on the server and mode you pick: Bedwars, SkyWars, Duels or UHC.',
@@ -45,8 +45,8 @@ export const minecraft: HubPageCopy = {
       'A verified Gamer Girl watches your Discord stream and keeps the mood up after a loss.',
     squad:
       'We fill your team for Bedwars fours, SkyWars teams, Hunger Games or UHC events.',
-    pvp: 'One hour of aim, combos, strafing, rod and bow play, drilled in practice duels.',
-    bw: 'One hour of rush timing, bridging, bed defence and endgame clutches in real games.',
+    pvp: 'One lesson of aim, combos, strafing, rod and bow play, drilled in practice duels.',
+    bw: 'One lesson of rush timing, bridging, bed defence and endgame clutches in real games.',
   },
   intros: {
     teammate:
@@ -97,7 +97,7 @@ export const minecraft: HubPageCopy = {
         goal: 'Want to be taught properly?',
         service: 'bw',
         answer:
-          'Bedwars Coaching is one hour on rush timing, bridging and bed defence, for {{p_bw}}.',
+          'Bedwars Coaching is one game of coaching on rush timing, bridging and bed defence, for {{p_bw}}.',
       },
     ],
   },

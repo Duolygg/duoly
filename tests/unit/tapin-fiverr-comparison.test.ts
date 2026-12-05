@@ -54,9 +54,9 @@ describe('the Tapin and Fiverr comparisons', () => {
     expect(tapinExample.price).toBe(
       formatPrice(duo.customer.amountMinor, 'EUR'),
     );
-    // The lesson example is the flat coaching hour every coached game shares.
+    // The lesson example is the flat coaching game every coached game shares.
     expect(fiverrExample.price).toBe(COACHING_PRICE);
-    expect(fiverrExample.unit).toBe('hour');
+    expect(fiverrExample.unit).toBe('game');
     // Every Duoly cell in the League of Legends price pairs is engine output.
     for (const pair of tapinPairs) {
       expect(pair.duolyPrice).toMatch(/^€\d+\.\d{2} per (game|hour)$/);
@@ -176,7 +176,7 @@ describe('the Tapin and Fiverr comparisons', () => {
     for (const [path] of PAGES) {
       expect(COMPARE_PATHS).toContain(path);
       expect(INDEXABLE_PATHS).toContain(path);
-      expect(CONTENT_UPDATED[path]).toBe('2026-12-02');
+      expect(CONTENT_UPDATED[path]).toBe('2026-12-05');
       expect(CONTENT_SOURCES[path]).toBeDefined();
       expect(llms).toContain(path);
     }

@@ -8,8 +8,8 @@ import {
   BUNDLE_SIZES,
   CATALOG_PRICES_UPDATED,
   CATALOG_PRICES_UPDATED_LABEL,
-  COACHING_HOUR,
-  FIVE_COACHING_HOURS,
+  COACHING_GAME,
+  FIVE_COACHING_GAMES,
   FIVE_GAMES,
   MAX_QUANTITY,
   PRICE_EXAMPLES,
@@ -76,8 +76,8 @@ describe('the price examples on /fees-and-refunds', () => {
     [SINGLE_GAME, 'lol', 'duo2', 1, 'Gold', false],
     [FIVE_GAMES, 'lol', 'duo2', MAX_QUANTITY, 'Gold', false],
     [TEN_GAME_BUNDLE, 'lol', 'duo2', 10, 'Gold', true],
-    [COACHING_HOUR, 'val', 'vod', 1, undefined, false],
-    [FIVE_COACHING_HOURS, 'val', 'vod', MAX_QUANTITY, undefined, false],
+    [COACHING_GAME, 'val', 'vod', 1, undefined, false],
+    [FIVE_COACHING_GAMES, 'val', 'vod', MAX_QUANTITY, undefined, false],
   ];
 
   it('covers exactly the rows the page renders', () => {
@@ -122,9 +122,9 @@ describe('the price examples on /fees-and-refunds', () => {
   );
 
   it('keeps coaching out of every quantity discount', () => {
-    expect(COACHING_HOUR.discountPercent).toBe(0);
-    expect(FIVE_COACHING_HOURS.discountPercent).toBe(0);
-    expect(FIVE_COACHING_HOURS.saved).toBe('€0.00');
+    expect(COACHING_GAME.discountPercent).toBe(0);
+    expect(FIVE_COACHING_GAMES.discountPercent).toBe(0);
+    expect(FIVE_COACHING_GAMES.saved).toBe('€0.00');
     // Five hours cost five times one hour, which is what the page claims.
     expect(quote('val', 'vod', MAX_QUANTITY).customer.amountMinor).toBe(
       quote('val', 'vod', 1).customer.amountMinor * MAX_QUANTITY,

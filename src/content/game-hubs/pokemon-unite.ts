@@ -4,10 +4,10 @@ export const pokemonUnite: HubPageCopy = {
   gameSlug: 'pokemon-unite',
   title: 'Pokemon Unite LFG: Squads and Coaching | Duoly',
   description:
-    'Book a Pokémon Unite squad, a lane partner or draft coaching on Duoly, {{from_lower}}. Compare Ranked and Quick Battle prices.',
+    'Book a Pokémon Unite squad, a lane partner or draft coaching on Duoly, {{from_lower}}. Compare Ranked, Quick Battle and coaching lesson prices.',
   eyebrow: 'Pokémon Unite teammates',
   h1: 'Pokémon Unite LFG: find players for Ranked games',
-  lead: 'Free LFG Discords work for finding a lane partner. Duoly books a reviewed Ultra, Master or Legend teammate for Ranked, fills a full five and sells draft and macro coaching by the hour.',
+  lead: 'Free LFG Discords work for finding a lane partner. Duoly books a reviewed Ultra, Master or Legend teammate for Ranked, fills a full five and sells draft and macro coaching by the game.',
   cta: 'Book a Pokémon Unite teammate',
   facts: [
     'Ultra+ to Legend teammates',
@@ -25,7 +25,7 @@ export const pokemonUnite: HubPageCopy = {
     'After the one-teammate page? It covers lane pairings, objective calls and an example ranked plan in detail.',
   format: {
     heading: 'What can you book for Pokémon Unite on Duoly?',
-    text: 'A Pokémon Unite booking on Duoly is a single reviewed teammate, a Full Squad fill or a coaching hour. The Ranked tiers are Duo Plus with an Ultra+ teammate, Duo Pro with a Master player who plans Drednaw, Rotom and Zapdos, and Duo Apex with a Legend player. Name your lane first.',
+    text: 'A Pokémon Unite booking on Duoly is a single reviewed teammate, a Full Squad fill or a coaching game. The Ranked tiers are Duo Plus with an Ultra+ teammate, Duo Pro with a Master player who plans Drednaw, Rotom and Zapdos, and Duo Apex with a Legend player. Name your lane first.',
   },
   services: {
     duo1: 'Ranked with an Ultra player who plays the lane next to yours and calls objectives.',
@@ -44,14 +44,14 @@ export const pokemonUnite: HubPageCopy = {
     learn:
       'One live Ranked match with a Master coach explaining every decision out loud.',
     draft:
-      'One hour on picks that work together, objective timing and when to rotate.',
+      'One lesson on picks that work together, objective timing and when to rotate.',
   },
   intros: {
     teammate:
       'Teammate prices are per game, and Ranked follows your own rank, so a higher lobby costs more than a lower one. Standard and Quick Battle holds one price for everybody, and so do the Gamer Girl sessions, because neither moves your rank. Pick the mode, because the mode decides whether the rank list on a card matters. Agree the lane pairing before game 1.',
     team: 'A Full Squad is one order that hires several players at once, so a part-full group becomes a complete five. Count the seats you actually need, because every seat is priced on its own: a duo short 3 players books 3 seats. Name the roles, because the five wants an Attacker, a Defender, a Supporter and somebody on the central area. Ask for a Defender and a Supporter.',
     coaching:
-      'Let the problem pick the format. A player who loses every Zapdos fight books the macro hour instead of a fourth Ranked game. Screen share runs on Discord, and no lesson from Duoly promises a rank.',
+      'Let the problem pick the format. A player who loses every Zapdos fight books the macro lesson instead of a fourth Ranked game. Screen share runs on Discord, and no lesson from Duoly promises a rank.',
   },
   steps: {
     heading: 'How does booking a Pokémon Unite teammate work?',
@@ -95,7 +95,7 @@ export const pokemonUnite: HubPageCopy = {
         goal: 'Objectives always going wrong?',
         service: 'draft',
         answer:
-          'Draft and Macro is one hour with a Master coach for {{p_draft}}.',
+          'Draft and Macro is one game of coaching with a Master coach for {{p_draft}}.',
       },
     ],
   },

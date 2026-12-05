@@ -72,9 +72,9 @@ describe('the November 2026 guides and comparisons', () => {
       expect(example.price).toBe(
         formatPrice(quote.customer.amountMinor, 'EUR'),
       );
-      // Both pages call the example an hour, so the service has to be sold by
-      // the hour rather than per game.
-      expect(example.unit).toBe('hour');
+      // Both pages print the example's unit, and coaching is sold per game
+      // everywhere since 2026-12-05.
+      expect(example.unit).toBe('game');
       const offer = seoOffers(selection.gameId, 'training', EUR).find(
         (each) => each.id === selection.serviceId,
       )!;

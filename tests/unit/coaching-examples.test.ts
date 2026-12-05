@@ -41,14 +41,12 @@ describe('coaching example pricing', () => {
           expect(example.steps).toHaveLength(4);
           expect(example.takeaways).toHaveLength(3);
           expect(sessionExamples[game]?.[offer.id]).toBe(example);
-          if (offer.unit === 'hour')
-            expect(example.steps.map((step) => step.at)).toEqual([
-              '0 min',
-              '10 min',
-              '30 min',
-              '50 min',
-            ]);
-          else expect(example.steps[0]?.at).toBe('Before');
+          // Every lesson is sold per game (2026-12-05), so no plan is timed
+          // in clock minutes: each one opens with what happens before it.
+          expect(offer.unit).toBe('game');
+          expect(example.steps[0]?.at).toBe('Before');
+          for (const step of example.steps)
+            expect(step.at).not.toMatch(/\bmin\b/);
           // The price lives in the price grid once; the example lead names
           // the format and a goal and does not restate it (1 December 2026).
           const price = `${quote.customer.currency} ${quote.customer.amountMinor / 100}`;

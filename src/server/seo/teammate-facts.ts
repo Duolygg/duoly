@@ -38,7 +38,7 @@ const quote = (
     { customerCurrency: 'EUR', eurToUsd: 1 },
   );
 
-/** 60%: one seat's teammate payout against the customer total on a flat-priced hour. */
+/** 60%: one seat's teammate payout against the customer total on a flat-priced game or hour. */
 export const SHARE_PERCENT = (() => {
   const flat = quote('val', 'vod', 1);
   return Math.round(
@@ -51,7 +51,7 @@ export const BUNDLE_PERCENTS = [3, 5, 10].map(
   (units) => quote('val', 'duo2', units, 'Gold', true).quantityDiscountPercent,
 );
 
-/** The flat coaching hour every coachable game shares. */
+/** The flat coaching game price every coachable game shares. */
 export const COACHING_PRICE = formatPrice(
   quote('val', 'vod', 1).customer.amountMinor,
   'EUR',

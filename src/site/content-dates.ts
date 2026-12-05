@@ -102,6 +102,11 @@ export const CONTENT_SOURCES: Record<string, string[]> = {
     'src/pages/compare/tapin.astro',
     'src/content/tapin-comparison.ts',
   ],
+  '/compare/duoly-vs-e-pal': [
+    'src/pages/compare/duoly-vs-e-pal.astro',
+    'src/content/epal-vs-duoly.ts',
+    'src/content/epal-comparison.ts',
+  ],
   '/compare/fiverr': [
     'src/pages/compare/fiverr.astro',
     'src/content/fiverr-comparison.ts',
@@ -524,3 +529,89 @@ for (const path of [
   '/compare/e-pal',
 ])
   CONTENT_UPDATED[path] = '2026-12-03';
+
+/**
+ * 5 December 2026: coaching is sold per game in every game (owner decision),
+ * no longer per hour. Every page whose own copy files said a lesson was an
+ * hour moved with it, so the date follows those files rather than a hand list
+ * of paths.
+ */
+const COACHING_PER_GAME_FILES = new Set([
+  'src/content/coaching-examples.ts',
+  'src/content/coaching-formats.ts',
+  'src/content/coaching.ts',
+  'src/content/fiverr-comparison.ts',
+  'src/content/game-hubs/apex-legends.ts',
+  'src/content/game-hubs/arc-raiders.ts',
+  'src/content/game-hubs/call-of-duty.ts',
+  'src/content/game-hubs/counter-strike-2.ts',
+  'src/content/game-hubs/deadlock.ts',
+  'src/content/game-hubs/dota-2.ts',
+  'src/content/game-hubs/ea-sports-fc-27.ts',
+  'src/content/game-hubs/fortnite.ts',
+  'src/content/game-hubs/league-of-legends.ts',
+  'src/content/game-hubs/marvel-rivals.ts',
+  'src/content/game-hubs/minecraft.ts',
+  'src/content/game-hubs/overwatch-2.ts',
+  'src/content/game-hubs/pokemon-unite.ts',
+  'src/content/game-hubs/pubg.ts',
+  'src/content/game-hubs/rainbow-six-siege.ts',
+  'src/content/game-hubs/rocket-league.ts',
+  'src/content/game-hubs/teamfight-tactics.ts',
+  'src/content/game-hubs/valorant.ts',
+  'src/content/game-hubs/wild-rift.ts',
+  'src/content/game-hubs/world-of-warcraft.ts',
+  'src/content/intent-pages.ts',
+  'src/content/metafy-comparison.ts',
+  'src/content/queueup-comparison.ts',
+  'src/content/tapin-comparison.ts',
+  'src/pages/about.astro',
+  'src/pages/ai.astro',
+  'src/pages/blog/[slug].astro',
+  'src/pages/blog/is-gaming-coaching-worth-it.astro',
+  'src/pages/coaching.astro',
+  'src/pages/compare/e-pal.astro',
+  'src/pages/compare/fiverr.astro',
+  'src/pages/compare/metafy.astro',
+  'src/pages/compare/queueup.astro',
+  'src/pages/compare/tapin.astro',
+  'src/pages/developers/mcp.astro',
+  'src/pages/fees-and-refunds.astro',
+  'src/pages/games/[game]/coaching.astro',
+  'src/pages/games/index.astro',
+  'src/pages/get-paid-to-play-games.astro',
+  'src/pages/how-it-works.astro',
+  'src/pages/pricing.astro',
+  'src/pages/reports/gaming-coaching-and-teammate-prices-2026.astro',
+  'src/pages/trust-and-safety.astro',
+  'src/server/seo/citable-answers.ts',
+  'src/server/seo/coaching-examples.ts',
+  'src/server/seo/fees.ts',
+  'src/server/seo/llms-full.ts',
+  'src/server/seo/llms.ts',
+  'src/server/seo/press.ts',
+  'src/server/seo/price-report.ts',
+  'src/server/seo/price-table.ts',
+  'src/server/seo/teammate-facts.ts',
+  'src/site/price-dates.ts',
+  'src/site/seo.ts',
+]);
+for (const [path, files] of Object.entries(CONTENT_SOURCES))
+  if (files.some((file) => COACHING_PER_GAME_FILES.has(file)))
+    CONTENT_UPDATED[path] = '2026-12-05';
+
+/**
+ * 5 December 2026: /compare/duoly-vs-e-pal went live, the one-on-one page
+ * beside the E-Pal alternatives list, and the pages that link it changed with
+ * it.
+ */
+for (const path of [
+  '/compare/duoly-vs-e-pal',
+  '/compare/e-pal',
+  '/compare/tapin',
+  '/compare/fiverr',
+  '/blog',
+  '/coaching',
+  '/find-gaming-buddies',
+])
+  CONTENT_UPDATED[path] = '2026-12-05';

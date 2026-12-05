@@ -66,6 +66,7 @@ export const COMPARE_PATHS = [
   '/compare/queueup',
   '/compare/tapin',
   '/compare/fiverr',
+  '/compare/duoly-vs-e-pal',
 ] as const;
 /** The two all-games directories: coaching and teammates, across every game. */
 export const COACHING_INDEX_PATH = '/coaching';
@@ -210,7 +211,7 @@ export const OFFICIAL_CHANNELS: { label: string; href: string }[] =
 export const BRAND_ALTERNATE_NAMES: string[] = ['duoly.gg'];
 /** One sentence about the company, for the Organization `description`. */
 export const ORGANIZATION_DESCRIPTION =
-  'Duoly books rank-verified gaming teammates and coaches by the hour for Valorant, League of Legends, Marvel Rivals and more.';
+  'Duoly books rank-verified gaming teammates and coaches by the game for Valorant, League of Legends, Marvel Rivals and more.';
 /**
  * The one Organization node. Every page that names Duoly as an author, a publisher or
  * a provider should use this so the logo, description and sameAs never drift apart.

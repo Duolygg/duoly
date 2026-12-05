@@ -46,8 +46,8 @@ const faq: [string, string][] = [
     'No, every teammate plays on a personal account and follows the game’s rules. Customers keep account control.',
   ],
   [
-    'How does a coaching hour pay compared with a short game?',
-    `Both pay ${share} of the price. A Valorant VOD Review costs ${COACHING_PRICE} per hour, while Skirmish 2v2 costs ${SHORT_GAME_PRICE} per game, so the hour pays more and takes longer.`,
+    'How does a coaching game pay compared with a short teammate game?',
+    `Both pay ${share} of the price. A Valorant VOD Review costs ${COACHING_PRICE} per game, while Skirmish 2v2 costs ${SHORT_GAME_PRICE} per game, so the lesson pays more and asks for review and feedback on top of the play.`,
   ],
   [
     'Which voice tool do teammates use?',
@@ -120,9 +120,9 @@ const path = '/get-paid-to-play-games';
         desk always shows the exact USD amount for each order.
       </p>
       <p>
-        Coaching is {COACHING_PRICE} an hour across all {COACHABLE_GAMES}{' '}
-        coachable games, so one completed hour pays a {share} share of that. A
-        per-game service and an hourly lesson are different units, so weigh the
+        Coaching is {COACHING_PRICE} per game across all {COACHABLE_GAMES}{' '}
+        coachable games, so one completed lesson pays a {share} share of that. A
+        lesson asks for explanation and feedback as well as play, so weigh the
         activity as well as the figure. Valorant Skirmish 2v2 is{' '}
         {SHORT_GAME_PRICE} per game, which suits a teammate queueing a lot of
         short games with Discord voice running all evening. Your dashboard shows
@@ -152,7 +152,7 @@ const path = '/get-paid-to-play-games';
       </p>
       <p>
         A weekly cycle has two consequences worth knowing. A session finished
-        late in the week clears in the next payout, so a coaching hour you run
+        late in the week clears in the next payout, so a coaching game you run
         on Sunday pays its {share} share in the following transfer. And the{' '}
         {share} share arrives untaxed, so your own tax reporting is yours to
         handle.
@@ -202,7 +202,7 @@ const path = '/get-paid-to-play-games';
       </p>
       <p>
         A completed order adds the {share} share to your desk as pending USD
-        earnings, a coaching hour and a single short game alike. Keep payments
+        earnings, a coaching game and a single short game alike. Keep payments
         on Duoly, promise no rank, and send anything that goes wrong to{' '}
         <a href="/contact">support</a>.
       </p>

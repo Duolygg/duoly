@@ -21,8 +21,8 @@ import {
   BUNDLE_SIZES,
   CATALOG_PRICES_UPDATED,
   CATALOG_PRICES_UPDATED_LABEL,
-  COACHING_HOUR,
-  FIVE_COACHING_HOURS,
+  COACHING_GAME,
+  FIVE_COACHING_GAMES,
   FIVE_GAMES,
   MAX_QUANTITY,
   PRICE_EXAMPLES,
@@ -52,7 +52,7 @@ const faq: [string, string][] = [
   ],
   [
     'How much is the cheapest Duoly session?',
-    `The lowest listed price is ${SHORT_GAME_PRICE} for a Valorant Skirmish 2v2 game. Coaching is ${COACHING_PRICE} per hour or game in every coachable title, and a Valorant VOD Review at that price runs with Discord screen share.`,
+    `The lowest listed price is ${SHORT_GAME_PRICE} for a Valorant Skirmish 2v2 game. Coaching is ${COACHING_PRICE} per game in every coachable title, and a Valorant VOD Review at that price runs with Discord screen share.`,
   ],
   [
     'Do I get money back if nobody takes my order?',
@@ -68,7 +68,7 @@ const faq: [string, string][] = [
   ],
   [
     'Do bundle discounts apply to coaching?',
-    `No. Coaching never takes a quantity discount, so ${MAX_QUANTITY} lessons cost ${FIVE_COACHING_HOURS.total} at ${COACHING_HOUR.total} each. Teammate bundles of ${BUNDLE_SIZES.join(', ')} units take ${BUNDLE_PERCENTS[0]}%, ${BUNDLE_PERCENTS[1]}% and ${BUNDLE_PERCENTS[2]}% off.`,
+    `No. Coaching never takes a quantity discount, so ${MAX_QUANTITY} lessons cost ${FIVE_COACHING_GAMES.total} at ${COACHING_GAME.total} each. Teammate bundles of ${BUNDLE_SIZES.join(', ')} units take ${BUNDLE_PERCENTS[0]}%, ${BUNDLE_PERCENTS[1]}% and ${BUNDLE_PERCENTS[2]}% off.`,
   ],
   [
     'Am I charged per game or once for the whole order?',
@@ -170,10 +170,11 @@ const schema = {
         {MAX_QUANTITY} units take {QUANTITY_PERCENT}% off.
       </p>
       <p>
-        Coaching sits outside all of that, flat at {COACHING_PRICE} per hour or
-        game in every coachable title, with no rank multiplier. Read the unit
-        before the figure, since a game and an hour buy different amounts of
-        play. Every total in the table below is what you would pay today.
+        Coaching sits outside all of that, flat at {COACHING_PRICE} per game in
+        every coachable title, with no rank multiplier. Read the unit before the
+        figure on teammate services, since a game and an hour buy different
+        amounts of play. Every total in the table below is what you would pay
+        today.
       </p>
       <div class="fees-table-wrap">
         <table class="fees-table">
@@ -239,7 +240,7 @@ const schema = {
         Which tab you open decides which discount you get, because the picker
         and the Bundles tab are separate controls. A bundle always covers one
         teammate. Coaching takes no quantity discount at all, so{' '}
-        {FIVE_COACHING_HOURS.label} cost {FIVE_COACHING_HOURS.total}. Prices can
+        {FIVE_COACHING_GAMES.label} cost {FIVE_COACHING_GAMES.total}. Prices can
         change over time, and an order already placed keeps the price paid.
       </p>
     </section>

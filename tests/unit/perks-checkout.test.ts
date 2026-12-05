@@ -281,14 +281,14 @@ describe('free coaching checkout', () => {
       'create_free_coaching_order',
     ]);
     expect(state.adminCalls[0]!.args).toEqual({ p_intent_id: INTENT });
-    // Full list price (12.99 EUR Champion pool hour), PRO and creator code ignored.
+    // Full list price (12.99 EUR, one coaching game), PRO and creator code ignored.
     expect(state.inserted).toMatchObject({
       free_coaching: true,
       wallet_eur_cents: 0,
       first_order_discount_cents: 0,
       ref_code: null,
       units: 1,
-      unit: 'hour',
+      unit: 'game',
       gg: false,
     });
     expect(state.inserted).not.toHaveProperty('pro_discount_cents');

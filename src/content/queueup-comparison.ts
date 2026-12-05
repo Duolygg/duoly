@@ -35,7 +35,7 @@ export const queueupExample = {
   amountMinor: quote.customer.amountMinor,
   price: formatPrice(quote.customer.amountMinor, 'EUR'),
   title: 'Valorant VOD Review',
-  unit: 'hour',
+  unit: 'game',
   href: '/?game=val&service=vod#modes-h',
 };
 
@@ -178,7 +178,7 @@ export const queueupRows: CompareRow[] = [
     label: 'Published provider share',
     duoly: 'yes',
     rival: 'unknown',
-    duolyNote: `Duoly publishes the share a teammate keeps, which is ${duolyShare} of a flat-priced hour.`,
+    duolyNote: `Duoly publishes the share a teammate keeps, which is ${duolyShare} of each flat-priced game or hour.`,
     rivalNote:
       'The docs say the majority of the price goes to the coach without naming a percentage.',
     rivalSource: docs,

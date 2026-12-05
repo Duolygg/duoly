@@ -69,7 +69,7 @@ const modesOf = (gameId: string) =>
  * without the mode qualifier after the middle dot.
  *
  * The catalog's tier strings double as a mode label ("Master+ teammate · Arena",
- * "Immortal+ coach · 1 hour"). A sentence about who plays the session wants the
+ * "Immortal+ coach · 1 game"). A sentence about who plays the session wants the
  * first half only, and taking it from the catalog keeps the page from naming a
  * rank the catalog never promised.
  */

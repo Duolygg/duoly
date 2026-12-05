@@ -28,8 +28,8 @@ import {
   BUNDLE_SIZES,
   CATALOG_PRICES_UPDATED,
   CATALOG_PRICES_UPDATED_LABEL,
-  COACHING_HOUR,
-  FIVE_COACHING_HOURS,
+  COACHING_GAME,
+  FIVE_COACHING_GAMES,
   FIVE_GAMES,
   MAX_QUANTITY,
   QUANTITY_PERCENT,
@@ -93,7 +93,7 @@ const faq: [string, string][] = [
   ],
   [
     'Do bundle discounts apply to coaching?',
-    `No. Coaching takes no quantity discount, so ${FIVE_COACHING_HOURS.label} cost five times one hour. Bundles apply to each game's main teammate service: ${BUNDLE_SIZES.join(', ')} units take ${BUNDLE_PERCENTS[0]}%, ${BUNDLE_PERCENTS[1]}% and ${BUNDLE_PERCENTS[2]}% off.`,
+    `No. Coaching takes no quantity discount, so ${FIVE_COACHING_GAMES.label} cost five times one game. Bundles apply to each game's main teammate service: ${BUNDLE_SIZES.join(', ')} units take ${BUNDLE_PERCENTS[0]}%, ${BUNDLE_PERCENTS[1]}% and ${BUNDLE_PERCENTS[2]}% off.`,
   ],
   [
     'Why do two players pay different prices for the same service?',
@@ -168,9 +168,9 @@ const faq: [string, string][] = [
         {CHEAPEST.row.from} for a {CHEAPEST_LABEL} up to{' '}
         {spotPrice('cs2', 'duo3', 'FACEIT Level 10')} for a Counter-Strike 2
         FACEIT Duo at the top level. Coaching is flat at {COACHING_PRICE} per
-        hour or game in all {COACHABLE_GAMES} coachable titles, with no rank
-        multiplier at all. A team fill pays several hired players out of one
-        price, which is why a League of Legends Clash Roster costs what it does.
+        game in all {COACHABLE_GAMES} coachable titles, with no rank multiplier
+        at all. A team fill pays several hired players out of one price, which
+        is why a League of Legends Clash Roster costs what it does.
       </p>
       <p>
         The game and the service decide almost everything else, so start there.{' '}
@@ -199,8 +199,8 @@ const faq: [string, string][] = [
         {BUNDLE_SIZES[2]} game bundle at {TEN_GAME_BUNDLE.total} is the biggest
         discount on the site. A bundle always covers one teammate, never a
         group. And coaching takes no quantity discount at any size, so{' '}
-        {MAX_QUANTITY} coaching hours cost exactly {MAX_QUANTITY} times one
-        hour.
+        {MAX_QUANTITY} coaching games cost exactly {MAX_QUANTITY} times one
+        game.
       </p>
     </section>
 
@@ -211,7 +211,7 @@ const faq: [string, string][] = [
         services and coaching hold the same rate at every rank. League of
         Legends Duo Pro, for example, is {LOL_PRO_IRON} per game at Iron and{' '}
         {LOL_PRO_TOP} at Challenger, while Normal Draft stays {LOL_NORMAL} per
-        game and a coaching hour holds one price wherever you sit on the ladder.
+        game and a coaching game holds one price wherever you sit on the ladder.
         Two figures that far apart buy different teammate tiers, so read the
         mode and the tier beside the price.
       </p>
@@ -244,7 +244,7 @@ const faq: [string, string][] = [
         for a flat service, and the cheapest and dearest figure with its rank
         for a rank-priced one. The covers column matters because a team fill
         pays several hired players out of that single price. Coaching has no
-        rank spread at all, so a VOD Review hour reads the same in every
+        rank spread at all, so a VOD Review game reads the same in every
         coachable game. Click any service name and checkout opens with that game
         and service already filled in.
       </p>
@@ -312,17 +312,15 @@ const faq: [string, string][] = [
     <section aria-labelledby="coaching-h">
       <h2 id="coaching-h">How much does Duoly coaching cost?</h2>
       <p>
-        Duoly coaching costs {COACHING_PRICE} per hour or per game across{' '}
-        {COACHABLE_GAMES} coachable titles, and it takes no quantity discount,
-        so a second hour costs the same as the first and{' '}
-        {FIVE_COACHING_HOURS.label} cost {FIVE_COACHING_HOURS.total}. Check the
-        unit on the service card: Play and Learn is sold per match in some games
-        and per hour in others, while VOD Review is always an hour on a
-        recording of your own.
+        Duoly coaching costs {COACHING_PRICE} per game across {COACHABLE_GAMES}{' '}
+        coachable titles, and it takes no quantity discount, so a second game
+        costs the same as the first and {FIVE_COACHING_GAMES.label} cost{' '}
+        {FIVE_COACHING_GAMES.total}. Every format is sold per game, from a live
+        Play and Learn match to a VOD Review of a recording of your own.
       </p>
       <p>
         Pick the format for the problem you have.{' '}
-        <a href={COACHING_HOUR.href}>{COACHING_HOUR.label}</a> costs the same at
+        <a href={COACHING_GAME.href}>{COACHING_GAME.label}</a> costs the same at
         every rank and buys the time to pause a recording and compare decisions
         over a Discord screen share. Check the coach tier too, since it differs
         by game: Valorant lists {VALORANT_COACH_TIER}, League of Legends lists{' '}

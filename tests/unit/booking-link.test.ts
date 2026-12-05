@@ -110,7 +110,7 @@ describe('homepage booking links', () => {
       voice: true,
       mood: '',
       seats: 1,
-      qty: 1,
+      qty: 5,
       mcServer: '',
       mcEdition: 'Java',
     });
@@ -183,17 +183,17 @@ describe('homepage booking links', () => {
       const { home, url } = open(
         '?game=val&service=duo2&rank=gold&region=eu&qty=' + qty,
       );
-      expect(home.state).toMatchObject({ rank: '', qty: 1, bundle: null });
+      expect(home.state).toMatchObject({ rank: '', qty: 5, bundle: null });
       expect(home.state).not.toHaveProperty('region');
       expect(url.search).toBe('');
-      expect(home.renderVals().rank).toBe('Platinum');
+      expect(home.renderVals().rank).toBe('Gold');
     },
   );
 
   it.each([
-    ['duo2', '100', 1, null],
+    ['duo2', '100', 5, null],
     ['duo1', '3', 3, null],
-    ['vod', '100', 1, null],
+    ['vod', '100', 5, null],
     ['duo2', '2', 2, null],
   ])(
     'validates %s quantity %s without changing the service',
@@ -218,13 +218,13 @@ describe('homepage booking links', () => {
   it('keeps game-only and invalid-game fallbacks unchanged', () => {
     expect(open('?game=val').home.state).toMatchObject({
       game: 'val',
-      qty: 3,
+      qty: 5,
       rank: '',
     });
     const { home, url } = open(
       '?game=unknown&rank=Gold&region=EU&qty=5&agent=claude',
     );
-    expect(home.state).toMatchObject({ game: 'lol', qty: 3, rank: '' });
+    expect(home.state).toMatchObject({ game: 'lol', qty: 5, rank: '' });
     expect(url.search).toBe('?agent=claude');
     expect(open('?game=mc&region=Europe').home.state).not.toHaveProperty(
       'region',

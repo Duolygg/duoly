@@ -23,7 +23,7 @@ const amountOf = (offers: Offers, id: string) => {
   return `${offer.currency === 'EUR' ? 'EUR' : 'USD'} ${Number(offer.price)}`;
 };
 
-// Copy writes {price:vod} for "EUR 12.99 per hour" and {amount:vod} for "EUR 12.99";
+// Copy writes {price:vod} for "EUR 12.99 per game" and {amount:vod} for "EUR 12.99";
 // the page fills in the checkout price and unit for the visitor's currency.
 export const withPrices = (text: string, offers: Offers) =>
   text
@@ -48,10 +48,8 @@ export function sessionLead(
   const coach = `${article(offer.provider)} ${offer.provider} coach`;
   const what =
     offer.id === 'learn'
-      ? offer.unit === 'game'
-        ? `one live ${gameName} game with ${coach}`
-        : `a live 1-hour ${gameName} session with ${coach}`
-      : `a 1-hour ${gameName} lesson with ${coach}`;
+      ? `one live ${gameName} game with ${coach}`
+      : `one ${gameName} lesson with ${coach}, priced per game`;
   return `${offer.title} is ${what} over voice and screen share. A realistic goal for one session is to ${goal.charAt(0).toLowerCase()}${goal.slice(1)}.`;
 }
 

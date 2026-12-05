@@ -4,7 +4,7 @@ export const eaSportsFc27: HubPageCopy = {
   gameSlug: 'ea-sports-fc-27',
   title: 'EA FC 27 Co-op: Find a Rivals Partner | Duoly',
   description:
-    'Book an EA SPORTS FC 27 Co-op Rivals partner, a Clubs lineup or tactics coaching on Duoly, {{from_lower}}. Compare every FC 27 price.',
+    'Book an EA SPORTS FC 27 Co-op Rivals partner, a Clubs lineup or tactics coaching on Duoly, {{from_lower}}. Compare every FC 27 session price.',
   eyebrow: 'EA SPORTS FC 27 partners',
   h1: 'EA FC 27 co-op: find a Rivals partner tonight',
   lead: 'Free LFG Discords work for finding a club mate. Duoly books a reviewed Division 1 or Elite partner for your next Co-op Rivals games, fills a Clubs lineup and sells tactics coaching.',
@@ -23,7 +23,7 @@ export const eaSportsFc27: HubPageCopy = {
   ],
   format: {
     heading: 'What can you book for EA SPORTS FC 27 on Duoly?',
-    text: 'An EA SPORTS FC 27 booking on Duoly is a single reviewed partner, a Clubs Lineup or a coaching hour. Name your platform first.',
+    text: 'An EA SPORTS FC 27 booking on Duoly is a single reviewed partner, a Clubs Lineup or a coaching game. Name your platform first.',
   },
   services: {
     duo2: 'Co-op Rivals with a Division 1 partner who links up, tracks back and talks you through it.',
@@ -40,9 +40,9 @@ export const eaSportsFc27: HubPageCopy = {
     clubs:
       'Fill your Clubs team with players who hold their position and actually pass.',
     tactics:
-      'One hour on formations, custom tactics and a squad that fits how you play.',
+      'One lesson on formations, custom tactics and a squad that fits how you play.',
     champs:
-      'One hour of weekend-league prep: mindset, defending and the meta, practiced live.',
+      'One lesson of weekend-league prep: mindset, defending and the meta, practiced live.',
   },
   intros: {
     teammate:
@@ -93,7 +93,7 @@ export const eaSportsFc27: HubPageCopy = {
         goal: 'Tactics never feel right?',
         service: 'tactics',
         answer:
-          'Tactics and Squad Builder is one hour on formations and your squad, for {{p_tactics}}.',
+          'Tactics and Squad Builder is one game of coaching on formations and your squad, for {{p_tactics}}.',
       },
     ],
   },

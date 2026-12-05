@@ -121,13 +121,13 @@ const request = JSON.stringify(
         </li>
       </ol>
       <p>
-        A Valorant coaching search comes back with the VOD Review and its hourly
-        rate. Use the returned missingInputs to ask about rank, region or
-        edition before requesting an exact price. list_games and list_services
-        exist for browsing, while get_availability reports public online counts
-        without reserving anybody. Goal tokens are duo, coaching, ranked, casual
-        and teams, with training and other accepted as category aliases. Each
-        result has one readable summary and full schema-validated
+        A Valorant coaching search comes back with the VOD Review and its
+        per-game rate. Use the returned missingInputs to ask about rank, region
+        or edition before requesting an exact price. list_games and
+        list_services exist for browsing, while get_availability reports public
+        online counts without reserving anybody. Goal tokens are duo, coaching,
+        ranked, casual and teams, with training and other accepted as category
+        aliases. Each result has one readable summary and full schema-validated
         structuredContent, without JSON duplicated into text. Card-only data
         stays in result metadata.
       </p>
@@ -167,7 +167,7 @@ const request = JSON.stringify(
         booking URL. List_games needs nothing, while list_services and
         create_booking_link need a game. Get_quote needs a game, a service, a
         server, a quantity and a currency, plus a rank when the service is rank
-        priced. Coaching returns its flat hourly rate; five-unit non-coaching
+        priced. Coaching returns its flat per-game rate; five-unit non-coaching
         selections receive {bundle[1]}% off. Find_session takes the same
         selection loosely, filling gaps with a labelled from price and a
         missingInputs list. get_order_status needs only the private{' '}
@@ -224,7 +224,7 @@ const request = JSON.stringify(
         request a fresh quote whenever the game, service, rank, quantity or
         currency changes. Quantity discounts land in the total, never in a from
         price, so a five-game duo total already has its discount applied while a
-        single coaching hour has nothing to discount. A quote reserves no
+        single coaching game has nothing to discount. A quote reserves no
         capacity and locks no amount at checkout.
       </p>
       <p>
@@ -243,7 +243,7 @@ const request = JSON.stringify(
         currency. The service decides the unit: one game and one hour are
         different purchases. Rank changes rank-priced teammate services, while
         flat-priced services reject a rank token. For example, Valorant VOD
-        Review is {coachingPrice} per hour at every rank, and takes no rank
+        Review is {coachingPrice} per game at every rank, and takes no rank
         token at all. Coaching has no quantity discount either.
       </p>
       <p>
@@ -295,7 +295,7 @@ const request = JSON.stringify(
       <p>
         The Platinum Valorant Duo Pro request below returns a formatted price,
         an amount in minor units and a booking URL. The same call for a Valorant
-        coaching hour carries no rank at all.
+        coaching game carries no rank at all.
       </p>
       <p class="ai-code-label">Request</p>
       <pre class="ai-code"><code>{request}</code></pre>
@@ -331,7 +331,7 @@ const request = JSON.stringify(
         </li>
       </ol>
       <p>
-        A list_services call for Valorant comes back with the coaching hour and
+        A list_services call for Valorant comes back with the coaching game and
         its price, which tells you in one request that the connection works and
         that real figures are arriving. Follow it with a five-game teammate
         quote to see a quantity discount applied. An unexpected 405 means a GET
@@ -353,7 +353,7 @@ const request = JSON.stringify(
         instead of retrying in a tight loop or rotating addresses. Keep request
         bodies small, because an oversized body is rejected before any price is
         worked out. The budget is roomier than it sounds: quoting a Valorant
-        coaching hour and then a five-game teammate total at {bundle[1]}% off
+        coaching game and then a five-game teammate total at {bundle[1]}% off
         costs two calls, so a long conversation has plenty of headroom.
       </p>
       <p>

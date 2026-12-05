@@ -4,7 +4,7 @@ export const callOfDuty: HubPageCopy = {
   gameSlug: 'call-of-duty',
   title: 'Call of Duty Duos, Warzone Squads and Coaching | Duoly',
   description:
-    'Book a Call of Duty duo, a Warzone squad fill or a coach on Duoly, {{from_lower}}. Compare Ranked Play, Resurgence and Zombies hour prices.',
+    'Book a Call of Duty duo, a Warzone squad fill or a coach on Duoly, {{from_lower}}. Compare Ranked Play, Resurgence and Zombies prices.',
   eyebrow: 'Call of Duty teammates',
   h1: 'Book a Call of Duty duo, a Warzone squad or a coach',
   lead: 'Free LFG Discords work for a casual lobby. Duoly books a reviewed Crimson or Iridescent teammate by the hour, fills a quad and sells loadout coaching when you want to learn.',
@@ -41,9 +41,9 @@ export const callOfDuty: HubPageCopy = {
       'Bring a friend or two and we fill your Warzone quad with players who play for the win.',
     mp4: 'Fill your multiplayer Ranked Play team with players who know the maps and the spawns.',
     learn:
-      'One live hour of Warzone with an Iridescent coach explaining every decision out loud.',
+      'One live game of Warzone with an Iridescent coach explaining every decision out loud.',
     loadout:
-      'One hour on builds that suit your play, plus slide cancels, mantles and positioning.',
+      'One lesson on builds that suit your play, plus slide cancels, mantles and positioning.',
   },
   intros: {
     teammate:
@@ -94,7 +94,7 @@ export const callOfDuty: HubPageCopy = {
         goal: 'Loadouts never feel right?',
         service: 'loadout',
         answer:
-          'Loadouts and Movement is one hour with an Iridescent coach for {{p_loadout}}.',
+          'Loadouts and Movement is one game of coaching with an Iridescent coach for {{p_loadout}}.',
       },
     ],
   },
@@ -123,7 +123,7 @@ export const callOfDuty: HubPageCopy = {
     {
       heading: 'When is Call of Duty coaching the better booking?',
       paragraphs: [
-        'Call of Duty coaching is the better booking when the goal is a repeatable fix. A duo teammate answers a quick question between games. A coach watches an hour of your play, names the pattern and leaves you with homework.',
+        'Call of Duty coaching is the better booking when the goal is a repeatable fix. A duo teammate answers a quick question between games. A coach watches one of your games, names the pattern and leaves you with homework.',
         'Name the pattern you keep repeating. Call of Duty has no separate Duoly coaching page yet, so every lesson is booked from the prices above. [Fortnite teammates](/games/fortnite) and [Apex Legends teammates](/games/apex-legends) cover the other battle royales.',
       ],
     },

@@ -75,7 +75,7 @@ const withEuro = (row: Omit<ReportRow, 'eurMinor'>): ReportRow => ({
 /**
  * Duoly's rows, read out of the pricing engine on every build.
  *
- * Two figures matter for a price comparison: the flat coaching hour, which is
+ * Two figures matter for a price comparison: the flat coaching game, which is
  * the same in every coached game, and the span of teammate prices per game,
  * which moves with the game, the service and the customer's own rank. Both
  * come from PRICE_TABLE, which is a `calculateQuote` call per row.
@@ -93,14 +93,14 @@ const duoDearest = duoRows.reduce((high, entry) =>
   minorOf(entry.row.to) > minorOf(high.row.to) ? entry : high,
 );
 const coachingRow = PRICE_TABLE.flatMap((game) => game.rows).find(
-  (row) => row.category === 'training' && row.unit === 'hour',
+  (row) => row.category === 'training',
 )!;
 
 /** The Duoly prices the report quotes, every one of them a quote from checkout. */
 export const DUOLY = {
-  /** The flat coaching hour, for example €12.99. */
-  coachingHour: COACHING_PRICE,
-  coachingHourEurMinor: minorOf(coachingRow.from),
+  /** The flat coaching game, for example €12.99. */
+  coachingGame: COACHING_PRICE,
+  coachingGameEurMinor: minorOf(coachingRow.from),
   coachedGames: COACHABLE_GAMES,
   games: PLAYABLE_GAMES,
   /** The cheapest teammate game in the catalog, with the game it belongs to. */
@@ -140,12 +140,12 @@ const duolyRow = (
 
 /** Duoly's rows in the dataset, in the same shape as every observation. */
 export const DUOLY_ROWS: readonly ReportRow[] = [
-  duolyRow(1, DUOLY.coachingHourEurMinor / 100, {
+  duolyRow(1, DUOLY.coachingGameEurMinor / 100, {
     game: 'Every coached game',
     service: `${coachingRow.title}, one flat published price`,
     type: 'coaching',
-    unit: 'hour',
-    note: `The same hourly price in all ${DUOLY.coachedGames} coached games, published on the Duoly price list.`,
+    unit: 'game',
+    note: `The same price per game in all ${DUOLY.coachedGames} coached games, published on the Duoly price list.`,
   }),
   duolyRow(2, minorOf(DUOLY.teammateFrom) / 100, {
     game: DUOLY.teammateFromGame,

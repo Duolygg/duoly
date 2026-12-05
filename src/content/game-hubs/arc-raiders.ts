@@ -4,7 +4,7 @@ export const arcRaiders: HubPageCopy = {
   gameSlug: 'arc-raiders',
   title: 'ARC Raiders Duo Lobbies, Squads and Coaching | Duoly',
   description:
-    'Book an ARC Raiders duo lobby, a full squad, an escort run or PvP coaching on Duoly, {{from_lower}}. Compare every duo, squad and raid price.',
+    'Book an ARC Raiders duo, a full squad, an escort run or PvP coaching on Duoly, {{from_lower}}. Compare duo, squad and raid prices.',
   eyebrow: 'ARC Raiders teammates',
   h1: 'Book an ARC Raiders duo lobby, a squad or coaching',
   lead: 'Free LFG Discords work for a casual trio. Duoly books a reviewed experienced, Veteran or Elite raider by the hour, sends a full squad with you and sells PvP and extraction coaching.',
@@ -25,7 +25,7 @@ export const arcRaiders: HubPageCopy = {
     'After the LFG page? It covers loot routes, extraction calls and how a duo splits one raid.',
   format: {
     heading: 'What can you book for ARC Raiders on Duoly?',
-    text: 'An ARC Raiders booking on Duoly is a single reviewed raider, a squad order or one coaching hour. Everything is priced per hour, because a raid has no fixed length and the loot you walk out with matters more than the run count. There is no rank picker, because the matchmaking notes from Embark Studios describe no ranked tier at all and read playstyle history, squad size and latency instead, checked. Say whether the hour is for loot or fights.',
+    text: 'An ARC Raiders booking on Duoly is a single reviewed raider, a squad order or one coaching game. Teammate time is priced per hour, because a raid has no fixed length and the loot you walk out with matters more than the run count, while coaching is priced per game. There is no rank picker, because the matchmaking notes from Embark Studios describe no ranked tier at all and read playstyle history, squad size and latency instead, checked. Say whether the hour is for loot or fights.',
   },
   services: {
     duo1: 'An hour of raids with a player who knows the loot spots and the safe ways out.',
@@ -41,7 +41,7 @@ export const arcRaiders: HubPageCopy = {
       'Two Veterans join you as a full trio. You loot, they keep you alive.',
     escort:
       'An Elite squad escorts you to the big loot and back out again, safely.',
-    pvp: 'One hour on fights, third parties and clean extractions on every map.',
+    pvp: 'One lesson on fights, third parties and clean extractions on every map.',
   },
   intros: {
     teammate:

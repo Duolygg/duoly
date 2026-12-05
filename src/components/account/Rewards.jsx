@@ -59,7 +59,7 @@ const PERKS = [
     at: 3,
     perk: 'freeCoaching',
     title: 'Free monthly Play and Learn',
-    text: 'One free coaching session (1 game or 1 hour) every month',
+    text: 'One free coaching session (1 game) every month',
   },
   // 20261106160000: PRO is free while Diamond (needs the perks migration and PRO switched on)
   {

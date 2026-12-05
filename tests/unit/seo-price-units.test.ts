@@ -69,9 +69,17 @@ it.each(pages)(
 );
 
 it('keeps different per-unit minimum prices attached to their own units', () => {
+  // Coaching is per game everywhere since 2026-12-05, so the mixed units here
+  // are made up to keep the summary rule covered for any future hourly service.
   const offers = seoOffers('val', 'training', context).map((offer) =>
-    offer.unit === 'hour'
-      ? { ...offer, amountMinor: 1799, display: '€17.99', price: '17.99' }
+    offer.id !== 'learn'
+      ? {
+          ...offer,
+          unit: 'hour' as const,
+          amountMinor: 1799,
+          display: '€17.99',
+          price: '17.99',
+        }
       : offer,
   );
   expect(priceSummary(offers)).toBe('From €12.99 per game or €17.99 per hour');
@@ -80,14 +88,13 @@ it('keeps different per-unit minimum prices attached to their own units', () => 
   );
 });
 
-it('uses converted checkout prices for mixed-unit USD summaries', () => {
+it('uses converted checkout prices for USD coaching summaries', () => {
   const offers = seoOffers('val', 'training', {
     customerCurrency: 'USD',
     eurToUsd: 1.12,
   });
-  expect(priceSummary(offers)).toBe(
-    `From ${offers[0]!.display} per game or per hour`,
-  );
+  // Every coaching format is one flat price per game (2026-12-05).
+  expect(priceSummary(offers)).toBe(`${offers[0]!.display} per game`);
   for (const offer of offers) {
     expect(activityPriceSummary(offers, true)).toContain(
       `${offer.display} per ${offer.unit}`,

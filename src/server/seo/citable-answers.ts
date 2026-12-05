@@ -84,11 +84,9 @@ export function savingLadder(offers: Offers) {
 export function pricesAnswer(gameId: string, offers: Offers, coach: boolean) {
   const name = SITE_GAMES.find((game) => game.id === gameId)?.name ?? gameId;
   if (coach && !offers.some((offer) => offer.id === 'learn'))
-    return `${offers[0]!.title} gives you an hour to work through your recording and compare the decisions before you spent your gold. Bring the full game so the review can follow your econ, rolling and comp pivots.`;
+    return `${offers[0]!.title} covers one game: you work through your recording and compare the decisions before you spent your gold. Bring the full game so the review can follow your econ, rolling and comp pivots.`;
   if (coach)
-    return offers.every((offer) => offer.unit === 'hour')
-      ? `Your ${name} lesson is booked by the hour, including time spent reviewing decisions and answering questions. For live play, the number of matches depends on game length and how much you stop to discuss.`
-      : `Choose the ${name} lesson for the problem you want to work on. Play and Learn is priced per game; the focused lessons are hourly, with time to pause, ask questions and practice.`;
+    return `Choose the ${name} lesson for the problem you want to work on. Every lesson is priced per game, with time to pause, ask questions and practice.`;
   // The note directly under the same grid states the discount ladder in full,
   // so an intro that also stated it printed the sentence twice inside one
   // section. The intro says what to choose; the note says what it costs.

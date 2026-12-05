@@ -7,7 +7,7 @@ export const marvelRivals: HubPageCopy = {
     'Find Marvel Rivals teammates, a 6-stack or hero coaching on Duoly, {{from_lower}}. Compare Competitive, Quick Match and Team-Up prices.',
   eyebrow: 'Marvel Rivals teammates',
   h1: 'Marvel Rivals team finder: book teammates or a coach',
-  lead: 'Free LFG Discords work for a casual six. Duoly books a reviewed Diamond, Grandmaster or Celestial teammate for Competitive, fills the empty seats of a six and sells hero coaching by the hour.',
+  lead: 'Free LFG Discords work for a casual six. Duoly books a reviewed Diamond, Grandmaster or Celestial teammate for Competitive, fills the empty seats of a six and sells hero coaching by the game.',
   cta: 'Book a Marvel Rivals teammate',
   facts: [
     'Diamond+ to Celestial teammates',
@@ -25,7 +25,7 @@ export const marvelRivals: HubPageCopy = {
     'After the two-player page? It covers hero pairings, Team-Up abilities and prices for a pair on their own.',
   format: {
     heading: 'What can you book for Marvel Rivals on Duoly?',
-    text: 'A Marvel Rivals booking on Duoly is a single reviewed teammate, a 6-stack fill or a coaching hour. The Competitive tiers are Duo Plus with a Diamond+ teammate, Duo Pro with a Grandmaster+ player and Duo Apex with a Celestial+ player. Name your platform and role first.',
+    text: 'A Marvel Rivals booking on Duoly is a single reviewed teammate, a 6-stack fill or a coaching game. The Competitive tiers are Duo Plus with a Diamond+ teammate, Duo Pro with a Grandmaster+ player and Duo Apex with a Celestial+ player. Name your platform and role first.',
   },
   services: {
     duo1: 'Competitive with a Diamond player who fills the missing role and holds fights together.',
@@ -44,14 +44,14 @@ export const marvelRivals: HubPageCopy = {
     six: 'Bring your friends and we fill your six with Grandmaster+ players on voice.',
     learn:
       'One live Competitive match with a Grandmaster+ coach explaining every decision.',
-    hero: 'One hour on one hero: abilities, ultimate timing, positioning and matchups.',
+    hero: 'One lesson on one hero: abilities, ultimate timing, positioning and matchups.',
   },
   intros: {
     teammate:
       'Teammate prices are per match, and Competitive follows your own rank, so a higher lobby costs more than a lower one. Quick Match and Arcade, Team-Up Duo and the Gamer Girl sessions hold one price for everybody. Pick the mode, because the mode decides whether the rank list on a card matters. Every teammate booking adds one player to your party, so the tier decides who takes that seat. Agree the hero pair before match 1.',
     team: 'A 6-stack fill is one order that hires several players at once, so a part-full group becomes a complete six. Count the seats you actually need, because every seat is priced on its own. Name the roles, because a Marvel Rivals six usually wants two Vanguards, two Duelists and two Strategists and the fill covers whichever of those your group is short. A trio short 3 players books 3 seats.',
     coaching:
-      'Let the problem pick the format. A player who dies straight after the ultimate books the hero hour instead of a fourth Competitive match. Screen share runs on Discord, and no lesson from Duoly promises a rank.',
+      'Let the problem pick the format. A player who dies straight after the ultimate books the hero lesson instead of a fourth Competitive match. Screen share runs on Discord, and no lesson from Duoly promises a rank.',
   },
   steps: {
     heading: 'How does booking a Marvel Rivals duo work?',
@@ -95,7 +95,7 @@ export const marvelRivals: HubPageCopy = {
         goal: 'One hero never clicking?',
         service: 'hero',
         answer:
-          'Hero Coaching is one hour with a Grandmaster+ coach for {{p_hero}}.',
+          'Hero Coaching is one game of coaching with a Grandmaster+ coach for {{p_hero}}.',
       },
     ],
   },
@@ -154,7 +154,7 @@ export const marvelRivals: HubPageCopy = {
       ],
       [
         'Where do I book Marvel Rivals coaching?',
-        'The Marvel Rivals coaching page sells Hero Coaching by the hour, plus one live Competitive match in Play and Learn. Coaching gets no quantity or bundle discount.',
+        'The Marvel Rivals coaching page sells Hero Coaching by the game, plus one live Competitive match in Play and Learn. Coaching gets no quantity or bundle discount.',
       ],
     ],
   },
